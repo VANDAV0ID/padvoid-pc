@@ -1,0 +1,3 @@
+# The program then runs on every PC, without the Visual C++ runtime from Microsoft.
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]
