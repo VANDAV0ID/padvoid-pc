@@ -8,7 +8,7 @@ Rust. A Linux backend is included. It speaks 14 languages and starts in English.
 Made by VANDAV0ID and Claude. Idea, wishes, feedback and logo: VANDAV0ID. Program code: Claude, the AI made by
 Anthropic.
 
-**[Download PadVoid](../../releases/latest)** for Windows. A [video of the first features](../../releases/tag/v0.4.0) is on the page of version 0.4.0.
+**[Download PadVoid](../../releases/latest)** for Windows, or watch the [trailer](../../releases/tag/v0.8.1) on the page of version 0.8.1.
 
 ![The Live tab with a controller, polling rate and triggers](docs/live.jpg)
 

@@ -763,17 +763,20 @@ fn updates(ui: &mut Ui, s: &mut Settings, u: &mut Updater) {
             ("The update did not work this time".to_owned(), format!("{first}{}.", letters.as_str().trim_end_matches('.')))
         }
     };
-    ui.label(RichText::new(text).font(semibold(16.0)).color(if matches!(state, State::Ready(_) | State::Found(_)) { pal().accent_hi } else { pal().text }));
-    if !more.is_empty() {
-        muted(ui, &more);
-    }
-    if let State::Loading(_, done) = state {
-        let (r, _) = ui.allocate_exact_size(vec2(ui.available_width().min(420.0), 10.0), Sense::hover());
-        super::pad_view::bar(ui.painter(), r, done);
-    }
+    // One group, so that the switches below keep their place in the count when the text changes.
+    ui.vertical(|ui| {
+        ui.label(RichText::new(text).font(semibold(16.0)).color(if matches!(state, State::Ready(_) | State::Found(_)) { pal().accent_hi } else { pal().text }));
+        if !more.is_empty() {
+            muted(ui, &more);
+        }
+        if let State::Loading(_, done) = state {
+            let (r, _) = ui.allocate_exact_size(vec2(ui.available_width().min(420.0), 10.0), Sense::hover());
+            super::pad_view::bar(ui.painter(), r, done);
+        }
+    });
+    let there = matches!(&state, State::Found(r) | State::Failed(Some(r), _) if update::can_install() && r.file.is_some());
     ui.horizontal(|ui| {
         let ready = matches!(state, State::Ready(_));
-        let there = matches!(&state, State::Found(r) | State::Failed(Some(r), _) if update::can_install() && r.file.is_some());
         if ready && ui.add(primary("Restart and update")).clicked() {
             u.restart();
             ui.ctx().send_viewport_cmd(ViewportCommand::Close);
@@ -794,12 +797,15 @@ fn updates(ui: &mut Ui, s: &mut Settings, u: &mut Updater) {
     ui.add_space(4.0);
     switch(ui, &mut s.online.updates, "Look for new versions", "PadVoid asks GitHub when it starts, at most every six hours.");
     if s.online.updates && update::can_install() {
-        switch(
+        let changed = switch(
             ui,
             &mut s.online.install,
             "Install them automatically",
             "PadVoid downloads a new version, checks it and uses it from the next start on. Your settings stay as they are.",
         );
+        if changed && s.online.install && there {
+            u.get();
+        }
     } else if s.online.updates {
         muted(ui, "On this system, PadVoid only tells you about a new version.");
     }
