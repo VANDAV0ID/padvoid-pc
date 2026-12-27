@@ -6,6 +6,8 @@
 
 use crate::gate::Hole;
 use crate::model::Stick;
+use crate::ring::RingTest;
+use crate::snapback::Snapback;
 use std::collections::VecDeque;
 use std::time::{Duration, Instant};
 
@@ -220,6 +222,8 @@ pub struct StickTracker {
     pub ring: Outline,
     /// While on, movement goes to `ring` instead of `edge`.
     pub ring_mode: bool,
+    pub ring_test: RingTest,
+    pub snapback: Snapback,
     /// Offset from the center after the latest release.
     pub rest: Option<Stick>,
     pub steps: StepMeter,
@@ -250,6 +254,8 @@ impl Default for StickTracker {
             edge: Outline::default(),
             ring: Outline::default(),
             ring_mode: false,
+            ring_test: RingTest::default(),
+            snapback: Snapback::default(),
             rest: None,
             steps: StepMeter::default(),
             hole: Hole::default(),
@@ -277,7 +283,13 @@ impl StickTracker {
         let before = std::mem::replace(&mut self.now, s);
         self.flicks(at, before, s);
         if self.last_at.is_some() {
-            if self.ring_mode { &mut self.ring } else { &mut self.edge }.add(before, s);
+            if self.ring_mode {
+                self.ring.add(before, s);
+                self.ring_test.update(s);
+            } else {
+                self.edge.add(before, s);
+                self.snapback.update(at, s);
+            }
             self.center(at, before, s);
         }
         self.steps.update(at, s);
@@ -364,6 +376,7 @@ impl StickTracker {
 
     /// Notices a released stick. A stick at rest may send nothing, so this needs a clock.
     pub fn tick(&mut self, now: Instant) {
+        self.snapback.tick(now);
         let still = self
             .settled_since
             .is_some_and(|t| now.saturating_duration_since(t) > Duration::from_millis(400));

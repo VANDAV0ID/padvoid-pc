@@ -1,6 +1,7 @@
 //! The operating-system boundary. A new platform needs one implementation of [`Backend`].
 
 use crate::hub::Device;
+use crate::keys::{Key, Reader};
 use crate::model::{AdapterDevice, DeviceInfo, DisabledDevice, DisconnectMethod, OfflineDevice};
 use crate::usb::UsbPort;
 use std::sync::Arc;
@@ -35,6 +36,10 @@ pub trait Backend: Send + Sync {
     fn fingerprint(&self) -> u64;
 
     fn scan(&self) -> Scan;
+
+    /// Calls `changed` as soon as a device comes or goes, if the platform can tell. PadVoid also
+    /// compares the fingerprint regularly.
+    fn watch(&self, _changed: Box<dyn Fn() + Send + Sync>) {}
 
     /// Starts a thread that feeds [`crate::metrics::Live::apply`] until [`Device::stopping`]
     /// is true, and calls [`Device::mark_ended`] if the device goes away first.
@@ -75,6 +80,22 @@ pub trait Backend: Send + Sync {
     /// Starts or stops reading a GameCube adapter.
     fn use_adapter(&self, _id: &str, _on: bool) -> Result<String, String> {
         unsupported()
+    }
+
+    /// Starts to read keyboards into `reader`, for as long as the program runs. It must only read
+    /// while [`Reader::is_wanted`] says so and PadVoid is in front, unless `everywhere` is set.
+    fn read_keyboards(&self, reader: Arc<Reader>) {
+        reader.set_problem(Some("Keyboards cannot be read on this system yet.".into()));
+    }
+
+    /// The same for mice.
+    fn read_mice(&self, reader: Arc<crate::mouse::Reader>) {
+        reader.set_problem(Some("Mice cannot be read on this system yet.".into()));
+    }
+
+    /// What is printed on a key, if the system knows.
+    fn key_name(&self, _key: Key) -> Option<String> {
+        None
     }
 
     /// Switches a Bluetooth PlayStation controller from basic to full reports.

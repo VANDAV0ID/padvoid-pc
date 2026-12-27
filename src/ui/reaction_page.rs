@@ -1,6 +1,7 @@
 //! The page with the reaction time test. It has its own button above the input viewer and the
 //! settings.
 
+use super::words::{Button, tr};
 use super::theme::*;
 use crate::backend::demo;
 use crate::layouts::Pad;
@@ -132,19 +133,19 @@ impl ReactionPage {
         p.rect(r, k.radius, fill, Stroke::new(if on { 3.0 } else { 1.0 }, line), StrokeKind::Inside);
         let c = r.center() - vec2(0.0, 14.0);
         let big = |text: &str, color: Color32| {
-            p.text(c, Align2::CENTER_CENTER, text, semibold(66.0), color);
+            p.text(c, Align2::CENTER_CENTER, tr(text), semibold(66.0), color);
         };
         let below = |text: &str| {
-            p.text(c + vec2(0.0, 58.0), Align2::CENTER_CENTER, text, regular(16.0), if on { k.on_button } else { k.muted });
+            p.text(c + vec2(0.0, 58.0), Align2::CENTER_CENTER, tr(text), regular(16.0), if on { k.on_button } else { k.muted });
         };
         let ms = |v: f32| format!("{v:.0} ms");
         let frames = |v: f32| format!("{:.1} frames at 59.94 Hz", v / FRAME_MS);
         let said = match self.test.phase {
             Phase::Ready => {
-                p.text(c, Align2::CENTER_CENTER, kind.label(), semibold(40.0), k.text);
+                p.text(c, Align2::CENTER_CENTER, tr(kind.label()), semibold(40.0), k.text);
                 below(kind.hint());
                 let how = if has_start { format!("Click Start, or press {} on the controller.", pad.button_name(btn::START)) } else { "Click Start.".into() };
-                p.text(c + vec2(0.0, 86.0), Align2::CENTER_CENTER, &how, regular(14.0), k.accent_hi);
+                p.text(c + vec2(0.0, 86.0), Align2::CENTER_CENTER, tr(&how), regular(14.0), k.accent_hi);
                 how
             }
             Phase::Waiting { .. } => {
@@ -161,7 +162,7 @@ impl ReactionPage {
                     let name = pad.button_name(b);
                     p.circle(c, 92.0, mix(k.accent, Color32::BLACK, 0.45), Stroke::new(4.0, k.on_button));
                     let size = if name.chars().count() > 3 { 34.0 } else { 74.0 };
-                    p.text(c, Align2::CENTER_CENTER, &name, semibold(size), Color32::WHITE);
+                    p.text(c, Align2::CENTER_CENTER, tr(&name), semibold(size), Color32::WHITE);
                     name
                 }
                 Target::Direction(a) => {
@@ -194,12 +195,12 @@ impl ReactionPage {
             Phase::Done => {
                 let v = average(&self.test.times).unwrap_or(0.0);
                 big(&ms(v), k.accent_hi);
-                p.text(c - vec2(0.0, 60.0), Align2::CENTER_CENTER, if self.record { "New best average" } else { "Your average" }, semibold(18.0), k.text);
+                p.text(c - vec2(0.0, 60.0), Align2::CENTER_CENTER, tr(if self.record { "New best average" } else { "Your average" }), semibold(18.0), k.text);
                 below(&frames(v));
                 format!("Average {}", ms(v))
             }
         };
-        response.widget_info(|| WidgetInfo::labeled(Role::Label, true, &said));
+        response.widget_info(|| WidgetInfo::labeled(Role::Label, true, tr(&said)));
         if self.test.phase != Phase::Ready {
             let n = self.test.rounds;
             let gap = 18.0;
@@ -249,7 +250,7 @@ fn chart(ui: &mut Ui, times: &[f32], places: usize, empty: &str) {
     let floor = r.bottom() - 2.0;
     p.hline(r.x_range(), floor, Stroke::new(1.0, k.line));
     let Some(mean) = average(times) else {
-        p.text(r.center(), Align2::CENTER_CENTER, empty, regular(14.0), k.muted);
+        p.text(r.center(), Align2::CENTER_CENTER, tr(empty), regular(14.0), k.muted);
         return;
     };
     let top = times.iter().copied().fold(0.0, f32::max) * 1.05;
@@ -264,12 +265,12 @@ fn chart(ui: &mut Ui, times: &[f32], places: usize, empty: &str) {
         if step > 30.0 {
             // At the foot of the bar, where the line of the average never gets in the way.
             let ink = if contrast(color, Color32::BLACK) > contrast(color, Color32::WHITE) { Color32::BLACK } else { Color32::WHITE };
-            p.text(bar.center_bottom() - vec2(0.0, 8.0), Align2::CENTER_BOTTOM, format!("{v:.0}"), semibold(14.0), ink);
+            p.text(bar.center_bottom() - vec2(0.0, 8.0), Align2::CENTER_BOTTOM, tr(format!("{v:.0}")), semibold(14.0), ink);
         }
     }
     let y = floor - height(mean);
     let right = r.right() - 72.0;
     p.add(Shape::dashed_line(&[pos2(r.left(), y), pos2(right, y)], Stroke::new(1.5, k.text), 6.0, 5.0));
-    p.text(pos2(right + 8.0, y), Align2::LEFT_CENTER, format!("Ø {mean:.0} ms"), semibold(12.5), k.text);
-    response.widget_info(|| WidgetInfo::labeled(Role::Label, true, format!("{} times, average {mean:.0} ms", times.len())));
+    p.text(pos2(right + 8.0, y), Align2::LEFT_CENTER, tr(format!("Ø {mean:.0} ms")), semibold(12.5), k.text);
+    response.widget_info(|| WidgetInfo::labeled(Role::Label, true, tr(format!("{} times, average {mean:.0} ms", times.len()))));
 }

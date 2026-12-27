@@ -1,4 +1,6 @@
-//! Themes for seasons and holidays, and the calendar that can pick them.
+//! Special themes with their colors and texts, and the calendar that can pick them.
+
+mod packs;
 
 use crate::settings::{Looks, Rgb, Special};
 use serde::{Deserialize, Serialize};
@@ -19,6 +21,46 @@ pub enum Theme {
     Christmas,
     Melee,
     ProjectPlus,
+    BatmanBegins,
+    PumpkinJack,
+    LegoGame,
+    DrumBeforeDawn,
+    LebronJames,
+    KanyeWest,
+    PirateNight,
+    NileCrocodile,
+    SwampLife,
+    /// Has another name since 0.6, and so has the next one.
+    #[serde(alias = "Trackmania", alias = "TrackmaniaNations")]
+    StadiumRush,
+    #[serde(alias = "Splatoon")]
+    PaintParty,
+    TiedTogether,
+    PinkDream,
+    JumpAndRun,
+    ForestSword,
+    CarnivalMoon,
+    TallGrass,
+    BrickGalaxy,
+    FarPlanets,
+    LongRoad,
+    FirefliesAtDusk,
+    AirMail,
+    FamilyBusiness,
+    WinterCourtyard,
+    PumpkinChristmas,
+    PiedPiper,
+    Germany,
+    France,
+    Usa,
+    Russia,
+    Turkey,
+    Sweden,
+    SouthAfrica,
+    Japan,
+    China,
+    Canada,
+    Brazil,
 }
 
 pub struct Colors {
@@ -38,23 +80,68 @@ impl Theme {
         Theme::Halloween,
         Theme::Christmas,
     ];
-    pub const SMASH: [Theme; 2] = [Theme::Melee, Theme::ProjectPlus];
-    pub const ALL: [Theme; 14] = [
-        Theme::Winter,
-        Theme::Spring,
-        Theme::Summer,
-        Theme::Autumn,
-        Theme::NewYear,
-        Theme::Valentine,
-        Theme::StPatrick,
-        Theme::Easter,
-        Theme::Norway,
-        Theme::Midsummer,
-        Theme::Halloween,
-        Theme::Christmas,
+    pub const GAMES: [Theme; 16] = [
         Theme::Melee,
         Theme::ProjectPlus,
+        Theme::BatmanBegins,
+        Theme::PumpkinJack,
+        Theme::LegoGame,
+        Theme::StadiumRush,
+        Theme::PaintParty,
+        Theme::TiedTogether,
+        Theme::PinkDream,
+        Theme::JumpAndRun,
+        Theme::ForestSword,
+        Theme::CarnivalMoon,
+        Theme::TallGrass,
+        Theme::BrickGalaxy,
+        Theme::FarPlanets,
+        Theme::LongRoad,
     ];
+    pub const MOVIES: [Theme; 6] = [
+        Theme::FirefliesAtDusk,
+        Theme::AirMail,
+        Theme::FamilyBusiness,
+        Theme::WinterCourtyard,
+        Theme::PumpkinChristmas,
+        Theme::PiedPiper,
+    ];
+    pub const COUNTRIES: [Theme; 12] = [
+        Theme::Norway,
+        Theme::Germany,
+        Theme::France,
+        Theme::Usa,
+        Theme::Russia,
+        Theme::Turkey,
+        Theme::Sweden,
+        Theme::SouthAfrica,
+        Theme::Japan,
+        Theme::China,
+        Theme::Canada,
+        Theme::Brazil,
+    ];
+    pub const MEMES: [Theme; 6] = [
+        Theme::DrumBeforeDawn,
+        Theme::LebronJames,
+        Theme::KanyeWest,
+        Theme::PirateNight,
+        Theme::NileCrocodile,
+        Theme::SwampLife,
+    ];
+    /// All of them, with the names of their groups.
+    pub const GROUPS: [(&'static str, &'static [Theme]); 6] = [
+        ("Seasons", &Self::SEASONS),
+        ("Holidays", &Self::HOLIDAYS),
+        ("Games", &Self::GAMES),
+        ("Movies", &Self::MOVIES),
+        ("Countries", &Self::COUNTRIES),
+        ("Memes", &Self::MEMES),
+    ];
+
+    /// Seasons and holidays have no remarks, no odd units and no strip below the logo.
+    pub fn is_quiet(self) -> bool {
+        Self::SEASONS.contains(&self) || Self::HOLIDAYS.contains(&self)
+    }
 
     pub fn label(self) -> &'static str {
         match self {
@@ -72,7 +159,16 @@ impl Theme {
             Theme::Christmas => "Christmas",
             Theme::Melee => "Melee",
             Theme::ProjectPlus => "Project+",
+            Theme::BatmanBegins => "Batman Begins",
+            Theme::PumpkinJack => "Pumpkin Jack",
+            Theme::LegoGame => "Lego Game",
+            _ => packs::of(self).map_or("", |p| p.label),
         }
+    }
+
+    /// The game, movie or meme that has the same mood, if the theme has a name of its own.
+    pub fn fans(self) -> Option<&'static str> {
+        packs::of(self).map(|p| p.fans).filter(|f| !f.is_empty())
     }
 
     pub fn colors(self) -> Colors {
@@ -93,6 +189,13 @@ impl Theme {
             // The indigo of the console, and the orange of a certain fast animal.
             Theme::Melee => c([10, 8, 28], [255, 158, 44], [84, 70, 168]),
             Theme::ProjectPlus => c([15, 7, 26], [190, 118, 255], [70, 58, 116]),
+            Theme::BatmanBegins => c([16, 11, 7], [236, 158, 62], [54, 46, 42]),
+            Theme::PumpkinJack => c([7, 20, 26], [255, 138, 28], [54, 118, 108]),
+            Theme::LegoGame => c([6, 24, 52], [255, 207, 0], [206, 34, 30]),
+            _ => {
+                let [main, accent, body] = packs::of(self).map_or([[8, 11, 18], [47, 129, 247], [30, 40, 60]], |p| p.colors);
+                c(main, accent, body)
+            }
         }
     }
 }
@@ -107,8 +210,7 @@ impl Special {
     pub fn humor(&self, today: Date) -> Option<Theme> {
         self.active(today).filter(|t| match t {
             Theme::Norway => self.jokes,
-            Theme::Melee | Theme::ProjectPlus => self.smash_jokes,
-            _ => false,
+            t => self.smash_jokes && !t.is_quiet(),
         })
     }
 
@@ -285,12 +387,96 @@ const PROJECT_PLUS: [&str; 24] = [
     "One more replay, then sleep. Promise.",
 ];
 
+const BATMAN: [&str; 24] = [
+    "Trained in the mountains. Calibrated in the basement.",
+    "The butler has already cleaned your thumbsticks.",
+    "Swear to the d-pad.",
+    "Fog density: yes.",
+    "Your controller is afraid of you. Good.",
+    "The car does not fit in the garage. Nobody asked.",
+    "Drift in the stick, not in the vehicle.",
+    "Stealth mode: the LED is still on.",
+    "Justice has no turbo button.",
+    "The train is late. Somebody is on the roof.",
+    "Cape physics use 60% of the processor.",
+    "He is behind you. No, the other behind.",
+    "Please stop throwing expensive gadgets.",
+    "Ten years of training for one good parry.",
+    "Night shift again.",
+    "The signal is strong tonight. Full bars.",
+    "Glide more. Walk less.",
+    "One does not simply knock. One uses the skylight.",
+    "Vibration is only the train.",
+    "Budget for black paint exceeded.",
+    "All windows in this city are entrances.",
+    "Fell seven times. Bought better boots.",
+    "Speak normally, the tester cannot hear the voice.",
+    "Every hero needs a wired backup.",
+];
+
+const PUMPKIN: [&str; 24] = [
+    "Head: empty. Heart: also a pumpkin.",
+    "The crow says your timing is fine. He lies.",
+    "Rolling heads is a movement option.",
+    "Your soul is worth three crow skulls.",
+    "Never trust an owl with a contract.",
+    "The devil accepts returns within 14 days.",
+    "A shovel is a sword for gardeners.",
+    "Do not put the controller in the soup.",
+    "The mill turns. Nobody knows why.",
+    "Boo. That was the vibration test.",
+    "Carved by hand, soldered by night.",
+    "Orange is a lifestyle.",
+    "Peace was boring anyway.",
+    "Skeletons have perfect input lag. No nerves.",
+    "Best before: 31 October.",
+    "The scarecrow failed its job interview.",
+    "Double jump, because one is never enough.",
+    "A pumpkin a day keeps the wizard away.",
+    "Mind the seeds in the triggers.",
+    "This forest is haunted. So is your left stick.",
+    "Minecart coming through. Brakes sold separately.",
+    "The merchant only takes skulls. No cards.",
+    "He lost his head again. It is fine.",
+    "Glow in the dark, not in the deadzone.",
+];
+
+const BRICKS: [&str; 24] = [
+    "Smash everything. Ask questions later.",
+    "Studs first. Story second.",
+    "Barefoot players may lose a life.",
+    "Hold the button to build. Hold it longer.",
+    "Player 2 has dropped out. Player 2 is back.",
+    "The red brick is always in the last room.",
+    "This part fits nowhere. Keep it.",
+    "Free play unlocked. Free time lost.",
+    "Shiny things can be blown up. Trust me.",
+    "Fell apart. Rebuilt. Continued.",
+    "Your hero needs a different hero for this door.",
+    "Purple stud! Drop everything!",
+    "Friendly fire is the main mechanic.",
+    "Grumbling counts as voice acting.",
+    "Instructions? We throw those away.",
+    "Hair is optional and removable.",
+    "Ten out of ten minikits. One is behind the camera.",
+    "The bench had 400 studs. Now there is no bench.",
+    "Split screen: one goes left, one goes mad.",
+    "Four by two. The classic.",
+    "One piece is missing. It is under the sofa.",
+    "Multiplier active. Dignity inactive.",
+    "Everything is a vehicle if you are brave.",
+    "Clean your room. Or call it a level.",
+];
+
 /// Remarks of a theme with humor.
-fn remarks(theme: Theme) -> &'static [&'static str; 24] {
+fn remarks(theme: Theme) -> &'static [&'static str] {
     match theme {
         Theme::Melee => &MELEE,
         Theme::ProjectPlus => &PROJECT_PLUS,
-        _ => &NORWEGIAN,
+        Theme::BatmanBegins => &BATMAN,
+        Theme::PumpkinJack => &PUMPKIN,
+        Theme::LegoGame => &BRICKS,
+        _ => packs::of(theme).map_or(&NORWEGIAN, |p| &p.remarks),
     }
 }
 
@@ -306,7 +492,10 @@ pub fn fast(theme: Theme) -> &'static str {
     match theme {
         Theme::Melee => "That is a multishine. Someone call a doctor for that thumb.",
         Theme::ProjectPlus => "Easy. That button has a family.",
-        _ => "Rolig nå, dette er ikke Birken.",
+        Theme::BatmanBegins => "Fast hands. The whole street is asleep now.",
+        Theme::PumpkinJack => "Slow down, seeds are flying everywhere.",
+        Theme::LegoGame => "Build mode! Nobody stops you now.",
+        _ => packs::of(theme).map_or("Rolig nå, dette er ikke Birken.", |p| p.fast),
     }
 }
 
@@ -315,12 +504,20 @@ pub fn empty(theme: Theme) -> &'static str {
     match theme {
         Theme::Melee => "No controller. That is a john.",
         Theme::ProjectPlus => "No controller found. Did you look under the box?",
-        _ => "Ingen kontroller her. Den er sikkert på hytta.",
+        Theme::BatmanBegins => "No controller. It vanished while you were talking.",
+        Theme::PumpkinJack => "No controller here. The crow says it was not him.",
+        Theme::LegoGame => "No controller. Some assembly required.",
+        _ => packs::of(theme).map_or("Ingen kontroller her. Den er sikkert på hytta.", |p| p.empty),
     }
 }
 
 /// Damage at which the target on the little TV is knocked out.
 pub const KNOCKOUT: u32 = 150;
+
+/// What the strip below the logo counts, and how many presses one of them takes.
+pub fn counted(theme: Theme) -> Option<(&'static str, f32)> {
+    packs::of(theme).map(|p| p.count)
+}
 
 /// Everything that is measured, for the cards with odd units.
 #[derive(Clone, Copy, Default)]
@@ -345,8 +542,61 @@ pub fn units(theme: Theme, m: Measured) -> (&'static str, Vec<(&'static str, Str
             "2% tripping",
             "This is Brawl again",
         ])),
-        _ => ("Norske måleenheter", norwegian_units(m.hz, m.best_cps, m.presses, m.circle_error, m.center_error)),
+        Theme::BatmanBegins => ("Units of the night", game_units(m, Odd {
+            rate: |hz| format!("{hz:.0} echoes per second"),
+            pace: |n| format!("{} batarangs per minute", n * 60),
+            count: ("Shadows used", 20.0),
+            round: ("The full moon", ["Perfectly round", "Slightly cloudy", "That is a croissant"]),
+            calm: ("Hiding skills", ["Not seen by anyone", "A curtain moved", "Set off three alarms"]),
+            wait: ["Waiting for the dark", "Still in the cave", "Roll the stick first", "Let go of the stick"],
+        })),
+        Theme::PumpkinJack => ("Units from the pumpkin patch", game_units(m, Odd {
+            rate: |hz| format!("{:.1} wing beats of a crow", hz / 4.0),
+            pace: |n| format!("{} holes per hour", n * 3600),
+            count: ("Seeds lost", 5.0),
+            round: ("Shape of the pumpkin", ["First prize at the fair", "Good for soup", "Looks like a pear"]),
+            calm: ("Haunted stick", ["The ghost sleeps", "Something breathes", "It walks at midnight"]),
+            wait: ["Waiting for midnight", "The shovel rests", "Roll the stick first", "Let go of the stick"],
+        })),
+        Theme::LegoGame => ("Units in bricks", game_units(m, Odd {
+            rate: |hz| format!("{hz:.0} bricks per second"),
+            pace: |n| format!("{} studs per minute", n * 600),
+            count: ("Benches smashed", 25.0),
+            round: ("Wheel test", ["A real wheel", "Rolls with a bump", "That is a square brick"]),
+            calm: ("Tower test", ["Stands like glued", "Leans a little", "Do not breathe"]),
+            wait: ["Looking for the box", "Sorting by color", "Roll the stick first", "Let go of the stick"],
+        })),
+        _ => match packs::of(theme) {
+            Some(p) => (p.title, p.units(m)),
+            None => ("Norske måleenheter", norwegian_units(m.hz, m.best_cps, m.presses, m.circle_error, m.center_error)),
+        },
     }
+}
+
+/// The odd units of one game.
+struct Odd {
+    rate: fn(f32) -> String,
+    pace: fn(u32) -> String,
+    /// What is counted, and how many presses one of them takes.
+    count: (&'static str, f32),
+    /// Name and three grades of the roundest circle and of the calmest center.
+    round: (&'static str, [&'static str; 3]),
+    calm: (&'static str, [&'static str; 3]),
+    /// Texts as long as nothing was measured, in the order of the lines without the count.
+    wait: [&'static str; 4],
+}
+
+fn game_units(m: Measured, o: Odd) -> Vec<(&'static str, String)> {
+    let grade = |v: Option<f32>, limits: [f32; 2], texts: [&str; 3], wait: &str| {
+        v.map_or(wait, |e| texts[if e < limits[0] { 0 } else if e < limits[1] { 1 } else { 2 }]).to_owned()
+    };
+    vec![
+        ("Update rate", if m.hz > 0.0 { (o.rate)(m.hz) } else { o.wait[0].into() }),
+        ("At your best pace", if m.best_cps > 0 { (o.pace)(m.best_cps) } else { o.wait[1].into() }),
+        (o.count.0, format!("{:.1}", m.presses as f32 / o.count.1)),
+        (o.round.0, grade(m.circle_error, [0.03, 0.08], o.round.1, o.wait[2])),
+        (o.calm.0, grade(m.center_error, [0.02, 0.06], o.calm.1, o.wait[3])),
+    ]
 }
 
 fn smash_units(m: Measured, names: [&'static str; 3], round: [&str; 3], calm: [&str; 3]) -> Vec<(&'static str, String)> {
@@ -474,11 +724,32 @@ mod tests {
 
     #[test]
     fn all_remarks_get_their_turn() {
-        for theme in [Theme::Norway, Theme::Melee, Theme::ProjectPlus] {
-            let seen: std::collections::HashSet<_> = (0..24).map(|i| remark(theme, i as f64 * 25.0 + 1.0)).collect();
-            assert_eq!(seen.len(), 24, "{theme:?}");
+        let all: Vec<Theme> = Theme::GROUPS.iter().flat_map(|g| g.1.iter().copied()).collect();
+        assert_eq!(all.iter().collect::<std::collections::HashSet<_>>().len(), all.len());
+        let loud: Vec<Theme> = all.into_iter().filter(|t| !t.is_quiet()).collect();
+        let mut seen = std::collections::HashSet::new();
+        for theme in &loud {
+            assert!(!theme.label().is_empty());
+            let n = remarks(*theme).len();
+            let shown: std::collections::HashSet<_> = (0..n).map(|i| remark(*theme, i as f64 * 25.0 + 1.0)).collect();
+            assert_eq!(shown.len(), n, "{theme:?}");
+            // Every theme has its own texts.
+            for text in shown.into_iter().chain([fast(*theme), empty(*theme), units(*theme, Measured::default()).0]) {
+                assert!(seen.insert(text), "{theme:?}: {text}");
+            }
+            for m in [Measured::default(), Measured { hz: 1000.0, best_cps: 9, presses: 80, circle_error: Some(0.05), center_error: Some(0.2) }] {
+                let lines = units(*theme, m).1;
+                assert_eq!(lines.len(), 5);
+                assert!(lines.iter().all(|l| !l.1.is_empty() && !l.1.contains("{}")), "{lines:?}");
+            }
         }
-        assert_eq!(Theme::SEASONS.len() + Theme::HOLIDAYS.len() + Theme::SMASH.len() + 1, Theme::ALL.len());
+        assert_eq!(packs::PACKS.len() + 6, loud.len());
+    }
+
+    #[test]
+    fn old_settings_find_their_theme() {
+        let s: Special = serde_json::from_str(r#"{"theme":"TrackmaniaNations"}"#).unwrap();
+        assert_eq!(s.theme, Some(Theme::StadiumRush));
     }
 
     #[test]

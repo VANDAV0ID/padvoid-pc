@@ -6,6 +6,7 @@
 use super::{Backend, Scan};
 use crate::catalog;
 use crate::hub::Device;
+use crate::keys::{KeyboardInfo, Reader};
 use crate::model::*;
 use evdev::{AbsoluteAxisCode as Abs, BusType, EventSummary, KeyCode as Key};
 use std::collections::HashMap;
@@ -123,6 +124,111 @@ fn probe(path: &Path) -> Option<DeviceInfo> {
     })
 }
 
+/// The keys that are not in the same place as on the first PC keyboards.
+const LATER: [(u16, u16); 19] = [
+    (96, 0x11C), (97, 0x11D), (98, 0x135), (99, 0x137), (100, 0x138), (102, 0x147), (103, 0x148), (104, 0x149), (105, 0x14B), (106, 0x14D),
+    (107, 0x14F), (108, 0x150), (109, 0x151), (110, 0x152), (111, 0x153), (119, 0x45), (125, 0x15B), (126, 0x15C), (127, 0x15D),
+];
+
+/// Linux counts the oldest keys like the scan codes, except Num Lock.
+fn place(code: u16) -> Option<crate::keys::Key> {
+    match code {
+        69 => Some(0x145),
+        1..=88 => Some(code),
+        _ => LATER.iter().find(|l| l.0 == code).map(|l| l.1),
+    }
+}
+
+fn read_keyboard(path: PathBuf, reader: Arc<Reader>) {
+    let Ok(mut dev) = evdev::Device::open(&path) else { return };
+    let info = describe(&dev, &path, "Keyboard");
+    let key = info.key.clone();
+    let keyboard = reader.keyboard(&key, || info);
+    loop {
+        if !wait_readable(dev.as_raw_fd()) {
+            continue;
+        }
+        let Ok(events) = dev.fetch_events() else { break };
+        // Keys that belong to other windows are dropped here.
+        let mine = reader.is_wanted() && reader.focused.load(std::sync::atomic::Ordering::Relaxed);
+        for e in events {
+            if let EventSummary::Key(e, code, value) = e.destructure()
+                && mine
+                && value < 2
+                && let Some(k) = place(code.code())
+            {
+                reader.feed(&keyboard, to_instant(e.timestamp()), k, value == 1);
+            }
+        }
+    }
+    reader.forget(|i| i.key != key);
+}
+
+/// What is known about a keyboard or mouse.
+fn describe(dev: &evdev::Device, path: &Path, what: &str) -> KeyboardInfo {
+    let id = dev.input_id();
+    KeyboardInfo {
+        key: path.display().to_string(),
+        name: dev.name().unwrap_or(what).to_owned(),
+        vid: Some(id.vendor()),
+        pid: Some(id.product()),
+        link: Some(match id.bus_type() {
+            BusType::BUS_USB => Link::Usb,
+            BusType::BUS_BLUETOOTH => Link::Bluetooth,
+            BusType::BUS_VIRTUAL => Link::Virtual,
+            _ => Link::Unknown,
+        }),
+        port: path.file_name().and_then(|n| crate::usb::from_sysfs(&std::fs::canonicalize(Path::new("/sys/class/input").join(n)).ok()?)),
+    }
+}
+
+fn read_mouse(path: PathBuf, reader: Arc<crate::mouse::Reader>) {
+    use crate::mouse::{BACK, FORWARD, LEFT, MIDDLE, NOTCH, RIGHT};
+    use evdev::RelativeAxisCode as Rel;
+    let Ok(mut dev) = evdev::Device::open(&path) else { return };
+    let info = describe(&dev, &path, "Mouse");
+    let fine = dev.supported_relative_axes().is_some_and(|a| a.contains(Rel::REL_WHEEL_HI_RES));
+    let key = info.key.clone();
+    let mouse = reader.mouse(&key, || info);
+    let mut step = (0, 0);
+    loop {
+        if !wait_readable(dev.as_raw_fd()) {
+            continue;
+        }
+        let Ok(events) = dev.fetch_events() else { break };
+        let mine = reader.is_wanted() && reader.focused.load(std::sync::atomic::Ordering::Relaxed);
+        let mut live = mouse.live();
+        for e in events.filter(|_| mine) {
+            let at = to_instant(e.timestamp());
+            match e.destructure() {
+                EventSummary::RelativeAxis(_, Rel::REL_X, v) => step.0 += v,
+                EventSummary::RelativeAxis(_, Rel::REL_Y, v) => step.1 += v,
+                EventSummary::RelativeAxis(_, Rel::REL_WHEEL_HI_RES, v) => live.scrolled(at, v, false),
+                EventSummary::RelativeAxis(_, Rel::REL_WHEEL, v) if !fine => live.scrolled(at, v * NOTCH, false),
+                EventSummary::RelativeAxis(_, Rel::REL_HWHEEL, v) => live.scrolled(at, v * NOTCH, true),
+                EventSummary::Key(_, code, v) if v < 2 => {
+                    let button = match code {
+                        Key::BTN_LEFT => LEFT,
+                        Key::BTN_RIGHT => RIGHT,
+                        Key::BTN_MIDDLE => MIDDLE,
+                        Key::BTN_SIDE | Key::BTN_BACK => BACK,
+                        Key::BTN_EXTRA | Key::BTN_FORWARD => FORWARD,
+                        _ => continue,
+                    };
+                    live.button(at, button, v == 1);
+                }
+                // Both directions of one report belong together.
+                EventSummary::Synchronization(..) => {
+                    let (x, y) = std::mem::take(&mut step);
+                    live.moved(at, x, y);
+                }
+                _ => {}
+            }
+        }
+    }
+    reader.forget(|i| i.key != key);
+}
+
 /// Kernel event times use the wall clock, and the rest of the app uses `Instant`.
 fn to_instant(t: SystemTime) -> Instant {
     let now = Instant::now();
@@ -222,6 +328,39 @@ impl Backend for LinuxBackend {
 
     fn scan(&self) -> Scan {
         Scan { devices: event_nodes().iter().filter_map(|p| probe(p)).collect(), ..Default::default() }
+    }
+
+    fn read_keyboards(&self, reader: Arc<Reader>) {
+        let mut found = 0;
+        for path in event_nodes() {
+            let Ok(dev) = evdev::Device::open(&path) else { continue };
+            let is_keyboard = dev.supported_keys().is_some_and(|k| k.contains(Key::KEY_A) && k.contains(Key::KEY_ENTER));
+            if is_keyboard {
+                found += 1;
+                let reader = reader.clone();
+                std::thread::spawn(move || read_keyboard(path, reader));
+            }
+        }
+        if found == 0 {
+            reader.set_problem(Some("No keyboard could be opened. Add your user to the group \"input\" and sign in again.".into()));
+        }
+    }
+
+    fn read_mice(&self, reader: Arc<crate::mouse::Reader>) {
+        let mut found = 0;
+        for path in event_nodes() {
+            let Ok(dev) = evdev::Device::open(&path) else { continue };
+            let is_mouse = dev.supported_relative_axes().is_some_and(|a| a.contains(evdev::RelativeAxisCode::REL_X))
+                && dev.supported_keys().is_some_and(|k| k.contains(Key::BTN_LEFT));
+            if is_mouse {
+                found += 1;
+                let reader = reader.clone();
+                std::thread::spawn(move || read_mouse(path, reader));
+            }
+        }
+        if found == 0 {
+            reader.set_problem(Some("No mouse could be opened. Add your user to the group \"input\" and sign in again.".into()));
+        }
     }
 
     fn open(&self, device: Arc<Device>) -> Result<(), String> {

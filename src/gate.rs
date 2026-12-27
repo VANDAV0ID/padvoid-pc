@@ -115,12 +115,12 @@ impl Gate {
 
     /// The gate of a controller, from the edge once it has been rolled, and from its type before.
     pub fn detect(shape: Shape, family: Family, right: bool, edge: &Outline) -> Gate {
-        let known = match shape {
+        let known = match shape.model() {
             Shape::N64 => Gate::N64,
-            Shape::GameCube => Gate::GameCube,
+            Shape::GameCube | Shape::GcUltimate => Gate::GameCube,
             // One half of it is a real GameCube controller.
             Shape::Cubstraption if !right => Gate::GameCube,
-            _ if family == Family::GameCube && !shape.is_box() => Gate::GameCube,
+            _ if matches!(family, Family::GameCube | Family::GcUltimate) && !shape.is_box() => Gate::GameCube,
             _ => Gate::Circle,
         };
         if known != Gate::Circle || shape.is_box() || !edge.complete() {
@@ -258,7 +258,7 @@ impl Surround {
         };
         let (dead, size) = match setup.dead {
             // Melee's own deadzone matters more there than what the controller does.
-            Dead::Auto if shape.has_gamecube_names() || family == Family::GameCube => (Dead::Square, units.position(DEAD)),
+            Dead::Auto if shape.has_gamecube_names() || matches!(family, Family::GameCube | Family::GcUltimate) => (Dead::Square, units.position(DEAD)),
             Dead::Auto => hole.found().unwrap_or((Dead::Off, 0.0)),
             d => (d, setup.size),
         };

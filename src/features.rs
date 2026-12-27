@@ -66,7 +66,7 @@ pub fn profile_for<'a>(info: &DeviceInfo, list: &'a [Profile]) -> Option<&'a Pro
             Family::DualShock3 => "DualShock 3",
             Family::SwitchPro => "Switch Pro",
             Family::JoyCon => "Joy-Con",
-            Family::Generic | Family::XInputCompatible | Family::BoxController | Family::GameCube => "Generic",
+            Family::Generic | Family::XInputCompatible | Family::BoxController | Family::GameCube | Family::GcUltimate => "Generic",
             _ => return None,
         }
     };

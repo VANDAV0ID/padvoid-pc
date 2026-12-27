@@ -52,6 +52,8 @@ pub struct Hub {
 
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct UsbPort {
+    /// Tells this port from every other one, also on a hub of the same kind.
+    pub location: Option<String>,
     /// Number of the port on the hub that the controller is plugged into.
     pub port: Option<u32>,
     /// Hubs between the controller and the PC's own ports, nearest first.
@@ -126,6 +128,7 @@ pub fn from_sysfs(device: &std::path::Path) -> Option<UsbPort> {
         }
     }
     Some(UsbPort {
+        location: Some(own.to_string_lossy().into_owned()),
         port: path.rsplit('.').next().and_then(|p| p.parse().ok()),
         hubs,
         host,
@@ -162,7 +165,7 @@ pub fn advice(p: &UsbPort, drops: usize) -> Vec<Advice> {
             Level::Warning,
             "The connection was lost several times",
             format!(
-                "The controller vanished {drops} times in the last 10 minutes. If you did not unplug it, the cable or the \
+                "The device vanished {drops} times in the last 10 minutes. If you did not unplug it, the cable or the \
                  port is loose."
             ),
         );
@@ -171,7 +174,7 @@ pub fn advice(p: &UsbPort, drops: usize) -> Vec<Advice> {
         add(
             Level::Warning,
             "Low speed connection",
-            "At 1.5 Mbit/s, a controller cannot send more than 125 reports per second. This is how the controller was built. No \
+            "At 1.5 Mbit/s, a device cannot send more than 125 reports per second. This is how the device was built. No \
              other port changes it."
                 .into(),
         );
@@ -184,7 +187,7 @@ pub fn advice(p: &UsbPort, drops: usize) -> Vec<Advice> {
             let level = if n > 1 || powered_by_pc { Level::Warning } else { Level::Note };
             let title = if n > 1 { "Connected through several hubs" } else { "Connected through a hub" };
             let mut text = format!(
-                "The controller goes through {what}. All devices on it share one connection to the PC, which can add jitter. \
+                "The device goes through {what}. All devices on it share one connection to the PC, which can add jitter. \
                  Ports on monitors, keyboards and the front of some cases are hubs too."
             );
             if powered_by_pc {
@@ -196,17 +199,17 @@ pub fn advice(p: &UsbPort, drops: usize) -> Vec<Advice> {
     }
     if let Some(hz) = p.highest_rate().filter(|h| *h <= 125) {
         let ms = 1000 / hz.max(1);
-        let text = format!("The controller asks to be read {hz} times per second at most, which is up to {ms} ms between reports.");
+        let text = format!("The device asks to be read {hz} times per second at most, which is up to {ms} ms between reports.");
         add(Level::Note, "Slow polling by design", text);
     }
     if let Some(ma) = p.max_ma.filter(|m| *m > 500 && p.port_usb3 == Some(false)) {
-        add(Level::Warning, "The port may not give enough power", format!("The controller asks for {ma} mA. A USB 2 port gives 500 mA."));
+        add(Level::Warning, "The port may not give enough power", format!("The device asks for {ma} mA. A USB 2 port gives 500 mA."));
     }
     if p.neighbours.len() >= 4 {
         add(
             Level::Note,
             "Many devices share this hub",
-            format!("{} other devices are connected next to the controller. Cameras, drives and audio devices use the most time.", p.neighbours.len()),
+            format!("{} other devices are connected next to it. Cameras, drives and audio devices use the most time.", p.neighbours.len()),
         );
     }
     v.sort_by_key(|a| std::cmp::Reverse(a.level));
@@ -214,7 +217,7 @@ pub fn advice(p: &UsbPort, drops: usize) -> Vec<Advice> {
         v.push(Advice {
             level: Level::Good,
             title: "This port is a good choice".into(),
-            text: "The controller is connected directly to the PC, and the port reports no problem.".into(),
+            text: "The device is connected directly to the PC, and the port reports no problem.".into(),
         });
     }
     v

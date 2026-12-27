@@ -1,0 +1,798 @@
+# Russian. English, a tab, then the translation. {} stands for a number or a name.
+Settings	Настройки
+Input viewer	Показ ввода
+Keyboard	Клавиатура
+Mouse	Мышь
+Reaction test	Тест реакции
+Speedrunning	Спидраны
+Mods	Моды
+Live	Сейчас
+Sticks	Стики
+Latency	Задержка
+Device	Устройство
+Looks	Внешний вид
+Special themes	Особые темы
+Parts	Разделы
+Function	Работа
+Hotkeys	Горячие клавиши
+Online data	Данные из сети
+Feedback	Отзывы
+About	О программе
+Language	Язык
+Looking for controllers	Поиск контроллеров
+1 controller connected	Подключён 1 контроллер
+{} controllers connected	Подключено контроллеров: {}
+Paired, not connected	Сопряжён, не подключён
+Paired controllers that are off	Сопряжённые контроллеры, которые выключены
+Disabled	Отключён
+Enable	Включить
+Disable {}?	Отключить {}?
+Cancel	Отмена
+Finish	Готово
+Start	Старт
+Stop	Стоп
+Reset	Сбросить
+Default	По умолчанию
+None	Нет
+Unknown	Неизвестно
+Automatic	Автоматически
+Automatic ({})	Автоматически ({})
+Disconnect {} wireless	Отсоединить беспроводные: {}
+Copy details	Копировать сведения
+Details copied.	Сведения скопированы.
+No controller is connected.	Нет подключённого контроллера.
+No wireless controller is connected.	Нет подключённого беспроводного контроллера.
+Battery {}	Батарея {}
+Connection	Соединение
+Connected at	Подключено к
+Driver	Драйвер
+Version	Версия
+Type	Тип
+Input method	Способ ввода
+Kind	Вид
+Identity	Идентификация
+Manufacturer	Производитель
+Serial number	Серийный номер
+Bluetooth address	Адрес Bluetooth
+Vendor ID	ID производителя
+Product ID	ID продукта
+Device ID	ID устройства
+Not reported	Не указано
+Not found	Не найдено
+Not measured	Не измерено
+Not tested	Не проверено
+Nothing yet	Пока ничего
+No data	Нет данных
+Left	Влево
+Right	Вправо
+Up	Вверх
+Down	Вниз
+Up left	Вверх-влево
+Up right	Вверх-вправо
+Down left	Вниз-влево
+Down right	Вниз-вправо
+Left stick	Левый стик
+Right stick	Правый стик
+Left trigger	Левый триггер
+Right trigger	Правый триггер
+Right button	Правая кнопка
+Middle	Середина
+Back	Назад
+Forward	Вперёд
+Wheel	Колесо
+Buttons	Кнопки
+Triggers	Триггеры
+Gate	Рамка
+Gate: {}	Рамка: {}
+Deadzone	Мёртвая зона
+Deadzone: {}	Мёртвая зона: {}
+Angle	Угол
+Tilt	Наклон
+Average tilt	Средний наклон
+Pressed	Нажато
+Presses	Нажатия
+{} presses	Нажатий: {}
+1 press	1 нажатие
+held	удержано
+Last held for	Последнее удержание
+Last held for {}	Последнее удержание {}
+best {}	рекорд {}
+best {}/s	рекорд {}/с
+{} per minute	{} в минуту
+{} per second	{} в секунду
+Per minute	В минуту
+Per second	В секунду
+Clicks per second	Кликов в секунду
+Inputs per minute	Вводов в минуту
+inputs per minute	вводов в минуту
+Press a button	Нажмите кнопку
+Last button	Последняя кнопка
+Set buttons	Назначить кнопки
+Usual buttons	Обычные кнопки
+Press {} on your controller ({} of {})	Нажмите {} на контроллере ({} из {})
+Controller picture	Рисунок контроллера
+Layout: {}	Раскладка: {}
+Vibration	Вибрация
+Vibrate	Вибрировать
+Strong motor, left	Сильный мотор, слева
+Weak motor, right	Слабый мотор, справа
+Brightness	Яркость
+Lights	Подсветка
+Gyroscope	Гироскоп
+Pitch	Тангаж
+Yaw	Рыскание
+Roll	Крен
+Recenter	Центрировать
+Correct drift	Исправлять дрейф
+Drift at rest	Дрейф в покое
+Noise at rest	Шум в покое
+Polling rate	Частота опроса
+Average	Среднее
+Average over	Среднее за
+Fastest	Быстрее всего
+Slowest	Медленнее всего
+Shortest	Короче всего
+Longest	Дольше всего
+Jitter	Джиттер
+Since reset	С момента сброса
+Resolution	Разрешение
+Resolution in bits	Разрешение в битах
+Data rate	Скорость данных
+Interval	Интервал
+Time between reports	Время между отчётами
+Average of {} s of input	Среднее за {} с ввода
+Move a stick to measure	Двигайте стик для измерения
+Move slowly	Двигайте медленно
+{}% done	Готово {}%
+Supply voltage	Напряжение питания
+Signal voltages	Напряжения сигнала
+Stick values	Значения стиков
+Movement at rest	Движение в покое
+Estimate	Оценка
+1 thing to look at	1 замечание
+{} things to look at	Замечаний: {}
+Ring test	Тест с кольцом
+Snapback viewer	Просмотр snapback
+Drift	Дрейф
+Center error	Ошибка центра
+Circle error	Ошибка круга
+Average reach	Средний ход
+Longest reach	Наибольший ход
+Shortest reach	Наименьший ход
+Furthest tilt by direction	Наибольший наклон по направлениям
+Furthest left	Дальше всего влево
+Furthest right	Дальше всего вправо
+Furthest up	Дальше всего вверх
+Furthest down	Дальше всего вниз
+Edge rolled	Пройдено края
+Center skip	Скачок у центра
+Snapping	Прилипание к осям
+Asymmetry	Асимметрия
+Even in all directions	Ровно во всех направлениях
+Uneven by	Неровность
+Middle of the ring, X and Y	Середина кольца, X и Y
+Left-right against up-down	Влево-вправо против вверх-вниз
+Diagonals against straight	Диагонали против прямых
+Turning left against right	Вращение влево против вправо
+Rounds differ by	Круги отличаются на
+Deepest dip	Самый глубокий провал
+Roll along the ring, {}% done	Ведите вдоль кольца, готово {}%
+Waiting for a release	Ожидание отпускания
+Push the stick to its edge and let it snap back.	Отведите стик до края и дайте ему отскочить.
+Largest swing after	Наибольший отскок через
+Still after	Покой через
+Not turned yet	Ещё не вращали
+Not finished	Не закончено
+Roll it first	Сначала прокрутите
+Roll it, {}	Прокрутите, {}
+{} rounds	Кругов: {}
+{} times	{} раз
+Measured now	Измерено сейчас
+Measured in the lab	Измерено в лаборатории
+Camera test	Тест с камерой
+Compare two controllers	Сравнить два контроллера
+PadVoid display delay	Задержка показа PadVoid
+Wait for the next report	Ожидание следующего отчёта
+Flick a stick	Резко отклоните стик
+Press both	Нажмите оба
+Start over	Начать заново
+No clear difference	Явной разницы нет
+Usual time	Обычное время
+Clean. No game notices this.	Чисто. Ни одна игра этого не заметит.
+Strong. Games see a short tilt to the other side.	Сильно. Игры видят короткий наклон в другую сторону.
+USB port	Порт USB
+Compare ports	Сравнить порты
+Port	Порт
+Plugged into	Подключено в
+On the same hub	На том же хабе
+Hubs in between	Хабов по пути
+Power it may use	Допустимый ток
+Connected through a hub	Подключено через хаб
+None found	Ничего не найдено
+This port is a good choice	Этот порт — хороший выбор
+Look up online	Найти в сети
+What is sent	Что передаётся
+Low polling rate	Низкая частота опроса
+Uneven gaps	Неровные промежутки
+The connection was lost several times	Соединение несколько раз пропадало
+Highest polling rate	Наибольшая частота опроса
+Asks for {} Hz	Просит {} Гц
+Port {}	Порт {}
+{} on the PC	{} на ПК
+{} (no own power)	{} (без своего питания)
+Keys	Клавиши
+Speed & latency	Скорость и задержка
+Hall effect	Эффект Холла
+Gaming	Для игр
+Guide	Справка
+Keys tested	Проверено клавиш
+Down now	Нажаты сейчас
+Most at once	Больше всего сразу
+Latest keys	Последние клавиши
+Press a key	Нажмите клавишу
+Press every key once. Each one that arrives gets a color.	Нажмите каждую клавишу один раз. Дошедшие окрасятся.
+Press some keys. PadVoid reads them only while this page is open and the window is in front. Nothing is saved.	Нажмите несколько клавиш. PadVoid читает их, только пока эта страница открыта и окно впереди. Ничего не сохраняется.
+Key travel	Ход клавиши
+Actuation point	Точка срабатывания
+Rapid trigger	Rapid trigger
+Deepest	Глубже всего
+Travel and calibration	Ход и калибровка
+Press a key slowly	Медленно нажмите клавишу
+Double presses	Двойные нажатия
+Opposite directions (SOCD)	Противоположные направления (SOCD)
+Counter-strafing	Counter-strafing
+Buttons & wheel	Кнопки и колесо
+Movement	Движение
+Click & aim	Клики и прицел
+DPI & sensitivity	DPI и чувствительность
+Move the mouse	Двигайте мышь
+Double clicks	Двойные клики
+Clicks	Клики
+Click speed	Скорость кликов
+Click to start	Нажмите, чтобы начать
+Click here	Нажмите здесь
+Click here as fast as you can	Кликайте здесь как можно быстрее
+Click to try again	Нажмите, чтобы повторить
+Your best	Ваш рекорд
+Best	Рекорд
+Best: {}	Рекорд: {}
+Best round	Лучший раунд
+Best average	Лучшее среднее
+Best second	Лучшая секунда
+Target {} of {}, {} missed	Цель {} из {}, промахов: {}
+Hold the left button here	Удерживайте здесь левую кнопку
+Distance	Расстояние
+Distance for a full turn	Расстояние полного оборота
+Your game	Ваша игра
+Sensitivity	Чувствительность
+Sizes	Размеры
+Pointer jumps	Скачки указателя
+Angle snapping	Коррекция угла
+Smoothing	Сглаживание
+Path of the last seconds	След последних секунд
+Movement of the last 3 seconds	Движение за последние 3 секунды
+Hands off	Уберите руки
+Watching	Наблюдение
+Perfectly still	Полный покой
+Probably on	Вероятно, включено
+Measure the real DPI	Измерить настоящий DPI
+DPI in your software	DPI в вашей программе
+Lift-off distance	Высота отрыва
+Any button	Любая кнопка
+Average {}	Среднее {}
+Your last runs: {}	Последние серии: {}
+Too early	Слишком рано
+Get ready	Приготовьтесь
+Your turn	Ваш ход
+Press any button as soon as the light comes on.	Нажмите любую кнопку, как только загорится свет.
+Press the button that is shown as soon as it appears. A wrong one does not count.	Нажмите показанную кнопку, как только она появится. Неверная не считается.
+Practice	Тренировка
+Measurements	Измерения
+Frame data	Данные кадров
+Character	Персонаж
+Success	Получилось
+Perfect	Идеально
+Good	Хорошо
+{} early	{} рано
+{} late	{} поздно
+Missed	Мимо
+Wrong button	Не та кнопка
+Wrong direction	Не то направление
+Search all characters	Искать по всем персонажам
+Getting started	С чего начать
+Exact times	Точное время
+Glossary	Словарь
+Tools	Инструменты
+Before a run: {} of {}	Перед забегом: {} из {}
+How PadVoid helps	Чем помогает PadVoid
+Clear the list	Очистить список
+{} words	Слов: {}
+Frames and time	Кадры и время
+Frames per second	Кадров в секунду
+Milliseconds	Миллисекунды
+Frames	Кадры
+Measure a run from its video	Измерить забег по видео
+Controllers and rules	Контроллеры и правила
+Check the sticks	Проверить стики
+Measure the delay	Измерить задержку
+Count your mashing	Посчитать мэшинг
+Sources:	Источники:
+Controller mods	Моды контроллеров
+All mods	Все моды
+Where to get them	Где их взять
+Before you start	Прежде чем начать
+Before and after	До и после
+Every controller	Любой контроллер
+Everything	Всё
+Shell and grip	Корпус и хват
+Boards and power	Платы и питание
+Weight and vibration	Вес и вибрация
+Arcade and box	Аркадные и box
+No tools	Без инструментов
+Screwdriver	Отвёртка
+Steady hands	Твёрдая рука
+Soldering	Пайка
+Test the sticks	Проверить стики
+Test shield drops	Проверить shield drop
+Test it live	Проверить вживую
+Test the delay	Проверить задержку
+Look at the device	Посмотреть устройство
+Good questions for a seller	Хорошие вопросы продавцу
+In tournaments	На турнирах
+Save as before	Сохранить как «до»
+Forget	Забыть
+Nothing saved yet	Пока ничего не сохранено
+Saved on {}	Сохранено {}
+Before	До
+Now	Сейчас
+Difference	Разница
+The same	Без изменений
+Better by {}	Лучше на {}
+Worse by {}	Хуже на {}
+{}: off center after release	{}: смещение после отпускания
+{}: way to the edge	{}: ход до края
+{}: uneven circle	{}: неровный круг
+{}: snapback	{}: snapback
+{}: furthest value	{}: наибольшее значение
+Search, for example drift or soldering	Поиск, например drift или soldering
+Nothing found. Try another word or another controller.	Ничего не найдено. Попробуйте другое слово или контроллер.
+Hall effect sticks	Стики на эффекте Холла
+TMR sticks	Стики TMR
+Stick calibration	Калибровка стиков
+Notches	Насечки
+Snapback module	Модуль от snapback
+New stick box	Новый механизм стика
+Other stick caps	Другие шляпки стиков
+Tension rings	Кольца натяжения
+Smooth gate	Гладкая рамка
+Eight-sided gate	Восьмигранная рамка
+New N64 stick	Новый стик N64
+Mouse click buttons	Кнопки с кликом мыши
+Tactile Z button	Тактильная кнопка Z
+Recessed buttons	Утопленные кнопки
+Clicky button kits	Наборы кликающих кнопок
+Back buttons	Задние кнопки
+D-pad tape	Лента на крестовине
+Another D-pad	Другая крестовина
+Fresh rubber pads	Новые резинки
+Other key switches	Другие переключатели
+Trigger plugs	Заглушки триггеров
+Trigger springs	Пружины триггеров
+Clicky triggers	Кликающие триггеры
+Trigger stops	Упоры триггеров
+Trigger extenders	Удлинители триггеров
+New shell	Новый корпус
+Paint and dye	Краска
+Grips	Накладки
+Accessibility parts	Детали для доступности
+PhobGCC board	Плата PhobGCC
+Wireless kits	Беспроводные наборы
+Open arcade board	Открытая аркадная плата
+USB-C port	Порт USB-C
+Another cable	Другой кабель
+Larger battery	Батарея больше
+Vibration motors out	Без моторов вибрации
+Main color	Основной цвет
+Accent color	Цвет акцента
+Colors	Цвета
+Color themes	Цветовые темы
+My own colors	Мои цвета
+RGB color cycle	Смена цветов RGB
+Shape and effects	Форма и эффекты
+Corner radius	Скругление углов
+Size of everything	Размер всего
+Stick circle size	Размер круга стика
+Line width	Толщина линий
+Stick trail	След стика
+Stick outline	Контур стика
+Glow around stick lines	Свечение линий стика
+Drawn controller	Рисунок контроллера
+Own controller color	Свой цвет контроллера
+Original button colors	Родные цвета кнопок
+Decorations	Украшения
+Show decorations	Показывать украшения
+Follow the calendar	Следовать календарю
+Amount	Количество
+Seasons	Времена года
+Holidays	Праздники
+Games	Игры
+Movies	Фильмы
+Countries	Страны
+Memes	Мемы
+Humor	Юмор
+Remarks and odd units	Шутки и странные единицы
+Norwegian humor	Норвежский юмор
+Today: {}	Сегодня: {}
+Notifications and updates are off	Уведомления и обновления выключены
+Remarks about odd results	Замечания о необычных результатах
+Keep above other windows	Поверх других окон
+Keep PadVoid above other windows	Держать PadVoid поверх других окон
+Use hotkeys	Использовать горячие клавиши
+Combinations	Сочетания
+Controller combinations	Сочетания на контроллере
+Show or hide PadVoid	Показать или скрыть PadVoid
+Open or close the input viewer	Открыть или закрыть показ ввода
+Open input viewer	Открыть показ ввода
+Select the next controller	Выбрать следующий контроллер
+Disconnect all wireless controllers	Отсоединить все беспроводные контроллеры
+Disconnect the selected controller	Отсоединить выбранный контроллер
+Reset readings	Сбросить измерения
+Window for OBS	Окно для OBS
+Background	Фон
+Green	Зелёный
+Blue	Синий
+Magenta	Пурпурный
+Red	Красный
+Hue	Оттенок
+Saturation	Насыщенность
+Window	Окно
+Title bar	Заголовок окна
+Settings file	Файл настроек
+Downloaded data	Загруженные данные
+Smash page	Страница Smash
+Live tab	Вкладка «Сейчас»
+Sticks tab	Вкладка «Стики»
+Latency tab	Вкладка «Задержка»
+Device tab	Вкладка «Устройство»
+Other tabs and lists	Другие вкладки и списки
+Good to include	Полезно приложить
+Made by VANDAV0ID and Claude	Авторы: VANDAV0ID и Claude
+Copy Discord name	Скопировать имя в Discord
+Open gamepadla.com	Открыть gamepadla.com
+Open gamepadcontroller.com	Открыть gamepadcontroller.com
+Update number every	Обновлять число каждые
+Hold for	Удерживать
+Inner deadzone	Внутренняя мёртвая зона
+last 1	последний 1
+Move	Приём
+Force	Усилие
+Travel	Ход
+How it works	Как это работает
+How a switch feels	Как ощущается переключатель
+Layout	Раскладка
+Movement tech	Приёмы движения
+Grabs	Захваты
+Aerials	Атаки в воздухе
+Dodges	Уклонения
+Specials	Особые приёмы
+Ground attacks	Атаки на земле
+Your choice	Ваш выбор
+Safe	Надёжно
+Total	Всего
+Spread	Разброс
+Controller	Контроллер
+Circle	Круг
+Square	Квадрат
+Stick	Стик
+Comparison	Сравнение
+Stick zones	Зоны стика
+Steps	Шаги
+Global hotkeys	Глобальные горячие клавиши
+Good to know	Полезно знать
+If something is wrong	Если что-то не так
+What it shows	Что это показывает
+Connector	Разъём
+Wireless receiver	Беспроводной приёмник
+Debounce time	Время антидребезга
+Scan rate	Частота сканирования
+Fastest repeat	Самый быстрый повтор
+Held for	Удержано
+Lets go after	Отпускает через
+English is the default. Choose another language here, and everything changes at once.	По умолчанию выбран английский. Выберите здесь другой язык, и всё сразу изменится.
+Longer explanations, game terms and jokes can stay in English.	Длинные пояснения, игровые термины и шутки могут остаться на английском.
+Disconnect	Отсоединить
+Disable	Отключить
+Switch off	Выключить
+Read	Читать
+Signal X	Сигнал X
+Signal Y	Сигнал Y
+furthest {}	дальше всего {}
+Adapter port {}	Порт адаптера {}
+Not reached yet	Ещё не достигнуто
+Functions to test on this controller	Функции для проверки на этом контроллере
+Centered	По центру
+Press it	Нажмите
+Both pressed	Обе нажаты
+No motors	Нет моторов
+Movement detected	Движение замечено
+Turn the controller	Поверните контроллер
+Skip	Пропустить
+Reset all settings	Сбросить все настройки
+Restore default looks	Вернуть обычный вид
+Restore default hotkeys	Вернуть обычные горячие клавиши
+Press the keys	Нажмите клавиши
+Hold two or more buttons	Удерживайте две или больше кнопок
+Use my own colors	Использовать мои цвета
+A special theme is on	Включена особая тема
+{} covers the colors below.	{} закрывает цвета ниже.
+Slower than it could be	Медленнее, чем могло бы быть
+Reports arrive unevenly	Отчёты приходят неровно
+The connection was lost once	Соединение один раз пропало
+The battery is nearly empty	Батарея почти разряжена
+{} pressed twice by itself, {} times	{}: сама нажалась дважды, {} раз
+{} has been down for a long time	{}: нажата уже долго
+If nobody holds it, the button is stuck.	Если её никто не держит, кнопка застряла.
+No ring noticed	Кольцо не замечено
+The ring is very tight	Кольцо очень тесное
+Roll both ways	Вращайте в обе стороны
+Roll 3 rounds	Сделайте 3 круга
+Press every button	Нажмите каждую кнопку
+Press and let go	Нажмите и отпустите
+No key depth yet	Глубины клавиш пока нет
+Move a stick	Двигайте стик
+Stick delay	Задержка стика
+Button delay	Задержка кнопки
+Push both	Толкните оба
+Press now	Нажмите сейчас
+Wait for the flash	Ждите вспышки
+Click Start.	Нажмите «Старт».
+This round starts again.	Этот раунд начнётся заново.
+Too late	Слишком поздно
+Wrong way	Не в ту сторону
+Your average	Ваше среднее
+New best average	Новое лучшее среднее
+You win	Вы победили
+You lose	Вы проиграли
+{} in a row	{} подряд
+Your curve	Ваша кривая
+No button	Нет кнопки
+No direction	Нет направления
+Too much	Слишком много
+Good timing	Хорошее время
+Left and right	Влево и вправо
+Up and down	Вверх и вниз
+Draw fast circles	Рисуйте быстрые круги
+Buttons and wells	Кнопки и углубления
+Filled body	Залитый корпус
+Lines and symbols	Линии и символы
+Layout and window	Раскладка и окно
+Measure first	Сначала измерьте
+Words worth knowing	Полезные слова
+World record	Мировой рекорд
+Look up again	Найти снова
+Read on Wikipedia	Читать в Википедии
+Works with {}.	Работает с {}.
+Tested with {}	Проверено с {}
+Held for {} ms	Удержано {} мс
+{} ms later	через {} мс
+{} of the last {}	{} из последних {}
+{} units	{} ед.
+{} steps	Шагов: {}
+Shield, stick left or right	Щит, стик влево или вправо
+Curve down the gate	Ведите вниз вдоль рамки
+left	слева
+right	справа
+Slippi mode	Режим Slippi
+The {} stick rests at {}	Стик ({}): в покое показывает {}
+The {} stick only reaches {}	Стик ({}): достаёт только до {}
+The {} trigger rests at {}	Триггер ({}): в покое показывает {}
+The {} trigger stops at {}	Триггер ({}): останавливается на {}
+The {} stick swings back by {}	Стик ({}): отскакивает на {}
+The circle sits {} too far {}	Круг смещён на {}, сторона: {}
+A dip of {} near {}°	Провал {} около {}°
+A bump of {} near {}°	Выступ {} около {}°
+Diagonals read {} further	Диагонали показывают на {} больше
+Diagonals read {} shorter	Диагонали показывают на {} меньше
+The wheel jumped back {} times	Колесо отскочило назад {} раз
+The mouse seems to straighten lines	Мышь, похоже, выпрямляет линии
+up	сверху
+down	снизу
+{} at {}°	{}, {}°
+{} and {}	{} / {}
+{} to {} ms over {}	{}–{} мс, {}
+You	Вы
+points	очки
+Speedrunning Tech	Приёмы спидрана
+KBM viewer	Просмотр KBM
+Open KBM viewer	Открыть просмотр KBM
+Open or close the KBM viewer	Открыть или закрыть просмотр KBM
+Keyboard and mouse for OBS	Клавиатура и мышь для OBS
+Keys, mouse and window	Клавиши, мышь и окно
+Keys and buttons	Клавиши и кнопки
+Mouse to the left of the keys	Мышь слева от клавиш
+Movement of the mouse	Движение мыши
+Off leaves only the values, which then fill the window.	Если выключить, останутся только значения на всё окно.
+Turning controller	Поворачивающийся геймпад
+For controllers that send motion data.	Для геймпадов, которые передают движение.
+Gyro tab	Вкладка гироскопа
+No motion data	Нет данных о движении
+Position	Положение
+Speed of turning	Скорость поворота
+Quality	Качество
+Spirit level	Уровень
+Full turn test	Тест полного оборота
+Aiming with the gyro	Прицеливание гироскопом
+Center the pointer	Указатель в центр
+Fastest turn	Самый быстрый поворот
+Strongest shake	Самая сильная встряска
+By topic	По теме
+Easiest first	Сначала лёгкие
+Hardest first	Сначала сложные
+Quickest first	Сначала быстрые
+Very easy	Очень легко
+Easy	Легко
+Medium	Средне
+Hard	Сложно
+For experts	Для экспертов
+Without soldering	Без пайки
+A day	День
+What makes Brawl special	Чем особенен Brawl
+What makes Smash 4 special	Чем особенен Smash 4
+What makes Ultimate special	Чем особенен Ultimate
+No controller	Нет геймпада
+Two walls	Две стены
+Full tilt counts as	Полный наклон равен
+Speed	Скорость
+Height	Высота
+Highest speed	Наибольшая скорость
+Presses of A per second	Нажатий A в секунду
+Jumps in a row	Прыжков подряд
+Last chain	Последняя серия
+The first frame that works	Первый подходящий кадр
+Later frames that work	Следующие подходящие кадры
+Center	Центр
+Full speed	Полная скорость
+Full tilt	Полный наклон
+Your last tries	Твои последние попытки
+{} of {}, {} perfect, best streak {}	{} из {}, идеальных {}, лучшая серия {}
+Long jump	Прыжок в длину
+Slide kick	Удар в скольжении
+Wall kick	Прыжок от стены
+Double jump	Двойной прыжок
+Triple jump	Тройной прыжок
+Running	Бежит
+Standing	Стоит
+Landing	Приземление
+On the ground	На земле
+1 frame	1 кадр
+{} frames	{} кадров
+{} after landing.	{} после приземления.
+{} after the jump.	{} после прыжка.
+{} too late.	Поздно на {}.
+ESS position	Положение ESS
+Link walks	Линк идёт
+Held now	Держится сейчас
+The last four seconds	Последние четыре секунды
+Soft drift	Мягкий дрифт
+Soft	Мягко
+Kart	Карт
+Bike	Мотоцикл
+Blue sparks	Синие искры
+Orange sparks	Оранжевые искры
+Until the next sparks	До следующих искр
+Let go now	Отпускай
+Length of the drift	Длина дрифта
+In the soft range	В мягкой зоне
+At full charge	При полной зарядке
+The line of your drift	Линия твоего дрифта
+This drift	Этот дрифт
+Charge	Заряд
+What is known	Что известно
+Decompiled source code	Декомпилированный код
+{} ±{} frames	{} ±{} кадров
+Just play. Every trick that PadVoid recognizes appears here by itself.	Просто играй. Каждый приём, который узнает PadVoid, появится здесь сам.
+Nobody has published this value. Change it to what works for you in the game.	Это значение никто не публиковал. Поставь то, которое работает у тебя в игре.
+exactly 1 frame	ровно 1 кадр
+now	сейчас
+{} of {}	{} из {}
+Run away from the stairs	Бегите прочь от лестницы
+A one frame later	A на кадр позже
+Pull the stick back	Потяните стик назад
+Keep Z down and mash A	Держите Z и часто жмите A
+Through the door	Через дверь
+Run at full speed	Бегите на полной скорости
+Jump and keep A down	Прыгните и держите A
+Land and keep running	Приземлитесь и бегите дальше
+Ease the stick	Ослабьте стик
+Run at the wall	Бегите на стену
+Fly into the wall	Летите в стену
+A on the next frame	A в следующем кадре
+Run away from the ledge	Бегите прочь от уступа
+Flick the stick back	Резко отведите стик назад
+Land on the ledge	Приземлитесь на уступ
+BLJ on stairs	BLJ на лестнице
+First-frame wall kick	Прыжок от стены в первом кадре
+Free run	Свободный бег
+Side flip	Боковое сальто
+Every landing	Каждое приземление
+Your last attempt in frames	Последняя попытка по кадрам
+Last time at the door	В прошлый раз у двери
+Highest climb	Самый высокий подъём
+Ledges reached	Достигнуто уступов
+First frames in a row	Первых кадров подряд
+{}, best {}	{}, рекорд {}
+Your stick, as the game reads it	Ваш стик, как его читает игра
+What each step of the stick does	Что делает каждый шаг стика
+Step	Шаг
+Charge per frame	Заряд за кадр
+Turn	Поворот
+What the series does	Как это в других играх серии
+Game	Игра
+Mini-turbos at	Мини-турбо при
+Holding the soft drift	Как держать мягкий дрифт
+Tilt to the side	Наклон вбок
+Angle from straight up, at the edge	Угол от верха, у края
+Fastest blue sparks	Самые быстрые синие искры
+Fastest orange sparks	Самые быстрые оранжевые искры
+Is it measured?	Это измерено?
+No, an estimate	Нет, это оценка
+by vehicle	зависит от машины
+not published	не опубликовано
+same for all	одинаково для всех
+{} to {}, by the tilt	{}–{}, по наклону
+Harder than needed	Сильнее, чем нужно
+Charges slowly	Заряжается медленно
+Drift to the right	Дрифт вправо
+Drift to the left	Дрифт влево
+No drift	Нет дрифта
+Angle from up or down	Угол от верха или низа
+Compact: outline pad	Компактно: контур геймпада
+Compact: solid pad	Компактно: сплошной геймпад
+Compact: arrows and letters	Компактно: стрелки и буквы
+Compact: GameCube, one row	Компактно: GameCube, один ряд
+Compact: GameCube, block	Компактно: GameCube, блок
+Compact: N64, wide	Компактно: N64, широко
+Compact: N64, block	Компактно: N64, блок
+Compact: N64, one row	Компактно: N64, один ряд
+Compact: NES in lines	Компактно: NES линиями
+Compact: SNES in lines	Компактно: SNES линиями
+Compact: N64 in lines	Компактно: N64 линиями
+Compact: GameCube in lines	Компактно: GameCube линиями
+Compact: Classic Controller in lines	Компактно: Classic Controller линиями
+Dark buttons in compact layouts	Тёмные кнопки в компактных раскладках
+Easier to see on a bright game. Off lets the game show through.	Лучше видно на светлой игре. Если выключить, игра просвечивает.
+Always on in compact layouts. Colors that OBS would remove become paler.	В компактных раскладках включено всегда. Цвета, которые OBS убрал бы, становятся бледнее.
+Updates	Обновления
+No check yet	Ещё не проверялось
+Looking for a new version	Поиск новой версии
+PadVoid was updated to {}	PadVoid обновлён до {}
+PadVoid is up to date	У вас новейшая версия PadVoid
+PadVoid {} is available	Доступен PadVoid {}
+PadVoid {} is ready	PadVoid {} готов
+PadVoid {} is here	Вышел PadVoid {}
+Downloading PadVoid {}: {}%	Загрузка PadVoid {}: {}%
+It was downloaded and checked, and starts the next time you open PadVoid.	Версия загружена и проверена. Она запустится, когда вы снова откроете PadVoid.
+The update did not work this time	В этот раз обновить не удалось
+Restart and update	Перезапустить и обновить
+Update now	Обновить сейчас
+Check now	Проверить сейчас
+What is new	Что нового
+Look for new versions	Искать новые версии
+PadVoid asks GitHub when it starts, at most every six hours.	PadVoid спрашивает GitHub при запуске, не чаще чем раз в шесть часов.
+Install them automatically	Устанавливать их автоматически
+PadVoid downloads a new version, checks it and uses it from the next start on. Your settings stay as they are.	PadVoid загружает новую версию, проверяет её и использует со следующего запуска. Ваши настройки не меняются.
+On this system, PadVoid only tells you about a new version.	В этой системе PadVoid только сообщает о новой версии.
+GitHub sees the same two things when PadVoid looks for a new version. You can turn that off under About.	GitHub видит те же две вещи, когда PadVoid ищет новую версию. Это можно отключить в разделе «О программе».
+no internet connection	нет подключения к интернету
+the server refused the request	сервер отклонил запрос
+the server took too long to answer	сервер слишком долго не отвечал
+GitHub sent something unexpected	GitHub прислал что-то неожиданное
+the newest release has no usable version number	у новейшего выпуска нет пригодного номера версии
+there is no program file for this PC	для этого ПК нет файла программы
+there is no folder for it	для этого нет папки
+Windows does not let PadVoid change its own folder	Windows не даёт PadVoid менять собственную папку
+the download is not complete	загрузка неполная
+the download does not match its checksum	загрузка не совпадает с контрольной суммой
+the new version does not start on this PC	новая версия не запускается на этом ПК
+the old versions could not be removed	не удалось удалить старые версии
+{} or {}	{} или {}

@@ -1,5 +1,6 @@
 //! Turns a stream of timestamped reports into polling rate, click speed and stick figures.
 
+use crate::frames::Samples;
 use crate::gyro::Gyro;
 use crate::model::{PadState, Stick, btn};
 use crate::smash::Tracker;
@@ -90,6 +91,11 @@ impl Default for RateMeter {
 }
 
 impl RateMeter {
+    /// Averages over so many seconds of active time.
+    pub fn over(window_s: f32) -> Self {
+        Self { window_s, ..Default::default() }
+    }
+
     /// Records `count` reports that arrived since the previous call.
     pub fn push(&mut self, at: Instant, count: u32) {
         if count == 0 {
@@ -171,14 +177,18 @@ pub struct ClickStat {
     pub peak_cps: u32,
     pub down_since: Option<Instant>,
     pub last_hold: Option<Duration>,
+    /// Presses that came so soon after the button was let go that no finger did them.
+    pub bounces: u32,
+    pub up_at: Option<Instant>,
     pub pace: Pace,
-    recent: VecDeque<Instant>,
+    pub(crate) recent: VecDeque<Instant>,
 }
 
 impl ClickStat {
     fn press(&mut self, at: Instant) {
         self.total += 1;
         self.pace.add(at, 1);
+        self.bounces += u32::from(self.up_at.is_some_and(|t| at.saturating_duration_since(t) < crate::notes::BOUNCE));
         self.down_since = Some(at);
         self.recent.push_back(at);
         while self.recent.front().is_some_and(|t| at.saturating_duration_since(*t) >= CLICK_WINDOW) {
@@ -291,6 +301,8 @@ pub struct Live {
     pub gyro: Gyro,
     pub inputs: InputMeter,
     pub smash: Tracker,
+    /// Every change of the last seconds, for the practice games.
+    pub samples: Samples,
     /// A finger has been on the touchpad.
     pub touched: bool,
     pub raw: Vec<u8>,
@@ -312,6 +324,7 @@ impl Default for Live {
             gyro: Gyro::default(),
             inputs: InputMeter::default(),
             smash: Tracker::default(),
+            samples: Samples::default(),
             touched: false,
             raw: Vec::new(),
             last_press: None,
@@ -337,10 +350,14 @@ impl Live {
                 self.last_press = Some(Press { seq, button: b, at });
             } else if let Some(down) = stat.down_since.take() {
                 stat.last_hold = Some(at.saturating_duration_since(down));
+                stat.up_at = Some(at);
             }
         }
         self.inputs.update(at, state.buttons & !before, &state);
         self.smash.update(at, before, &state);
+        // A light pull of an analog trigger already counts in most games.
+        let pulled = u128::from(state.lt > 0.3) << btn::L2 | u128::from(state.rt > 0.3) << btn::R2;
+        self.samples.push(at, state.buttons | pulled, state.left, state.right);
         self.left.update(at, state.left);
         self.right.update(at, state.right);
         for (i, v) in [state.lt, state.rt].into_iter().enumerate() {

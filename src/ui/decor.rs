@@ -1,6 +1,15 @@
 //! Decorations for the special themes: a small scene, things that fall behind the cards, and a
 //! garland along the top. All of it is drawn with simple shapes, so it stays sharp at any size.
 
+mod countries;
+mod flags;
+mod games;
+mod icons;
+mod memes;
+mod movies;
+mod play;
+mod shapes;
+
 use super::theme::{color, mix, pal, rgb, semibold};
 use crate::settings::Special;
 use crate::special::{KNOCKOUT, Theme};
@@ -30,28 +39,52 @@ fn noise(i: u32, salt: u32) -> f32 {
     (x ^ x >> 15) as f32 / u32::MAX as f32
 }
 
-/// Draws in its own coordinates.
+/// Draws in its own coordinates, which can be scaled, turned and mirrored.
 struct Art<'a> {
     p: &'a Painter,
     origin: Pos2,
+    /// Where one step to the right and one step down go.
+    axes: [Vec2; 2],
     scale: f32,
+    /// Below 1, colors move towards the background.
+    fade: f32,
+}
+
+impl<'a> Art<'a> {
+    fn new(p: &'a Painter, origin: Pos2, scale: f32) -> Self {
+        Self { p, origin, axes: [vec2(scale, 0.0), vec2(0.0, scale)], scale, fade: 1.0 }
+    }
+
+    /// The same picture with its zero at `x`, `y`, drawn larger, turned or mirrored.
+    fn sub(&self, x: f32, y: f32, scale: f32, turn: f32, mirrored: bool) -> Self {
+        let (sin, cos) = (turn.sin() * scale, turn.cos() * scale);
+        let to = |x: f32, y: f32| self.axes[0] * x + self.axes[1] * y;
+        let right = to(cos, sin);
+        let axes = [if mirrored { -right } else { right }, to(-sin, cos)];
+        Self { p: self.p, origin: self.at(x, y), axes, scale: self.scale * scale, fade: self.fade }
+    }
 }
 
 impl Art<'_> {
     fn at(&self, x: f32, y: f32) -> Pos2 {
-        self.origin + vec2(x, y) * self.scale
+        self.origin + self.axes[0] * x + self.axes[1] * y
+    }
+
+    fn tint(&self, c: Color32) -> Color32 {
+        if self.fade < 1.0 { mix(pal().bg, c, self.fade) } else { c }
     }
 
     fn dot(&self, x: f32, y: f32, r: f32, c: Color32) {
-        self.p.circle_filled(self.at(x, y), r * self.scale, c);
+        self.p.circle_filled(self.at(x, y), r * self.scale, self.tint(c));
     }
 
     fn poly(&self, points: &[(f32, f32)], c: Color32) {
         let v = points.iter().map(|(x, y)| self.at(*x, *y)).collect();
-        self.p.add(Shape::convex_polygon(v, c, Stroke::NONE));
+        self.p.add(Shape::convex_polygon(v, self.tint(c), Stroke::NONE));
     }
 
     fn line(&self, points: &[(f32, f32)], width: f32, c: Color32) {
+        let c = self.tint(c);
         let v: Vec<Pos2> = points.iter().map(|(x, y)| self.at(*x, *y)).collect();
         let w = width * self.scale;
         if w > 1.5 {
@@ -63,8 +96,31 @@ impl Art<'_> {
     }
 
     fn rect(&self, x: f32, y: f32, w: f32, h: f32, round: f32, c: Color32) {
-        let r = Rect::from_min_size(self.at(x, y), vec2(w, h) * self.scale);
-        self.p.rect_filled(r, round * self.scale, c);
+        if self.axes[0].y == 0.0 {
+            let r = Rect::from_two_pos(self.at(x, y), self.at(x + w, y + h));
+            self.p.rect_filled(r, round * self.scale, self.tint(c));
+            return;
+        }
+        let r = round.min(w / 2.0).min(h / 2.0);
+        let corners = [(x + w - r, y + h - r), (x + r, y + h - r), (x + r, y + r), (x + w - r, y + r)];
+        let steps = if r > 0.0 { 4 } else { 0 };
+        let mut v: Vec<(f32, f32)> = corners
+            .iter()
+            .enumerate()
+            .flat_map(|(i, (cx, cy))| {
+                (0..=steps).map(move |k| {
+                    let (sin, cos) = ((i as f32 + k as f32 / steps.max(1) as f32) * PI / 2.0).sin_cos();
+                    (cx + cos * r, cy + sin * r)
+                })
+            })
+            .collect();
+        // Two corners meet when a side is fully round, and equal points make spikes.
+        let same = |a: &(f32, f32), b: &(f32, f32)| (a.0 - b.0).abs() + (a.1 - b.1).abs() < 0.01;
+        v.dedup_by(|a, b| same(a, b));
+        if v.len() > 3 && same(&v[0], &v[v.len() - 1]) {
+            v.pop();
+        }
+        self.poly(&v, c);
     }
 
     fn oval(&self, x: f32, y: f32, rx: f32, ry: f32, turn: f32, c: Color32) {
@@ -78,7 +134,7 @@ impl Art<'_> {
                 self.at(x + a * cos - b * sin, y + a * sin + b * cos)
             })
             .collect();
-        self.p.add(Shape::convex_polygon(v, c, Stroke::NONE));
+        self.p.add(Shape::convex_polygon(v, self.tint(c), Stroke::NONE));
     }
 
     fn ground(&self, top: Color32) {
@@ -303,12 +359,12 @@ impl Art<'_> {
 /// Parts of the Smash themes.
 impl Art<'_> {
     fn text(&self, x: f32, y: f32, size: f32, text: &str, c: Color32) {
-        self.p.text(self.at(x, y), Align2::CENTER_CENTER, text, semibold(size * self.scale), c);
+        self.p.text(self.at(x, y), Align2::CENTER_CENTER, text, semibold(size * self.scale), self.tint(c));
     }
 
     fn hexagon(&self, x: f32, y: f32, r: f32, turn: f32, width: f32, c: Color32) {
         let v = (0..6).map(|i| turn + i as f32 / 6.0 * TAU).map(|a| self.at(x + a.cos() * r, y + a.sin() * r)).collect();
-        self.p.add(Shape::closed_line(v, Stroke::new(width * self.scale, c)));
+        self.p.add(Shape::closed_line(v, Stroke::new(width * self.scale, self.tint(c))));
     }
 
     fn plus(&self, x: f32, y: f32, size: f32, turn: f32, c: Color32) {
@@ -383,12 +439,12 @@ fn damage_color(percent: u32) -> Color32 {
 }
 
 /// Draws the scene of a theme into `rect`, as large as fits, standing on its lower edge. In the
-/// Smash themes, `hits` is how often the target was hit.
+/// themes of games, `hits` counts presses on the controller and clicks on the scene.
 pub fn scene(p: &Painter, rect: Rect, theme: Theme, t: f32, hits: u32) {
     let scale = (rect.width() / SCENE.x).min(rect.height() / SCENE.y);
     let size = SCENE * scale;
     let origin = pos2(rect.center().x - size.x / 2.0, rect.bottom() - size.y);
-    let a = &Art { p, origin, scale };
+    let a = &Art::new(p, origin, scale);
     match theme {
         Theme::Winter => winter(a, t),
         Theme::Spring => spring(a, t),
@@ -404,6 +460,12 @@ pub fn scene(p: &Painter, rect: Rect, theme: Theme, t: f32, hits: u32) {
         Theme::Christmas => christmas(a, t),
         Theme::Melee => melee(a, t, hits),
         Theme::ProjectPlus => project_plus(a, t, hits),
+        Theme::BatmanBegins => games::batman(a, t, hits),
+        Theme::PumpkinJack => games::pumpkin_jack(a, t, hits),
+        Theme::LegoGame => games::bricks(a, t, hits),
+        _ => {
+            _ = memes::scene(a, theme, t, hits) || play::scene(a, theme, t, hits) || movies::scene(a, theme, t, hits) || countries::scene(a, theme, t, hits);
+        }
     }
 }
 
@@ -999,8 +1061,11 @@ pub fn particles(p: &Painter, area: Rect, theme: Theme, s: &Special, t: f32) {
         let x = area.left() + n1 * area.width() + sway;
         let (falling, rising) = (area.top() + down, area.bottom() - down);
         let turn = n4 * TAU + t * (n3 - 0.5) * 2.2;
-        let a = Art { p, origin: Pos2::ZERO, scale: 1.0 };
+        let a = Art::new(p, Pos2::ZERO, 1.0);
         let faint = 0.30 + 0.30 * n4;
+        if games::particle(&a, theme, i, x, falling, rising, turn, n3, faint, t) {
+            continue;
+        }
         match theme {
             Theme::Winter | Theme::Christmas => a.dot(x, falling, 1.0 + n3 * 2.3, WHITE.gamma_multiply(faint)),
             Theme::Spring => {
@@ -1064,6 +1129,7 @@ pub fn particles(p: &Painter, area: Rect, theme: Theme, s: &Special, t: f32) {
                 1 => a.peel(x, falling, 14.0, turn, faint + 0.1),
                 _ => a.plus(x, rising, 6.0 + n3 * 8.0, turn * 0.4, [rgb(190, 118, 255), rgb(98, 172, 255), WHITE][i as usize % 3].gamma_multiply(faint)),
             },
+            _ => icons::particle(&a, theme, i, x, if icons::rises(theme) { rising } else { falling }, turn, n3, faint, t),
         }
     }
 }
@@ -1076,7 +1142,7 @@ pub fn garland(p: &Painter, top: Rect, theme: Theme, t: f32) -> bool {
         Theme::Winter | Theme::Spring | Theme::Summer | Theme::Autumn => return false,
         _ => pal().rim,
     };
-    let a = Art { p, origin: top.min, scale: 1.0 };
+    let a = Art::new(p, top.min, 1.0);
     let bows = (top.width() / 130.0).round().max(1.0);
     let bow = top.width() / bows;
     let hang = |x: f32| {
@@ -1131,7 +1197,8 @@ pub fn garland(p: &Painter, top: Rect, theme: Theme, t: f32) -> bool {
                 }
             }
             Theme::ProjectPlus => a.plus(x, y + 7.0, 13.0, swing * 3.0, [rgb(190, 118, 255), WHITE, rgb(98, 172, 255)][i as usize % 3]),
-            _ => {}
+            _ if games::ornament(&a, theme, i, x, y, swing, t) => {}
+            _ => icons::ornament(&a, theme, i, x, y, swing, t),
         }
     }
     true
@@ -1167,12 +1234,13 @@ fn knitted(p: &Painter, r: Rect) {
 
 /// Themes with a strip below the logo.
 pub fn has_border(theme: Theme) -> bool {
-    matches!(theme, Theme::Norway | Theme::Melee | Theme::ProjectPlus)
+    !theme.is_quiet()
 }
 
-/// The strip below the logo: a knitted border, four stocks with the damage, or a loading bar.
+/// The strip below the logo: a knitted border, four stocks with the damage, a loading bar, or what
+/// else a game shows all the time.
 pub fn border(p: &Painter, r: Rect, theme: Theme, hits: u32, t: f32) {
-    let a = Art { p, origin: r.min, scale: r.height() / 26.0 };
+    let a = Art::new(p, r.min, r.height() / 26.0);
     let w = r.width() / a.scale;
     match theme {
         Theme::Melee => {
@@ -1194,7 +1262,9 @@ pub fn border(p: &Painter, r: Rect, theme: Theme, hits: u32, t: f32) {
             let text = if done < 0.985 { "Loading from SD card" } else if done < 1.0 { "Still loading" } else { "Loaded. No tripping found." };
             p.text(a.at(24.0, 6.0), Align2::LEFT_CENTER, format!("{text}  {:.0}%", done * 100.0), semibold(11.0 * a.scale), rgb(214, 196, 240));
         }
-        _ => knitted(p, r),
+        Theme::Norway => knitted(p, r),
+        _ if games::strip(&a, w, theme, hits, t) => {}
+        _ => icons::strip(&a, w, theme, hits, t),
     }
 }
 
@@ -1216,7 +1286,11 @@ pub fn tile(ui: &mut Ui, size: Vec2, theme: Theme, on: bool, t: f32) -> bool {
     }
     p.circle_filled(pos2(r.left() + 18.0, r.bottom() - 17.0), 5.5, accent);
     p.text(pos2(r.left() + 31.0, r.bottom() - 17.0), Align2::LEFT_CENTER, theme.label(), semibold(13.5), WHITE);
-    response.on_hover_cursor(CursorIcon::PointingHand).clicked()
+    let response = response.on_hover_cursor(CursorIcon::PointingHand);
+    match theme.fans() {
+        Some(fans) => response.on_hover_text(format!("For fans of {fans}")).clicked(),
+        None => response.clicked(),
+    }
 }
 
 #[cfg(test)]
@@ -1237,13 +1311,39 @@ mod tests {
         assert_eq!(stitches, 8 * 12);
     }
 
+    /// Every theme has things behind the cards. Themes with humor also have a strip below the logo.
+    #[test]
+    fn every_theme_has_its_decorations() {
+        let ctx = Context::default();
+        super::super::theme::install_fonts(&ctx);
+        for theme in Theme::GROUPS.iter().flat_map(|g| g.1.iter().copied()) {
+            for step in 0..20u32 {
+                let t = step as f32 * 3.3;
+                let count = |draw: &dyn Fn(&Painter)| {
+                    let mut out = ctx.run_ui(RawInput::default(), |ui| draw(&ui.ctx().debug_painter().with_clip_rect(Rect::EVERYTHING)));
+                    out.textures_delta.clear();
+                    out.shapes.len()
+                };
+                let empty = count(&|_| {});
+                let area = Rect::from_min_size(Pos2::ZERO, vec2(1200.0, 800.0));
+                assert!(count(&|p| particles(p, area, theme, &Special::default(), t)) > empty + 10, "{}", theme.label());
+                let hung = count(&|p| _ = garland(p, area, theme, t));
+                assert_eq!(hung > empty + 10, !Theme::SEASONS.contains(&theme), "{}", theme.label());
+                if has_border(theme) {
+                    assert!(count(&|p| border(p, Rect::from_min_size(Pos2::ZERO, vec2(260.0, 26.0)), theme, step * 23, t)) > empty + 2);
+                }
+            }
+        }
+    }
+
     /// Every scene must stay inside its picture, because the list of controllers is above it.
     #[test]
     fn scenes_stay_inside_their_frame() {
         let ctx = Context::default();
         super::super::theme::install_fonts(&ctx);
         let frame = Rect::from_min_size(pos2(400.0, 400.0), SCENE);
-        for theme in Theme::ALL {
+        let mut found = std::collections::BTreeMap::new();
+        for theme in Theme::GROUPS.iter().flat_map(|g| g.1.iter().copied()) {
             for step in 0..40 {
                 let mut out = ctx.run_ui(RawInput::default(), |ui| {
                     let p = ui.ctx().debug_painter().with_clip_rect(Rect::EVERYTHING);
@@ -1252,12 +1352,43 @@ mod tests {
                 assert!(out.shapes.len() > 10);
                 for s in &out.shapes {
                     let b = s.shape.visual_bounding_rect();
-                    if b.is_positive() {
-                        assert!(frame.expand(16.0).contains_rect(b), "{} draws at {b:?}, step {step}", theme.label());
+                    if b.is_positive() && !frame.expand(16.0).contains_rect(b) {
+                        let b = b.translate(-frame.min.to_vec2());
+                        found.entry(theme.label()).or_insert_with(|| format!("{} draws at {b:?}, step {step}", theme.label()));
                     }
                 }
                 out.textures_delta.clear();
             }
         }
+        assert!(found.is_empty(), "{:#?}", found.values());
+    }
+
+    #[test]
+    #[ignore = "writes pictures to look at"]
+    fn pictures_of_all_scenes() {
+        let only = std::env::var("PADVOID_ONLY").unwrap_or_default();
+        let time: f32 = std::env::var("PADVOID_TIME").ok().and_then(|t| t.parse().ok()).unwrap_or(3.3);
+        let hits: u32 = std::env::var("PADVOID_HITS").ok().and_then(|t| t.parse().ok()).unwrap_or(42);
+        let themes: Vec<Theme> = Theme::GROUPS.iter().flat_map(|g| g.1.iter().copied()).filter(|t| only.is_empty() || only.split(',').any(|o| format!("{t:?}") == o)).collect();
+        std::thread::scope(|scope| {
+            for part in themes.chunks(themes.len().div_ceil(8).max(1)) {
+                scope.spawn(move || {
+                    for theme in part {
+                        let size = [560, 470];
+                        let rgb = super::super::picture::render(size, 1.0, 2, |ui| {
+                            let p = ui.painter();
+                            p.rect_filled(ui.max_rect(), 0, color(theme.colors().main));
+                            garland(p, Rect::from_min_size(Pos2::ZERO, vec2(560.0, 30.0)), *theme, time);
+                            particles(p, Rect::from_min_size(pos2(0.0, 30.0), vec2(560.0, 40.0)), *theme, &Special { amount: 1.0, ..Default::default() }, time);
+                            if has_border(*theme) {
+                                border(p, Rect::from_min_size(pos2(20.0, 72.0), vec2(260.0, 26.0)), *theme, hits, time);
+                            }
+                            scene(p, Rect::from_min_size(pos2(4.0, 105.0), vec2(552.0, 361.0)), *theme, time, hits);
+                        });
+                        super::super::picture::save(&format!("{theme:?}"), size, &rgb);
+                    }
+                });
+            }
+        });
     }
 }

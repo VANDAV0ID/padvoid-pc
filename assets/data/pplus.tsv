@@ -1,0 +1,44 @@
+# Project+ frame data, read from the game's files as shown on https://rukaidata.com (P+). Active frames of grabs and dash attacks.
+# character	jump squat	grab active	grab total	dash grab active	dash grab total	dash attack active	can act from	dash attack total
+Bowser	5	7-8	32	12-13	48	10-17	54	60
+Captain Falcon	4	7-8	31	11-12	40	7-16	38	40
+Charizard	4	7-8	36	8-9	42	9-19	37	54
+Diddy Kong	4	7-8	31	10-12	44	7-22	39	46
+Donkey Kong	5	7-8	33	10-12	50	9-20	39	43
+Falco	5	7-8	31	11-12	40	4-17	36	40
+Fox	3	7-8	31	11-12	40	4-17	36	40
+Ganondorf	5	7-8	31	11-12	40	7-18	38	42
+Ice Climbers	3	7-8	31	8-9	40	11-13	38	50
+Ike	5	7-8	31	11-13	40	16-22	45	51
+Ivysaur	5	12-14	43	11-13	37	4-20	35	50
+Jigglypuff	5	7-8	31	10-11	40	4-14	39	39
+King Dedede	5	7-8	31	9-10	40	26-35	67	70
+Kirby	3	7-8	31	10-11	40	8-10, 13-15, 17-31	47	49
+Knuckles	5	7-8	31	10-11	40	16-23	52	58
+Link	4	11-19	63	12-19	61	7-12	40	48
+Lucario	3	7-8	41	8-9	40	6-15	38	51
+Lucas	4	11-14	58	15-23	65	6-16	39	39
+Luigi	4	7-8	31	11-12	40	4, 10, 16, 22, 29, 37, 48-50		69
+Mario	4	7-8	31	12-13	40	6-25	38	54
+Marth	4	7-8	31	9-10	40	12-15	41	50
+Meta Knight	3	7-8	31	8-9	40	4-14		38
+Mewtwo	5	7-8	30	9-10	41	10-29	38	50
+Mr. Game & Watch	4	7-8	31	10-12	40	3-28	35	35
+Ness	4	7-8	31	8-9	41	8-9, 16-17, 24-25	40	42
+Olimar	4		46		56	5-14	31	35
+Peach	5	7-8	31	7-8	41	6-20	36	38
+Pikachu	3	7-8	31	9-10	39	5-16	50	50
+Pit	4	7-8	31	10-11	40	7-9	34	45
+R.O.B.	5	7-8	31	9-10	40	7-14	36	40
+Roy	4	7-8	31	9-10	40	13-17	40	57
+Samus	3	14-26	73	17-30	65	7-16	38	38
+Sheik	3	7-8	31	8-9	47	6-12	36	38
+Snake	5	7-8	31	11-12	40	6-16		40
+Sonic	3	7-8	31	10-11	40	2-22	40	57
+Squirtle	4	7-8	31	8-9	45	5-22	42	45
+Toon Link	3	9-15	52	13-19	53	9-23	44	48
+Wario	5	7-8	31	10-11	40	4-23	44	50
+Wolf	4	7-8	31	11-12	40	11-15	40	40
+Yoshi	5	17-27	69	11-19	71	10-23	37	38
+Zelda	4	7-8	31	9-11	40	6-17	36	38
+Zero Suit Samus	4	7-8	31	9-10	43	6-15	36	46

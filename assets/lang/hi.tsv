@@ -1,0 +1,798 @@
+# Hindi. English, a tab, then the translation. {} stands for a number or a name.
+Settings	सेटिंग्स
+Input viewer	इनपुट व्यूअर
+Keyboard	कीबोर्ड
+Mouse	माउस
+Reaction test	प्रतिक्रिया परीक्षण
+Speedrunning	स्पीडरनिंग
+Mods	मॉड
+Live	लाइव
+Sticks	स्टिक
+Latency	देरी
+Device	डिवाइस
+Looks	रूप
+Special themes	विशेष थीम
+Parts	हिस्से
+Function	कार्य
+Hotkeys	हॉटकी
+Online data	ऑनलाइन डेटा
+Feedback	प्रतिक्रिया
+About	परिचय
+Language	भाषा
+Looking for controllers	कंट्रोलर खोजे जा रहे हैं
+1 controller connected	1 कंट्रोलर जुड़ा है
+{} controllers connected	{} कंट्रोलर जुड़े हैं
+Paired, not connected	पेयर किया, जुड़ा नहीं
+Paired controllers that are off	पेयर किए कंट्रोलर जो बंद हैं
+Disabled	अक्षम
+Enable	सक्षम करें
+Disable {}?	{} को अक्षम करें?
+Cancel	रद्द करें
+Finish	पूरा करें
+Start	शुरू
+Stop	रोकें
+Reset	रीसेट
+Default	डिफ़ॉल्ट
+None	कोई नहीं
+Unknown	अज्ञात
+Automatic	स्वचालित
+Automatic ({})	स्वचालित ({})
+Disconnect {} wireless	{} वायरलेस हटाएँ
+Copy details	विवरण कॉपी करें
+Details copied.	विवरण कॉपी हुआ।
+No controller is connected.	कोई कंट्रोलर जुड़ा नहीं है।
+No wireless controller is connected.	कोई वायरलेस कंट्रोलर जुड़ा नहीं है।
+Battery {}	बैटरी {}
+Connection	कनेक्शन
+Connected at	कहाँ जुड़ा है
+Driver	ड्राइवर
+Version	संस्करण
+Type	प्रकार
+Input method	इनपुट विधि
+Kind	किस्म
+Identity	पहचान
+Manufacturer	निर्माता
+Serial number	सीरियल नंबर
+Bluetooth address	Bluetooth पता
+Vendor ID	विक्रेता ID
+Product ID	उत्पाद ID
+Device ID	डिवाइस ID
+Not reported	जानकारी नहीं
+Not found	नहीं मिला
+Not measured	मापा नहीं गया
+Not tested	परखा नहीं गया
+Nothing yet	अभी कुछ नहीं
+No data	डेटा नहीं
+Left	बाएँ
+Right	दाएँ
+Up	ऊपर
+Down	नीचे
+Up left	ऊपर बाएँ
+Up right	ऊपर दाएँ
+Down left	नीचे बाएँ
+Down right	नीचे दाएँ
+Left stick	बायीं स्टिक
+Right stick	दायीं स्टिक
+Left trigger	बायाँ ट्रिगर
+Right trigger	दायाँ ट्रिगर
+Right button	दायाँ बटन
+Middle	बीच
+Back	पीछे
+Forward	आगे
+Wheel	व्हील
+Buttons	बटन
+Triggers	ट्रिगर
+Gate	गेट
+Gate: {}	गेट: {}
+Deadzone	डेडज़ोन
+Deadzone: {}	डेडज़ोन: {}
+Angle	कोण
+Tilt	झुकाव
+Average tilt	औसत झुकाव
+Pressed	दबा हुआ
+Presses	दबाव
+{} presses	{} बार दबाया
+1 press	1 बार दबाया
+held	पकड़ा
+Last held for	पिछली पकड़
+Last held for {}	पिछली पकड़ {}
+best {}	सर्वश्रेष्ठ {}
+best {}/s	सर्वश्रेष्ठ {}/से
+{} per minute	{} प्रति मिनट
+{} per second	{} प्रति सेकंड
+Per minute	प्रति मिनट
+Per second	प्रति सेकंड
+Clicks per second	क्लिक प्रति सेकंड
+Inputs per minute	इनपुट प्रति मिनट
+inputs per minute	इनपुट प्रति मिनट
+Press a button	कोई बटन दबाएँ
+Last button	पिछला बटन
+Set buttons	बटन तय करें
+Usual buttons	सामान्य बटन
+Press {} on your controller ({} of {})	कंट्रोलर पर {} दबाएँ ({}/{})
+Controller picture	कंट्रोलर चित्र
+Layout: {}	लेआउट: {}
+Vibration	कंपन
+Vibrate	कंपन करें
+Strong motor, left	तेज़ मोटर, बायीं
+Weak motor, right	हल्की मोटर, दायीं
+Brightness	चमक
+Lights	लाइट
+Gyroscope	जायरोस्कोप
+Pitch	पिच
+Yaw	यॉ
+Roll	रोल
+Recenter	केंद्र में लाएँ
+Correct drift	ड्रिफ्ट सुधारें
+Drift at rest	स्थिर ड्रिफ्ट
+Noise at rest	स्थिर शोर
+Polling rate	पोलिंग दर
+Average	औसत
+Average over	औसत अवधि
+Fastest	सबसे तेज़
+Slowest	सबसे धीमा
+Shortest	सबसे छोटा
+Longest	सबसे लंबा
+Jitter	जिटर
+Since reset	रीसेट के बाद से
+Resolution	रिज़ॉल्यूशन
+Resolution in bits	बिट में रिज़ॉल्यूशन
+Data rate	डेटा दर
+Interval	अंतराल
+Time between reports	रिपोर्ट के बीच समय
+Average of {} s of input	{} से इनपुट का औसत
+Move a stick to measure	मापने के लिए स्टिक हिलाएँ
+Move slowly	धीरे हिलाएँ
+{}% done	{}% पूरा
+Supply voltage	आपूर्ति वोल्टेज
+Signal voltages	सिग्नल वोल्टेज
+Stick values	स्टिक मान
+Movement at rest	स्थिर में हलचल
+Estimate	अनुमान
+1 thing to look at	देखने की 1 बात
+{} things to look at	देखने की {} बातें
+Ring test	रिंग परीक्षण
+Snapback viewer	स्नैपबैक व्यूअर
+Drift	ड्रिफ्ट
+Center error	केंद्र त्रुटि
+Circle error	वृत्त त्रुटि
+Average reach	औसत पहुँच
+Longest reach	सबसे लंबी पहुँच
+Shortest reach	सबसे छोटी पहुँच
+Furthest tilt by direction	दिशा के अनुसार अधिकतम झुकाव
+Furthest left	सबसे बाएँ
+Furthest right	सबसे दाएँ
+Furthest up	सबसे ऊपर
+Furthest down	सबसे नीचे
+Edge rolled	घुमाया किनारा
+Center skip	केंद्र पर छलाँग
+Snapping	अक्ष से चिपकना
+Asymmetry	असमानता
+Even in all directions	सभी दिशाओं में समान
+Uneven by	असमान
+Middle of the ring, X and Y	रिंग का केंद्र, X और Y
+Left-right against up-down	बाएँ-दाएँ बनाम ऊपर-नीचे
+Diagonals against straight	तिरछा बनाम सीधा
+Turning left against right	बाएँ बनाम दाएँ घुमाव
+Rounds differ by	चक्करों में अंतर
+Deepest dip	सबसे गहरा गड्ढा
+Roll along the ring, {}% done	रिंग पर घुमाएँ, {}% पूरा
+Waiting for a release	छोड़ने का इंतज़ार
+Push the stick to its edge and let it snap back.	स्टिक को किनारे तक ले जाएँ और झटके से लौटने दें।
+Largest swing after	सबसे बड़ा झूला
+Still after	स्थिर हुआ
+Not turned yet	अभी घुमाया नहीं
+Not finished	पूरा नहीं
+Roll it first	पहले घुमाएँ
+Roll it, {}	घुमाएँ, {}
+{} rounds	{} चक्कर
+{} times	{} बार
+Measured now	अभी मापा
+Measured in the lab	लैब में मापा
+Camera test	कैमरा परीक्षण
+Compare two controllers	दो कंट्रोलर की तुलना
+PadVoid display delay	PadVoid की दिखाने में देरी
+Wait for the next report	अगली रिपोर्ट का इंतज़ार
+Flick a stick	स्टिक को झटका दें
+Press both	दोनों दबाएँ
+Start over	फिर से शुरू
+No clear difference	साफ़ अंतर नहीं
+Usual time	सामान्य समय
+Clean. No game notices this.	साफ़। कोई गेम इसे नहीं पकड़ता।
+Strong. Games see a short tilt to the other side.	तेज़। गेम को दूसरी ओर छोटा झुकाव दिखता है।
+USB port	USB पोर्ट
+Compare ports	पोर्ट की तुलना
+Port	पोर्ट
+Plugged into	कहाँ लगा है
+On the same hub	उसी हब पर
+Hubs in between	बीच के हब
+Power it may use	अनुमत करंट
+Connected through a hub	हब से जुड़ा है
+None found	कुछ नहीं मिला
+This port is a good choice	यह पोर्ट अच्छा है
+Look up online	ऑनलाइन देखें
+What is sent	क्या भेजा जाता है
+Low polling rate	कम पोलिंग दर
+Uneven gaps	असमान अंतराल
+The connection was lost several times	कनेक्शन कई बार टूटा
+Highest polling rate	अधिकतम पोलिंग दर
+Asks for {} Hz	{} Hz माँगता है
+Port {}	पोर्ट {}
+{} on the PC	PC पर {}
+{} (no own power)	{} (अपनी बिजली नहीं)
+Keys	कुंजियाँ
+Speed & latency	गति और देरी
+Hall effect	हॉल इफ़ेक्ट
+Gaming	गेमिंग
+Guide	गाइड
+Keys tested	परखी कुंजियाँ
+Down now	अभी दबी हैं
+Most at once	एक साथ अधिकतम
+Latest keys	हाल की कुंजियाँ
+Press a key	कोई कुंजी दबाएँ
+Press every key once. Each one that arrives gets a color.	हर कुंजी एक बार दबाएँ। जो पहुँचती है, वह रंगीन हो जाती है।
+Press some keys. PadVoid reads them only while this page is open and the window is in front. Nothing is saved.	कुछ कुंजियाँ दबाएँ। PadVoid उन्हें तभी पढ़ता है जब यह पेज खुला हो और विंडो सामने हो। कुछ भी सहेजा नहीं जाता।
+Key travel	कुंजी की गहराई
+Actuation point	सक्रिय बिंदु
+Rapid trigger	रैपिड ट्रिगर
+Deepest	सबसे गहरा
+Travel and calibration	गहराई और कैलिब्रेशन
+Press a key slowly	कुंजी धीरे दबाएँ
+Double presses	दोहरे दबाव
+Opposite directions (SOCD)	उलटी दिशाएँ (SOCD)
+Counter-strafing	काउंटर-स्ट्रेफ़िंग
+Buttons & wheel	बटन और व्हील
+Movement	हलचल
+Click & aim	क्लिक और निशाना
+DPI & sensitivity	DPI और संवेदनशीलता
+Move the mouse	माउस हिलाएँ
+Double clicks	डबल क्लिक
+Clicks	क्लिक
+Click speed	क्लिक गति
+Click to start	शुरू करने के लिए क्लिक करें
+Click here	यहाँ क्लिक करें
+Click here as fast as you can	जितना तेज़ हो सके क्लिक करें
+Click to try again	फिर से कोशिश के लिए क्लिक करें
+Your best	आपका सर्वश्रेष्ठ
+Best	सर्वश्रेष्ठ
+Best: {}	सर्वश्रेष्ठ: {}
+Best round	सबसे अच्छा दौर
+Best average	सबसे अच्छा औसत
+Best second	सबसे अच्छा सेकंड
+Target {} of {}, {} missed	लक्ष्य {}/{}, {} चूके
+Hold the left button here	यहाँ बायाँ बटन दबाए रखें
+Distance	दूरी
+Distance for a full turn	पूरे चक्कर की दूरी
+Your game	आपका गेम
+Sensitivity	संवेदनशीलता
+Sizes	आकार
+Pointer jumps	पॉइंटर की छलाँग
+Angle snapping	कोण सुधार
+Smoothing	स्मूदिंग
+Path of the last seconds	पिछले सेकंडों का रास्ता
+Movement of the last 3 seconds	पिछले 3 सेकंड की हलचल
+Hands off	हाथ हटाएँ
+Watching	देख रहा है
+Perfectly still	पूरी तरह स्थिर
+Probably on	शायद चालू
+Measure the real DPI	असली DPI मापें
+DPI in your software	सॉफ़्टवेयर का DPI
+Lift-off distance	लिफ़्ट-ऑफ़ दूरी
+Any button	कोई भी बटन
+Average {}	औसत {}
+Your last runs: {}	पिछले दौर: {}
+Too early	बहुत जल्दी
+Get ready	तैयार हो जाएँ
+Your turn	आपकी बारी
+Press any button as soon as the light comes on.	रोशनी जलते ही कोई भी बटन दबाएँ।
+Press the button that is shown as soon as it appears. A wrong one does not count.	दिखाया गया बटन दिखते ही दबाएँ। गलत बटन नहीं गिना जाता।
+Practice	अभ्यास
+Measurements	माप
+Frame data	फ़्रेम डेटा
+Character	किरदार
+Success	सफल
+Perfect	उत्तम
+Good	अच्छा
+{} early	{} जल्दी
+{} late	{} देर से
+Missed	चूक
+Wrong button	गलत बटन
+Wrong direction	गलत दिशा
+Search all characters	सभी किरदारों में खोजें
+Getting started	शुरुआत
+Exact times	सटीक समय
+Glossary	शब्दावली
+Tools	उपकरण
+Before a run: {} of {}	रन से पहले: {}/{}
+How PadVoid helps	PadVoid कैसे मदद करता है
+Clear the list	सूची साफ़ करें
+{} words	{} शब्द
+Frames and time	फ़्रेम और समय
+Frames per second	फ़्रेम प्रति सेकंड
+Milliseconds	मिलीसेकंड
+Frames	फ़्रेम
+Measure a run from its video	वीडियो से रन मापें
+Controllers and rules	कंट्रोलर और नियम
+Check the sticks	स्टिक जाँचें
+Measure the delay	देरी मापें
+Count your mashing	मैशिंग गिनें
+Sources:	स्रोत:
+Controller mods	कंट्रोलर मॉड
+All mods	सभी मॉड
+Where to get them	कहाँ मिलेंगे
+Before you start	शुरू करने से पहले
+Before and after	पहले और बाद
+Every controller	हर कंट्रोलर
+Everything	सब कुछ
+Shell and grip	खोल और पकड़
+Boards and power	बोर्ड और बिजली
+Weight and vibration	वज़न और कंपन
+Arcade and box	आर्केड और बॉक्स
+No tools	बिना औज़ार
+Screwdriver	पेचकस
+Steady hands	स्थिर हाथ
+Soldering	सोल्डरिंग
+Test the sticks	स्टिक परखें
+Test shield drops	Shield Drop परखें
+Test it live	लाइव परखें
+Test the delay	देरी परखें
+Look at the device	डिवाइस देखें
+Good questions for a seller	विक्रेता से अच्छे सवाल
+In tournaments	टूर्नामेंट में
+Save as before	पहले के रूप में सहेजें
+Forget	भूल जाएँ
+Nothing saved yet	अभी कुछ सहेजा नहीं
+Saved on {}	{} को सहेजा
+Before	पहले
+Now	अब
+Difference	अंतर
+The same	वही
+Better by {}	{} बेहतर
+Worse by {}	{} खराब
+{}: off center after release	{}: छोड़ने पर केंद्र से हटा
+{}: way to the edge	{}: किनारे तक दूरी
+{}: uneven circle	{}: असमान वृत्त
+{}: snapback	{}: स्नैपबैक
+{}: furthest value	{}: अधिकतम मान
+Search, for example drift or soldering	खोजें, जैसे drift या soldering
+Nothing found. Try another word or another controller.	कुछ नहीं मिला। दूसरा शब्द या कंट्रोलर आज़माएँ।
+Hall effect sticks	हॉल इफ़ेक्ट स्टिक
+TMR sticks	TMR स्टिक
+Stick calibration	स्टिक कैलिब्रेशन
+Notches	खाँचे
+Snapback module	स्नैपबैक मॉड्यूल
+New stick box	नया स्टिक बॉक्स
+Other stick caps	दूसरे स्टिक कैप
+Tension rings	टेंशन रिंग
+Smooth gate	चिकना गेट
+Eight-sided gate	आठ कोनों वाला गेट
+New N64 stick	नई N64 स्टिक
+Mouse click buttons	माउस क्लिक बटन
+Tactile Z button	टैक्टाइल Z बटन
+Recessed buttons	नीचे किए बटन
+Clicky button kits	क्लिक बटन किट
+Back buttons	पीछे के बटन
+D-pad tape	डी-पैड टेप
+Another D-pad	दूसरा डी-पैड
+Fresh rubber pads	नए रबर पैड
+Other key switches	दूसरे स्विच
+Trigger plugs	ट्रिगर प्लग
+Trigger springs	ट्रिगर स्प्रिंग
+Clicky triggers	क्लिक वाले ट्रिगर
+Trigger stops	ट्रिगर स्टॉप
+Trigger extenders	ट्रिगर एक्सटेंडर
+New shell	नया खोल
+Paint and dye	पेंट और रंग
+Grips	ग्रिप
+Accessibility parts	सुगम्यता पुर्ज़े
+PhobGCC board	PhobGCC बोर्ड
+Wireless kits	वायरलेस किट
+Open arcade board	ओपन आर्केड बोर्ड
+USB-C port	USB-C पोर्ट
+Another cable	दूसरी केबल
+Larger battery	बड़ी बैटरी
+Vibration motors out	कंपन मोटर निकालें
+Main color	मुख्य रंग
+Accent color	एक्सेंट रंग
+Colors	रंग
+Color themes	रंग थीम
+My own colors	मेरे अपने रंग
+RGB color cycle	RGB रंग चक्र
+Shape and effects	आकार और प्रभाव
+Corner radius	कोनों की गोलाई
+Size of everything	हर चीज़ का आकार
+Stick circle size	स्टिक वृत्त का आकार
+Line width	रेखा की मोटाई
+Stick trail	स्टिक का निशान
+Stick outline	स्टिक की रूपरेखा
+Glow around stick lines	स्टिक रेखाओं की चमक
+Drawn controller	बना हुआ कंट्रोलर
+Own controller color	कंट्रोलर का अपना रंग
+Original button colors	बटनों के मूल रंग
+Decorations	सजावट
+Show decorations	सजावट दिखाएँ
+Follow the calendar	कैलेंडर के अनुसार
+Amount	मात्रा
+Seasons	मौसम
+Holidays	त्योहार
+Games	गेम
+Movies	फ़िल्में
+Countries	देश
+Memes	मीम
+Humor	हास्य
+Remarks and odd units	टिप्पणियाँ और अजीब इकाइयाँ
+Norwegian humor	नॉर्वेजियन हास्य
+Today: {}	आज: {}
+Notifications and updates are off	सूचनाएँ और अपडेट बंद हैं
+Remarks about odd results	असामान्य परिणामों पर टिप्पणी
+Keep above other windows	दूसरी विंडो के ऊपर रखें
+Keep PadVoid above other windows	PadVoid को दूसरी विंडो के ऊपर रखें
+Use hotkeys	हॉटकी इस्तेमाल करें
+Combinations	संयोजन
+Controller combinations	कंट्रोलर संयोजन
+Show or hide PadVoid	PadVoid दिखाएँ या छिपाएँ
+Open or close the input viewer	इनपुट व्यूअर खोलें या बंद करें
+Open input viewer	इनपुट व्यूअर खोलें
+Select the next controller	अगला कंट्रोलर चुनें
+Disconnect all wireless controllers	सभी वायरलेस कंट्रोलर हटाएँ
+Disconnect the selected controller	चुना कंट्रोलर हटाएँ
+Reset readings	माप रीसेट करें
+Window for OBS	OBS के लिए विंडो
+Background	पृष्ठभूमि
+Green	हरा
+Blue	नीला
+Magenta	मैजेंटा
+Red	लाल
+Hue	रंगत
+Saturation	संतृप्ति
+Window	विंडो
+Title bar	शीर्षक पट्टी
+Settings file	सेटिंग फ़ाइल
+Downloaded data	डाउनलोड किया डेटा
+Smash page	Smash पेज
+Live tab	लाइव टैब
+Sticks tab	स्टिक टैब
+Latency tab	देरी टैब
+Device tab	डिवाइस टैब
+Other tabs and lists	दूसरे टैब और सूचियाँ
+Good to include	साथ भेजना अच्छा है
+Made by VANDAV0ID and Claude	निर्माता: VANDAV0ID और Claude
+Copy Discord name	Discord नाम कॉपी करें
+Open gamepadla.com	gamepadla.com खोलें
+Open gamepadcontroller.com	gamepadcontroller.com खोलें
+Update number every	संख्या अपडेट अंतराल
+Hold for	पकड़ने का समय
+Inner deadzone	अंदरूनी डेडज़ोन
+last 1	पिछला 1
+Move	चाल
+Force	बल
+Travel	गहराई
+How it works	यह कैसे काम करता है
+How a switch feels	स्विच कैसा लगता है
+Layout	लेआउट
+Movement tech	चलने की तकनीक
+Grabs	पकड़
+Aerials	हवाई हमले
+Dodges	बचाव
+Specials	विशेष चालें
+Ground attacks	ज़मीनी हमले
+Your choice	आपकी पसंद
+Safe	सुरक्षित
+Total	कुल
+Spread	फैलाव
+Controller	कंट्रोलर
+Circle	वृत्त
+Square	वर्ग
+Stick	स्टिक
+Comparison	तुलना
+Stick zones	स्टिक क्षेत्र
+Steps	चरण
+Global hotkeys	ग्लोबल हॉटकी
+Good to know	जानना अच्छा है
+If something is wrong	अगर कुछ गड़बड़ हो
+What it shows	क्या दिखाता है
+Connector	कनेक्टर
+Wireless receiver	वायरलेस रिसीवर
+Debounce time	डिबाउंस समय
+Scan rate	स्कैन दर
+Fastest repeat	सबसे तेज़ दोहराव
+Held for	पकड़ा गया
+Lets go after	छोड़ने का समय
+English is the default. Choose another language here, and everything changes at once.	अंग्रेज़ी डिफ़ॉल्ट है। यहाँ दूसरी भाषा चुनें और सब कुछ तुरंत बदल जाएगा।
+Longer explanations, game terms and jokes can stay in English.	लंबी व्याख्याएँ, गेम के शब्द और चुटकुले अंग्रेज़ी में रह सकते हैं।
+Disconnect	डिस्कनेक्ट करें
+Disable	अक्षम करें
+Switch off	बंद करें
+Read	पढ़ें
+Signal X	सिग्नल X
+Signal Y	सिग्नल Y
+furthest {}	अधिकतम {}
+Adapter port {}	एडाप्टर पोर्ट {}
+Not reached yet	अभी नहीं पहुँचा
+Functions to test on this controller	इस कंट्रोलर पर परखने के कार्य
+Centered	केंद्र में
+Press it	इसे दबाएँ
+Both pressed	दोनों दबे
+No motors	मोटर नहीं
+Movement detected	हलचल मिली
+Turn the controller	कंट्रोलर घुमाएँ
+Skip	छोड़ें
+Reset all settings	सभी सेटिंग रीसेट करें
+Restore default looks	डिफ़ॉल्ट रूप लौटाएँ
+Restore default hotkeys	डिफ़ॉल्ट हॉटकी लौटाएँ
+Press the keys	कुंजियाँ दबाएँ
+Hold two or more buttons	दो या ज़्यादा बटन पकड़ें
+Use my own colors	मेरे अपने रंग इस्तेमाल करें
+A special theme is on	एक विशेष थीम चालू है
+{} covers the colors below.	{} नीचे के रंगों को ढकती है।
+Slower than it could be	जितना हो सकता था उससे धीमा
+Reports arrive unevenly	रिपोर्ट असमान आती हैं
+The connection was lost once	कनेक्शन एक बार टूटा
+The battery is nearly empty	बैटरी लगभग खाली है
+{} pressed twice by itself, {} times	{} अपने आप दो बार दबा, {} बार
+{} has been down for a long time	{} बहुत देर से दबा है
+If nobody holds it, the button is stuck.	अगर कोई नहीं पकड़े है, तो बटन अटका है।
+No ring noticed	कोई रिंग नहीं मिली
+The ring is very tight	रिंग बहुत तंग है
+Roll both ways	दोनों ओर घुमाएँ
+Roll 3 rounds	3 चक्कर घुमाएँ
+Press every button	हर बटन दबाएँ
+Press and let go	दबाएँ और छोड़ें
+No key depth yet	अभी कुंजी की गहराई नहीं
+Move a stick	स्टिक हिलाएँ
+Stick delay	स्टिक की देरी
+Button delay	बटन की देरी
+Push both	दोनों को धकेलें
+Press now	अब दबाएँ
+Wait for the flash	चमक का इंतज़ार करें
+Click Start.	शुरू पर क्लिक करें।
+This round starts again.	यह दौर फिर से शुरू होता है।
+Too late	बहुत देर
+Wrong way	गलत ओर
+Your average	आपका औसत
+New best average	नया सर्वश्रेष्ठ औसत
+You win	आप जीते
+You lose	आप हारे
+{} in a row	लगातार {}
+Your curve	आपका वक्र
+No button	कोई बटन नहीं
+No direction	कोई दिशा नहीं
+Too much	बहुत ज़्यादा
+Good timing	अच्छा समय
+Left and right	बाएँ और दाएँ
+Up and down	ऊपर और नीचे
+Draw fast circles	तेज़ वृत्त बनाएँ
+Buttons and wells	बटन और गड्ढे
+Filled body	भरा हुआ ढाँचा
+Lines and symbols	रेखाएँ और चिह्न
+Layout and window	लेआउट और विंडो
+Measure first	पहले मापें
+Words worth knowing	काम के शब्द
+World record	विश्व रिकॉर्ड
+Look up again	फिर से खोजें
+Read on Wikipedia	Wikipedia पर पढ़ें
+Works with {}.	{} के साथ काम करता है।
+Tested with {}	{} से परखा
+Held for {} ms	{} ms पकड़ा
+{} ms later	{} ms बाद
+{} of the last {}	{}, पिछले {} में से
+{} units	{} इकाइयाँ
+{} steps	{} चरण
+Shield, stick left or right	शील्ड, स्टिक बाएँ या दाएँ
+Curve down the gate	गेट के साथ नीचे मोड़ें
+left	बाएँ
+right	दाएँ
+Slippi mode	Slippi मोड
+The {} stick rests at {}	स्टिक ({}): स्थिर में {} दिखाती है
+The {} stick only reaches {}	स्टिक ({}): केवल {} तक पहुँचती है
+The {} trigger rests at {}	ट्रिगर ({}): स्थिर में {} दिखाता है
+The {} trigger stops at {}	ट्रिगर ({}): {} पर रुकता है
+The {} stick swings back by {}	स्टिक ({}): {} वापस झूलती है
+The circle sits {} too far {}	वृत्त {} खिसका है, दिशा: {}
+A dip of {} near {}°	{} का गड्ढा, {}° के पास
+A bump of {} near {}°	{} का उभार, {}° के पास
+Diagonals read {} further	तिरछी दिशाएँ {} ज़्यादा दिखाती हैं
+Diagonals read {} shorter	तिरछी दिशाएँ {} कम दिखाती हैं
+The wheel jumped back {} times	व्हील {} बार पीछे कूदा
+The mouse seems to straighten lines	माउस रेखाएँ सीधी करता लगता है
+up	ऊपर
+down	नीचे
+{} at {}°	{}, {}°
+{} and {}	{} / {}
+{} to {} ms over {}	{} से {} ms, {}
+You	आप
+points	अंक
+Speedrunning Tech	स्पीडरन तकनीकें
+KBM viewer	KBM व्यूअर
+Open KBM viewer	KBM व्यूअर खोलें
+Open or close the KBM viewer	KBM व्यूअर खोलें या बंद करें
+Keyboard and mouse for OBS	OBS के लिए कीबोर्ड और माउस
+Keys, mouse and window	कुंजियाँ, माउस और विंडो
+Keys and buttons	कुंजियाँ और बटन
+Mouse to the left of the keys	माउस कुंजियों के बाईं ओर
+Movement of the mouse	माउस की चाल
+Off leaves only the values, which then fill the window.	बंद करने पर सिर्फ़ मान रहते हैं और विंडो भर देते हैं।
+Turning controller	घूमता कंट्रोलर
+For controllers that send motion data.	उन कंट्रोलरों के लिए जो गति डेटा भेजते हैं।
+Gyro tab	जाइरो टैब
+No motion data	गति डेटा नहीं
+Position	स्थिति
+Speed of turning	घूमने की गति
+Quality	गुणवत्ता
+Spirit level	स्पिरिट लेवल
+Full turn test	पूरे चक्कर की जाँच
+Aiming with the gyro	जाइरो से निशाना
+Center the pointer	पॉइंटर बीच में लाएँ
+Fastest turn	सबसे तेज़ घुमाव
+Strongest shake	सबसे तेज़ झटका
+By topic	विषय के अनुसार
+Easiest first	सबसे आसान पहले
+Hardest first	सबसे कठिन पहले
+Quickest first	सबसे जल्दी वाले पहले
+Very easy	बहुत आसान
+Easy	आसान
+Medium	मध्यम
+Hard	कठिन
+For experts	विशेषज्ञों के लिए
+Without soldering	बिना सोल्डरिंग
+A day	एक दिन
+What makes Brawl special	Brawl में क्या ख़ास है
+What makes Smash 4 special	Smash 4 में क्या ख़ास है
+What makes Ultimate special	Ultimate में क्या ख़ास है
+No controller	कोई कंट्रोलर नहीं
+Two walls	दो दीवारें
+Full tilt counts as	पूरा झुकाव बराबर
+Speed	रफ़्तार
+Height	ऊँचाई
+Highest speed	सबसे ज़्यादा रफ़्तार
+Presses of A per second	प्रति सेकंड A दबाव
+Jumps in a row	लगातार छलाँगें
+Last chain	पिछली शृंखला
+The first frame that works	पहला सही फ़्रेम
+Later frames that work	बाद के सही फ़्रेम
+Center	केंद्र
+Full speed	पूरी रफ़्तार
+Full tilt	पूरा झुकाव
+Your last tries	आपकी पिछली कोशिशें
+{} of {}, {} perfect, best streak {}	{} / {}, {} परफ़ेक्ट, सबसे लंबा सिलसिला {}
+Long jump	लंबी छलाँग
+Slide kick	फिसलती किक
+Wall kick	दीवार से छलाँग
+Double jump	दोहरी छलाँग
+Triple jump	तिहरी छलाँग
+Running	दौड़ रहा है
+Standing	खड़ा है
+Landing	लैंडिंग
+On the ground	ज़मीन पर
+1 frame	1 फ़्रेम
+{} frames	{} फ़्रेम
+{} after landing.	उतरने के {} बाद।
+{} after the jump.	छलाँग के {} बाद।
+{} too late.	{} देर से।
+ESS position	ESS स्थिति
+Link walks	Link चल रहा है
+Held now	अभी थामा हुआ
+The last four seconds	पिछले चार सेकंड
+Soft drift	सॉफ़्ट ड्रिफ़्ट
+Soft	सॉफ़्ट
+Kart	कार्ट
+Bike	बाइक
+Blue sparks	नीली चिंगारियाँ
+Orange sparks	नारंगी चिंगारियाँ
+Until the next sparks	अगली चिंगारियों तक
+Let go now	अभी छोड़ें
+Length of the drift	ड्रिफ़्ट की लंबाई
+In the soft range	सॉफ़्ट दायरे में
+At full charge	पूरे चार्ज पर
+The line of your drift	आपके ड्रिफ़्ट की रेखा
+This drift	यह ड्रिफ़्ट
+Charge	चार्ज
+What is known	क्या पता है
+Decompiled source code	डीकंपाइल किया सोर्स कोड
+{} ±{} frames	{} ±{} फ़्रेम
+Just play. Every trick that PadVoid recognizes appears here by itself.	बस खेलिए। PadVoid जिस ट्रिक को पहचानता है, वह यहाँ अपने आप दिखती है।
+Nobody has published this value. Change it to what works for you in the game.	यह मान किसी ने प्रकाशित नहीं किया। इसे वही रखें जो खेल में आपके लिए काम करे।
+exactly 1 frame	ठीक 1 फ़्रेम
+now	अभी
+{} of {}	{} / {}
+Run away from the stairs	सीढ़ियों से दूर दौड़ें
+A one frame later	एक फ़्रेम बाद A
+Pull the stick back	स्टिक पीछे खींचें
+Keep Z down and mash A	Z दबाए रखें, A तेज़ी से दबाएँ
+Through the door	दरवाज़े के पार
+Run at full speed	पूरी रफ़्तार से दौड़ें
+Jump and keep A down	कूदें और A दबाए रखें
+Land and keep running	उतरें और दौड़ते रहें
+Ease the stick	स्टिक ढीली करें
+Run at the wall	दीवार की ओर दौड़ें
+Fly into the wall	दीवार से टकराएँ
+A on the next frame	अगले फ़्रेम पर A
+Run away from the ledge	किनारे से दूर दौड़ें
+Flick the stick back	स्टिक झटके से पीछे करें
+Land on the ledge	किनारे पर उतरें
+BLJ on stairs	सीढ़ियों पर BLJ
+First-frame wall kick	पहले फ़्रेम पर दीवार से छलाँग
+Free run	खुली दौड़
+Side flip	साइड फ़्लिप
+Every landing	हर लैंडिंग
+Your last attempt in frames	पिछली कोशिश, फ़्रेम में
+Last time at the door	पिछली बार दरवाज़े पर
+Highest climb	सबसे ऊँची चढ़ाई
+Ledges reached	किनारे छुए
+First frames in a row	लगातार पहले फ़्रेम
+{}, best {}	{}, सर्वश्रेष्ठ {}
+Your stick, as the game reads it	आपकी स्टिक, जैसे गेम पढ़ता है
+What each step of the stick does	स्टिक का हर चरण क्या करता है
+Step	चरण
+Charge per frame	प्रति फ़्रेम चार्ज
+Turn	मोड़
+What the series does	सीरीज़ में कैसे है
+Game	गेम
+Mini-turbos at	मिनी-टर्बो सीमा
+Holding the soft drift	सॉफ़्ट ड्रिफ़्ट थामना
+Tilt to the side	बगल में झुकाव
+Angle from straight up, at the edge	ऊपर से कोण, किनारे पर
+Fastest blue sparks	सबसे तेज़ नीली चिंगारियाँ
+Fastest orange sparks	सबसे तेज़ नारंगी चिंगारियाँ
+Is it measured?	क्या यह नापा गया है?
+No, an estimate	नहीं, एक अनुमान
+by vehicle	वाहन के अनुसार
+not published	प्रकाशित नहीं
+same for all	सबके लिए समान
+{} to {}, by the tilt	{} से {}, झुकाव के अनुसार
+Harder than needed	ज़रूरत से ज़्यादा
+Charges slowly	धीरे चार्ज होता है
+Drift to the right	दाईं ओर ड्रिफ़्ट
+Drift to the left	बाईं ओर ड्रिफ़्ट
+No drift	कोई ड्रिफ़्ट नहीं
+Angle from up or down	ऊपर या नीचे से कोण
+Compact: outline pad	कॉम्पैक्ट: रेखाओं वाला पैड
+Compact: solid pad	कॉम्पैक्ट: भरा हुआ पैड
+Compact: arrows and letters	कॉम्पैक्ट: तीर और अक्षर
+Compact: GameCube, one row	कॉम्पैक्ट: GameCube, एक पंक्ति
+Compact: GameCube, block	कॉम्पैक्ट: GameCube, ब्लॉक
+Compact: N64, wide	कॉम्पैक्ट: N64, चौड़ा
+Compact: N64, block	कॉम्पैक्ट: N64, ब्लॉक
+Compact: N64, one row	कॉम्पैक्ट: N64, एक पंक्ति
+Compact: NES in lines	कॉम्पैक्ट: रेखाओं में NES
+Compact: SNES in lines	कॉम्पैक्ट: रेखाओं में SNES
+Compact: N64 in lines	कॉम्पैक्ट: रेखाओं में N64
+Compact: GameCube in lines	कॉम्पैक्ट: रेखाओं में GameCube
+Compact: Classic Controller in lines	कॉम्पैक्ट: रेखाओं में Classic Controller
+Dark buttons in compact layouts	कॉम्पैक्ट लेआउट में गहरे बटन
+Easier to see on a bright game. Off lets the game show through.	चमकीले गेम पर बेहतर दिखते हैं। बंद होने पर गेम आर-पार दिखता है।
+Always on in compact layouts. Colors that OBS would remove become paler.	कॉम्पैक्ट लेआउट में हमेशा चालू। जो रंग OBS हटा देता, वे हल्के हो जाते हैं।
+Updates	अपडेट
+No check yet	अभी जाँच नहीं हुई
+Looking for a new version	नया संस्करण खोजा जा रहा है
+PadVoid was updated to {}	PadVoid {} पर अपडेट हुआ
+PadVoid is up to date	PadVoid अप टू डेट है
+PadVoid {} is available	PadVoid {} उपलब्ध है
+PadVoid {} is ready	PadVoid {} तैयार है
+PadVoid {} is here	PadVoid {} आ गया है
+Downloading PadVoid {}: {}%	PadVoid {} डाउनलोड हो रहा है: {}%
+It was downloaded and checked, and starts the next time you open PadVoid.	यह डाउनलोड और जाँचा जा चुका है, और अगली बार PadVoid खोलने पर शुरू होगा।
+The update did not work this time	इस बार अपडेट नहीं हो पाया
+Restart and update	रीस्टार्ट करके अपडेट करें
+Update now	अभी अपडेट करें
+Check now	अभी जाँचें
+What is new	नया क्या है
+Look for new versions	नए संस्करण खोजें
+PadVoid asks GitHub when it starts, at most every six hours.	PadVoid शुरू होने पर GitHub से पूछता है, ज़्यादा से ज़्यादा हर छह घंटे में।
+Install them automatically	उन्हें अपने आप इंस्टॉल करें
+PadVoid downloads a new version, checks it and uses it from the next start on. Your settings stay as they are.	PadVoid नया संस्करण डाउनलोड करके जाँचता है और अगली शुरुआत से उसे इस्तेमाल करता है। आपकी सेटिंग वैसी ही रहती हैं।
+On this system, PadVoid only tells you about a new version.	इस सिस्टम पर PadVoid नए संस्करण की केवल सूचना देता है।
+GitHub sees the same two things when PadVoid looks for a new version. You can turn that off under About.	नया संस्करण खोजते समय GitHub भी यही दो बातें देखता है। इसे परिचय में बंद किया जा सकता है।
+no internet connection	इंटरनेट कनेक्शन नहीं है
+the server refused the request	सर्वर ने अनुरोध ठुकरा दिया
+the server took too long to answer	सर्वर ने जवाब देने में बहुत देर लगाई
+GitHub sent something unexpected	GitHub ने कुछ अनपेक्षित भेजा
+the newest release has no usable version number	नवीनतम रिलीज़ का संस्करण नंबर काम का नहीं है
+there is no program file for this PC	इस PC के लिए प्रोग्राम फ़ाइल नहीं है
+there is no folder for it	इसके लिए कोई फ़ोल्डर नहीं है
+Windows does not let PadVoid change its own folder	Windows PadVoid को अपना फ़ोल्डर बदलने नहीं देता
+the download is not complete	डाउनलोड पूरा नहीं हुआ
+the download does not match its checksum	डाउनलोड अपने चेकसम से मेल नहीं खाता
+the new version does not start on this PC	नया संस्करण इस PC पर शुरू नहीं होता
+the old versions could not be removed	पुराने संस्करण हटाए नहीं जा सके
+{} or {}	{} या {}

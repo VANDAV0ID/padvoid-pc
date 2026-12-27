@@ -1,5 +1,6 @@
 //! Controller picture, polling rate, triggers, sticks, buttons, gyroscope, vibration and test list.
 
+use super::words::{Button, Label, RichText, tr};
 use super::online::{self, Functions, Lab};
 use super::pad_art;
 use super::pad_view::{self, Skin, StickLook};
@@ -74,38 +75,38 @@ pub fn setup(ui: &mut Ui, x: &Scene, side: usize) -> Option<PadChoice> {
     ui.spacing_mut().item_spacing = vec2(8.0, 6.0);
     ui.horizontal(|ui| {
         cell(ui, 70.0, 34.0, RichText::new("Gate").size(13.0).color(pal().muted)).on_hover_text(
-            "The opening that stops the stick. PadVoid picks it from the controller, or from the edge once you have rolled the stick around it.",
+            tr("The opening that stops the stick. PadVoid picks it from the controller, or from the edge once you have rolled the stick around it."),
         );
         let auto = format!("Automatic ({})", around.gate.label());
         let shown = if s.gate == Gate::Auto { auto.as_str() } else { s.gate.label() };
         let width = ui.available_width().min(300.0);
-        let menu = ComboBox::from_id_salt(("gate", side)).width(width).height(340.0).truncate().selected_text(shown).show_ui(ui, |ui| {
-            ui.selectable_value(&mut s.gate, Gate::Auto, Gate::Auto.label());
+        let menu = ComboBox::from_id_salt(("gate", side)).width(width).height(340.0).truncate().selected_text(tr(shown)).show_ui(ui, |ui| {
+            ui.selectable_value(&mut s.gate, Gate::Auto, tr(Gate::Auto.label()));
             for g in Gate::ALL {
-                ui.selectable_value(&mut s.gate, g, g.label());
+                ui.selectable_value(&mut s.gate, g, tr(g.label()));
             }
         });
-        menu.response.widget_info(|| WidgetInfo::labeled(Role::ComboBox, true, format!("Gate: {}", s.gate.label())));
+        menu.response.widget_info(|| WidgetInfo::labeled(Role::ComboBox, true, tr(format!("Gate: {}", s.gate.label()))));
     });
     ui.horizontal(|ui| {
         cell(ui, 70.0, 34.0, RichText::new("Deadzone").size(13.0).color(pal().muted)).on_hover_text(
-            "The area in the middle that counts as no movement. A square one works on each axis alone, as in Melee. Automatic shows what the controller hides itself.",
+            tr("The area in the middle that counts as no movement. A square one works on each axis alone, as in Melee. Automatic shows what the controller hides itself."),
         );
         let auto = format!("Automatic ({})", around.dead.label());
         let shown = if s.dead == Dead::Auto { auto.as_str() } else { s.dead.label() };
         let by_hand = matches!(s.dead, Dead::Round | Dead::Square);
         let width = (ui.available_width().min(300.0) - if by_hand { 74.0 } else { 0.0 }).max(60.0);
-        let menu = ComboBox::from_id_salt(("dead", side)).width(width).truncate().selected_text(shown).show_ui(ui, |ui| {
-            ui.selectable_value(&mut s.dead, Dead::Auto, Dead::Auto.label());
+        let menu = ComboBox::from_id_salt(("dead", side)).width(width).truncate().selected_text(tr(shown)).show_ui(ui, |ui| {
+            ui.selectable_value(&mut s.dead, Dead::Auto, tr(Dead::Auto.label()));
             for d in Dead::ALL {
-                ui.selectable_value(&mut s.dead, d, d.label());
+                ui.selectable_value(&mut s.dead, d, tr(d.label()));
             }
         });
-        menu.response.widget_info(|| WidgetInfo::labeled(Role::ComboBox, true, format!("Deadzone: {}", s.dead.label())));
+        menu.response.widget_info(|| WidgetInfo::labeled(Role::ComboBox, true, tr(format!("Deadzone: {}", s.dead.label()))));
         if by_hand {
             let mut percent = s.size * 100.0;
             let size = DragValue::new(&mut percent).range(1.0..=60.0).speed(0.25).max_decimals(1).suffix("%");
-            if ui.add_sized([66.0, 34.0], size).on_hover_text("Size of the deadzone. Drag, or click to type.").changed() {
+            if ui.add_sized([66.0, 34.0], size).on_hover_text(tr("Size of the deadzone. Drag, or click to type.")).changed() {
                 s.size = percent / 100.0;
             }
         }
@@ -147,9 +148,11 @@ pub fn show(ui: &mut Ui, x: &Scene, trails: &[VecDeque<Stick>; 2], wizard: &mut 
     let mut picture = |ui: &mut Ui, size: Vec2| {
         card(ui, size, if has_picture { "Controller" } else { "Axes" }, |ui| {
             let mut r = ui.available_rect_before_wrap();
-            let menu = Rect::from_min_max(pos2(r.left(), r.bottom() - 34.0), r.max);
+            // Box controllers have two more buttons, which need a second line in a narrow window.
+            let second = if x.pad.shape.is_box() && wizard.is_none() && r.width() < 640.0 { 42.0 } else { 0.0 };
+            let menu = Rect::from_min_max(pos2(r.left(), r.bottom() - 34.0 - second), r.max);
             if parts.layout_menu {
-                r.max.y -= 44.0;
+                r.max.y -= 44.0 + second;
             }
             if has_picture {
                 let skin = Skin::app(x.s.looks.real_button_colors);
@@ -159,8 +162,9 @@ pub fn show(ui: &mut Ui, x: &Scene, trails: &[VecDeque<Stick>; 2], wizard: &mut 
                 axes(&mut inner, info, v);
             }
             if parts.layout_menu {
-                let mut line = ui.new_child(UiBuilder::new().max_rect(menu).layout(Layout::left_to_right(Align::Center)));
-                choice = layout_line(&mut line, x, wizard);
+                let direction = if second > 0.0 { Layout::top_down(Align::Min) } else { Layout::left_to_right(Align::Center) };
+                let mut line = ui.new_child(UiBuilder::new().max_rect(menu).layout(direction));
+                choice = layout_line(&mut line, x, wizard, second > 0.0);
             }
         });
     };
@@ -287,9 +291,9 @@ fn odd_units(ui: &mut Ui, w: f32, v: &View, theme: Theme) {
 }
 
 /// The layout menu below the picture, or the questions for setting the buttons.
-fn layout_line(ui: &mut Ui, x: &Scene, wizard: &mut Option<Wizard>) -> Option<PadChoice> {
+fn layout_line(ui: &mut Ui, x: &Scene, wizard: &mut Option<Wizard>, two_lines: bool) -> Option<PadChoice> {
     let now = x.s.pads.get(&x.info.model_key()).cloned().unwrap_or_default();
-    ui.spacing_mut().item_spacing.x = 8.0;
+    ui.spacing_mut().item_spacing = Vec2::splat(8.0);
     if wizard.as_ref().is_some_and(|w| w.model != x.info.model_key()) {
         *wizard = None;
     }
@@ -300,9 +304,9 @@ fn layout_line(ui: &mut Ui, x: &Scene, wizard: &mut Option<Wizard>) -> Option<Pa
         let text = format!("Press {name} on your controller ({n} of {})", w.spots.len());
         let mut end = done;
         ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-            let cancel = ui.button("Cancel").clicked();
-            end |= ui.button("Finish").clicked();
-            if ui.button("Skip").on_hover_text("Keeps the usual button").clicked() {
+            let cancel = ui.button(tr("Cancel")).clicked();
+            end |= ui.button(tr("Finish")).clicked();
+            if ui.button(tr("Skip")).on_hover_text(tr("Keeps the usual button")).clicked() {
                 w.at += 1;
             }
             ui.with_layout(Layout::left_to_right(Align::Center), |ui| {
@@ -321,29 +325,43 @@ fn layout_line(ui: &mut Ui, x: &Scene, wizard: &mut Option<Wizard>) -> Option<Pa
     let mut new = now.clone();
     let guess = crate::layouts::guess(x.info);
     let auto = format!("Automatic ({})", guess.label());
-    muted(ui, "Layout").on_hover_text("PadVoid cannot always tell which controller this is. Choose the picture that looks like yours.");
-    if let Some(shape) = super::settings_page::layout_menu(ui, "layout", now.shape, &auto) {
-        // Buttons set for one picture mean something else on another.
-        new = PadChoice { shape, fighting: new.fighting, sticks: new.sticks, ..Default::default() };
-    }
-    if x.pad.shape.is_box() {
+    let modes = |ui: &mut Ui, new: &mut PadChoice| {
         for (on, name, hint) in [
             (false, "Smash", "Mod X, Mod Y and the directions are worked out from the stick position."),
             (true, "Fighting games", "For the mode in which the box sends a d-pad and the buttons of a fightstick."),
         ] {
             let r = ui.scope(|ui| super::theme::choice(ui, now.fighting == on, name, 64.0));
-            if r.response.on_hover_text(hint).hovered() && r.inner || r.inner {
+            if r.response.on_hover_text(tr(hint)).hovered() && r.inner || r.inner {
                 new.fighting = on;
             }
         }
-    }
-    if x.pad.shape != Shape::Axes {
-        if ui.button("Set buttons").on_hover_text("Press each button once, if the picture lights up the wrong ones.").clicked() {
-            *wizard = Some(Wizard::new(x, PadChoice { buttons: Default::default(), ..now.clone() }));
+    };
+    let mut line = |ui: &mut Ui, new: &mut PadChoice| {
+        muted(ui, "Layout").on_hover_text(tr("PadVoid cannot always tell which controller this is. Choose the picture that looks like yours."));
+        // The menu gets what the button beside it leaves.
+        let button = ui.painter().layout_no_wrap(tr("Set buttons"), semibold(13.5), Color32::WHITE).size().x;
+        let menu = (ui.available_width() - button - ui.spacing().button_padding.x * 2.0 - 12.0).clamp(130.0, 230.0);
+        if let Some(shape) = super::settings_page::layout_menu(ui, "layout", now.shape, &auto, menu) {
+            // Buttons set for one picture mean something else on another.
+            *new = PadChoice { shape, fighting: new.fighting, sticks: new.sticks, ..Default::default() };
         }
-        if !now.buttons.is_empty() && ui.button("Usual buttons").clicked() {
-            new.buttons.clear();
+        if x.pad.shape.is_box() && !two_lines {
+            modes(ui, new);
         }
+        if x.pad.shape != Shape::Axes {
+            if ui.button(tr("Set buttons")).on_hover_text(tr("Press each button once, if the picture lights up the wrong ones.")).clicked() {
+                *wizard = Some(Wizard::new(x, PadChoice { buttons: Default::default(), ..now.clone() }));
+            }
+            if !now.buttons.is_empty() && ui.button(tr("Usual buttons")).clicked() {
+                new.buttons.clear();
+            }
+        }
+    };
+    if two_lines {
+        ui.horizontal(|ui| modes(ui, &mut new));
+        ui.horizontal(|ui| line(ui, &mut new));
+    } else {
+        line(ui, &mut new);
     }
     (new != now).then_some(new)
 }
@@ -398,7 +416,7 @@ fn functions(ui: &mut Ui, x: &Scene, columns: usize) {
     ui.spacing_mut().item_spacing.y = 2.0;
     let facts = online::facts(&x.v.functions);
     if !facts.is_empty() {
-        ui.add(Label::new(RichText::new(&facts).size(12.5).color(pal().muted)).truncate()).on_hover_text(&facts);
+        ui.add(Label::new(RichText::new(&facts).size(12.5).color(pal().muted)).truncate()).on_hover_text(tr(&facts));
     }
     ui.add(Label::new(RichText::new(x.functions.note).size(12.5).color(pal().muted)).truncate());
 }
@@ -454,7 +472,7 @@ fn stick(ui: &mut Ui, x: &Scene, t: &StickTracker, trail: &VecDeque<Stick>, size
     let ui = &mut ui;
     ui.spacing_mut().item_spacing.y = 4.0;
     ui.label(RichText::new(angle_text(t.now)).font(semibold(24.0)).color(pal().accent_hi))
-        .on_hover_text("0° is right, 90° is up, 180° is left and 270° is down.");
+        .on_hover_text(tr("0° is right, 90° is up, 180° is left and 270° is down."));
     ui.add_space(2.0);
     let parts = &x.s.parts;
     let percent = |v: Option<f32>| v.map_or("–".to_owned(), |v| format!("{:.1}%", v * 100.0));
@@ -529,7 +547,7 @@ fn gyro(ui: &mut Ui, x: &Scene) -> bool {
     let g = &x.v.gyro;
     let r = ui.available_rect_before_wrap();
     let picture = Rect::from_min_size(r.min, vec2(r.width() * 0.46, r.height() - 44.0));
-    pad_view::tilted(ui.painter(), picture, g.q, x.pad.shape);
+    pad_view::tilted(ui.painter(), picture, g.q, x.pad.shape, &pad_view::Skin::app(false));
     let at = Rect::from_min_max(pos2(r.left(), r.bottom() - 34.0), pos2(picture.right(), r.bottom()));
     let clicked = ui.put(Rect::from_center_size(at.center(), vec2(120.0, 32.0)), Button::new("Recenter")).clicked();
     let text = Rect::from_min_max(pos2(picture.right() + 14.0, r.top()), r.max);
@@ -592,12 +610,12 @@ fn button_tile(ui: &mut Ui, size: Vec2, pad: &Pad, c: &Click) {
     let (fill, line) = if c.down { (k.pressed, k.accent_hi) } else { (k.raised, k.line) };
     p.rect(r, k.control_radius, fill, Stroke::new(1.0, line), StrokeKind::Inside);
     let quiet = if c.down { k.text } else { k.muted };
-    p.text(r.left_top() + vec2(12.0, 9.0), Align2::LEFT_TOP, &name, semibold(13.5), k.text);
+    p.text(r.left_top() + vec2(12.0, 9.0), Align2::LEFT_TOP, tr(&name), semibold(13.5), k.text);
     let speed = if c.cps > 0 && !c.down { k.accent_hi } else { quiet };
-    p.text(r.right_top() + vec2(-12.0, 9.0), Align2::RIGHT_TOP, format!("{}/s", c.cps), semibold(13.5), speed);
+    p.text(r.right_top() + vec2(-12.0, 9.0), Align2::RIGHT_TOP, tr(format!("{}/s", c.cps)), semibold(13.5), speed);
     let small = |x: Align2, y: f32, text: String| {
         let at = if x == Align2::LEFT_TOP { r.left_top() + vec2(12.0, y) } else { r.right_top() + vec2(-12.0, y) };
-        p.text(at, x, text, regular(12.0), quiet);
+        p.text(at, x, tr(text), regular(12.0), quiet);
     };
     small(Align2::LEFT_TOP, 33.0, if c.total == 1 { "1 press".into() } else { format!("{} presses", c.total) });
     small(Align2::LEFT_TOP, 52.0, c.cpm.map_or("– per minute".into(), |n| format!("{n} per minute")));
@@ -609,7 +627,7 @@ fn button_tile(ui: &mut Ui, size: Vec2, pad: &Pad, c: &Click) {
     }
     if let Some(h) = c.hold {
         let what = if c.down { "Held for" } else { "Last held for" };
-        response.on_hover_text(format!("{what} {:.0} ms", h.as_secs_f32() * 1000.0));
+        response.on_hover_text(tr(format!("{what} {:.0} ms", h.as_secs_f32() * 1000.0)));
     }
 }
 
@@ -628,7 +646,7 @@ fn polling(ui: &mut Ui, x: &Scene) {
         ui.add(Label::new(RichText::new(note).size(13.0).color(pal().muted)).wrap());
     })
     .response
-    .on_hover_text(x.info.api.timing_note());
+    .on_hover_text(tr(x.info.api.timing_note()));
 
     let ms = |x: f32| if s.samples == 0 { "–".into() } else { format!("{x:.2} ms") };
     let hz = |x: f32| if x > 0.0 { format!("{x:.0} Hz") } else { "–".into() };

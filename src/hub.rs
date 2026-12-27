@@ -67,14 +67,31 @@ pub struct Notice {
 pub struct Hub {
     snapshot: Mutex<Snapshot>,
     notice: Mutex<Option<Notice>>,
-    rescan: Mutex<bool>,
+    rescan: Mutex<Option<Rescan>>,
     wake: Condvar,
-    /// When which controller vanished.
-    lost: Mutex<Vec<(String, Instant)>>,
+    lost: Mutex<Vec<Loss>>,
+}
+
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug)]
+enum Rescan {
+    /// Something may have changed, so compare.
+    Check,
+    /// Scan in any case.
+    Force,
+}
+
+/// A controller that vanished.
+struct Loss {
+    key: String,
+    at: Instant,
+    /// It was back a moment later, as with a loose cable. Unplugging by hand takes longer.
+    returned: bool,
 }
 
 /// Lost connections older than this say nothing about the cable any more.
 const REMEMBER: Duration = Duration::from_secs(600);
+/// A loose cable makes contact again within this time.
+const FLICKER: Duration = Duration::from_secs(4);
 
 fn lock<T>(m: &Mutex<T>) -> MutexGuard<'_, T> {
     m.lock().unwrap_or_else(PoisonError::into_inner)
@@ -104,28 +121,40 @@ impl Hub {
         *lock(&self.notice) = None;
     }
 
-    /// How often this controller vanished during the last ten minutes.
+    /// How often this controller vanished for a moment during the last ten minutes.
     pub fn times_lost(&self, key: &str) -> usize {
-        lock(&self.lost).iter().filter(|l| l.0 == key && l.1.elapsed() < REMEMBER).count()
+        lock(&self.lost).iter().filter(|l| l.key == key && l.returned && l.at.elapsed() < REMEMBER).count()
     }
 
-    /// A connection that the user ended says nothing about the cable.
+    /// A connection that the user ended, or a port that the controller left, says nothing about
+    /// the cable any more.
     pub fn forget_losses(&self, key: &str) {
-        lock(&self.lost).retain(|l| l.0 != key);
+        lock(&self.lost).retain(|l| l.key != key);
     }
 
-    pub fn request_rescan(&self) {
-        *lock(&self.rescan) = true;
+    fn ask(&self, how: Rescan) {
+        let mut r = lock(&self.rescan);
+        *r = (*r).max(Some(how));
         self.wake.notify_all();
     }
 
+    pub fn request_rescan(&self) {
+        self.ask(Rescan::Force);
+    }
+
+    /// Looks for changes now instead of at the next regular check.
+    pub fn check_soon(&self) {
+        self.ask(Rescan::Check);
+    }
+
+    /// Whether to scan in any case.
     fn wait_for_rescan(&self, timeout: Duration) -> bool {
         let guard = lock(&self.rescan);
-        let (mut flag, _) = self
+        let (mut asked, _) = self
             .wake
-            .wait_timeout_while(guard, timeout, |f| !*f)
+            .wait_timeout_while(guard, timeout, |r| r.is_none())
             .unwrap_or_else(PoisonError::into_inner);
-        std::mem::take(&mut *flag)
+        std::mem::take(&mut *asked) == Some(Rescan::Force)
     }
 }
 
@@ -134,6 +163,8 @@ pub fn spawn_manager(hub: Arc<Hub>, backend: Arc<dyn Backend>) {
     std::thread::Builder::new()
         .name("device-manager".into())
         .spawn(move || {
+            let changed = hub.clone();
+            backend.watch(Box::new(move || changed.check_soon()));
             let mut last = None;
             let mut forced = true;
             loop {
@@ -156,7 +187,11 @@ pub fn refresh(hub: &Hub, backend: &dyn Backend) {
     let mut old: HashMap<String, Arc<Device>> =
         hub.snapshot().devices.into_iter().map(|d| (d.info.key.clone(), d)).collect();
     let mut devices = Vec::with_capacity(scan.devices.len());
+    let mut arrived = Vec::new();
     for info in scan.devices {
+        if !old.contains_key(&info.key) {
+            arrived.push(info.key.clone());
+        }
         match old.remove(&info.key) {
             Some(d) if !d.ended.load(Ordering::Relaxed) && d.info == info => devices.push(d),
             previous => {
@@ -173,10 +208,13 @@ pub fn refresh(hub: &Hub, backend: &dyn Backend) {
     }
     let now = Instant::now();
     let mut lost = lock(&hub.lost);
-    lost.retain(|l| now.saturating_duration_since(l.1) < REMEMBER);
+    for l in lost.iter_mut().filter(|l| arrived.contains(&l.key) && now.saturating_duration_since(l.at) < FLICKER) {
+        l.returned = true;
+    }
+    lost.retain(|l| now.saturating_duration_since(l.at) < if l.returned { REMEMBER } else { FLICKER });
     for gone in old.into_values() {
         gone.stop.store(true, Ordering::Relaxed);
-        lost.push((gone.info.key.clone(), now));
+        lost.push(Loss { key: gone.info.key.clone(), at: now, returned: false });
     }
     drop(lost);
     *lock(&hub.snapshot) =
@@ -225,12 +263,30 @@ mod tests {
         refresh(&hub, &fake);
         assert!(first.stopping(), "removed devices are stopped");
         assert_eq!(hub.snapshot().devices.len(), all.len() - 1);
-        assert_eq!((hub.times_lost(&all[0].key), hub.times_lost(&all[1].key)), (1, 0));
+        assert_eq!(hub.times_lost(&all[0].key), 0, "it may have been unplugged");
+        *lock(&fake.scan) = all.clone();
+        refresh(&hub, &fake);
+        assert_eq!((hub.times_lost(&all[0].key), hub.times_lost(&all[1].key)), (1, 0), "it came right back");
         hub.forget_losses(&all[0].key);
         assert_eq!(hub.times_lost(&all[0].key), 0);
+        *lock(&fake.scan) = all[1..].to_vec();
+        refresh(&hub, &fake);
 
         hub.snapshot().devices[0].mark_ended();
         refresh(&hub, &fake);
-        assert_eq!(fake.opened.load(Ordering::Relaxed), all.len() + 1, "ended readers restart");
+        assert_eq!(fake.opened.load(Ordering::Relaxed), all.len() + 2, "ended readers restart");
+    }
+
+    #[test]
+    fn a_change_is_checked_at_once_and_a_request_wins() {
+        let hub = Hub::default();
+        let start = Instant::now();
+        hub.check_soon();
+        assert!(!hub.wait_for_rescan(Duration::from_secs(5)));
+        hub.request_rescan();
+        hub.check_soon();
+        assert!(hub.wait_for_rescan(Duration::from_secs(5)));
+        assert!(start.elapsed() < Duration::from_secs(1));
+        assert!(!hub.wait_for_rescan(Duration::from_millis(1)), "asked only once");
     }
 }

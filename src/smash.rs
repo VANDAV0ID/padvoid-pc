@@ -1,8 +1,9 @@
-//! Measurements for Super Smash Bros. Melee and Project+.
+//! Measurements for the Super Smash Bros. games.
 //!
-//! The games read a GameCube stick in whole units: 0 is the center, and Melee treats 80 units as
-//! full tilt. All thresholds here are Melee's. No exact ones are published for Project+, so
-//! PadVoid shows units there and leaves the verdict to the player.
+//! The games read the stick in whole units: 0 is the center, and 80 units are full tilt. The
+//! thresholds of Melee are documented, and those of Smash 64 come from its decompiled code. No
+//! exact ones are published for the other games, so PadVoid shows units there and leaves the
+//! verdict to the player.
 
 use crate::model::{DeviceInfo, Family, InputApi, PadState, Stick, btn};
 use serde::{Deserialize, Serialize};
@@ -19,25 +20,94 @@ pub const TAP: f32 = 53.0;
 pub const SPOT_DODGE: f32 = 56.0;
 /// 0.8000: dash and smash turn.
 pub const DASH: f32 = 64.0;
-/// Both games run at 59.94 frames per second.
+/// All games run at 59.94 frames per second.
 pub const FRAME_MS: f32 = 1000.0 / 59.94;
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Game {
+    Smash64,
     #[default]
     Melee,
+    Brawl,
     ProjectPlus,
+    Smash4,
+    Ultimate,
+}
+
+/// Where a stick starts to do something, in units.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Zones {
+    pub dead: f32,
+    pub dash: f32,
+    /// Tap jump upwards and fast fall downwards.
+    pub tap: f32,
 }
 
 impl Game {
-    /// Degrees below the horizontal for the longest wavedash.
-    pub fn best_angle(self) -> f32 {
+    /// In the order in which they came out.
+    pub const ALL: [(Self, &'static str); 6] = [
+        (Self::Smash64, "Smash 64"),
+        (Self::Melee, "Melee"),
+        (Self::Brawl, "Brawl"),
+        (Self::ProjectPlus, "Project+"),
+        (Self::Smash4, "Smash 4"),
+        (Self::Ultimate, "Ultimate"),
+    ];
+
+    pub fn name(self) -> &'static str {
+        Self::ALL.iter().find(|g| g.0 == self).map_or("", |g| g.1)
+    }
+
+    /// Degrees below the horizontal for the longest wavedash, in the games that have one.
+    pub fn best_angle(self) -> Option<f32> {
         match self {
-            Game::Melee => 17.1,
-            Game::ProjectPlus => 16.6,
+            Game::Melee => Some(17.1),
+            Game::ProjectPlus => Some(16.6),
+            _ => None,
         }
     }
+
+    /// The published thresholds, or `None` if there are none.
+    pub fn zones(self) -> Option<Zones> {
+        match self {
+            Game::Melee => Some(Zones { dead: DEAD, dash: DASH, tap: TAP }),
+            Game::Smash64 => Some(Zones { dead: DEAD_64, dash: DASH_64, tap: TAP }),
+            _ => None,
+        }
+    }
+
+    /// The units at which a dash and a snapback are measured. Without published values, Melee's.
+    fn measured(self) -> Zones {
+        match self {
+            // The clock for a dash starts at 20 units.
+            Game::Smash64 => Zones { dead: FLICK_64, dash: DASH_64, tap: TAP },
+            _ => Zones { dead: DEAD, dash: DASH, tap: TAP },
+        }
+    }
+
+    /// Frames in which the jump button may be released for a short hop.
+    pub fn short_hop(self, squat: u8) -> u8 {
+        match self {
+            // Always three, no matter who jumps.
+            Game::Smash64 => 3,
+            Game::Melee | Game::ProjectPlus => squat - 1,
+            // Up to the last frame on the ground.
+            Game::Brawl | Game::Smash4 | Game::Ultimate => squat,
+        }
+    }
+
+    /// Frames in which the stick may be between center and dash without spoiling the dash.
+    pub fn spare(self) -> f32 {
+        if self == Game::Smash64 { 1.0 } else { 0.0 }
+    }
 }
+
+/// Smash 64: from here on, the character walks.
+pub const DEAD_64: f32 = 8.0;
+/// Smash 64: from here on, the game counts the frames of a flick.
+pub const FLICK_64: f32 = 20.0;
+/// Smash 64: dash, smash attack to the side and roll.
+pub const DASH_64: f32 = 56.0;
 
 /// Frames on the ground between the jump input and leaving the ground.
 pub const CHARACTERS: [(&str, u8); 26] = [
@@ -132,6 +202,39 @@ pub fn in_melee(units: Stick) -> Stick {
     Stick { x: cut(f(units.x)), y: cut(f(units.y)) }
 }
 
+/// What Smash 64 makes of a stick position: whole units, cut at 80 on each axis.
+pub fn in_64(units: Stick) -> Stick {
+    let f = |v: f32| (v + v.signum() * 1e-3).trunc().clamp(-FULL, FULL);
+    Stick { x: f(units.x), y: f(units.y) }
+}
+
+/// The position in units as the game sees it. Without published values, as in Melee.
+pub fn in_game(game: Game, units: Stick) -> Stick {
+    if game == Game::Smash64 {
+        return in_64(units);
+    }
+    let g = in_melee(units);
+    Stick { x: g.x * FULL, y: g.y * FULL }
+}
+
+/// The same as [`meaning`] for Smash 64, which has no spot dodge.
+pub fn meaning_64(units: Stick) -> &'static str {
+    let s = in_64(units);
+    if s.x.abs() >= DASH_64 {
+        "Dash"
+    } else if s.y >= TAP {
+        "Tap jump"
+    } else if s.y <= -TAP {
+        "Fast fall, shield drop"
+    } else if s.x.abs() >= DEAD_64 {
+        "Walk"
+    } else if s.y.abs() >= FLICK_64 {
+        "Tilt"
+    } else {
+        "Deadzone"
+    }
+}
+
 /// What a grounded character does with this position, for the text below the map.
 pub fn meaning(game: Stick) -> &'static str {
     let (x, y) = (game.x.abs() * FULL, game.y * FULL);
@@ -163,15 +266,28 @@ pub fn chance_of(distance: f32, n: f32) -> f32 {
     (1.0 - (distance - n).abs()).max(0.0)
 }
 
-/// The chance that a jump button held this long gives a short hop. The game must not see it down
-/// in the last frame of the jump squat.
-pub fn short_hop_chance(held: f32, squat: u8) -> f32 {
-    (f32::from(squat) - held).clamp(0.0, 1.0)
+/// The chance that a jump button held this long gives a short hop, for the number of frames in
+/// which the game accepts the release.
+pub fn short_hop_chance(held: f32, window: u8) -> f32 {
+    (f32::from(window) + 1.0 - held).clamp(0.0, 1.0)
 }
 
-/// The chance that the game never sees the stick between deadzone and dash.
-pub fn dash_chance(crossing: Duration) -> f32 {
-    (1.0 - frames(crossing)).max(0.0)
+/// The chance that the game sees the stick between center and dash in no more frames than `spare`.
+pub fn dash_chance(crossing: Duration, spare: f32) -> f32 {
+    (1.0 + spare - frames(crossing)).clamp(0.0, 1.0)
+}
+
+/// A dash, or the flick of the stick for one.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Flick {
+    pub at: Instant,
+    pub right: bool,
+    /// How long the stick stayed on this side. `None` while it is still there.
+    pub held: Option<Duration>,
+    /// The time since the flick before, if it was not long ago.
+    pub after: Option<Duration>,
+    /// To the other side than the flick before.
+    pub back: bool,
 }
 
 /// An air dodge shortly after a jump.
@@ -180,7 +296,7 @@ pub struct Dodge {
     pub at: Instant,
     /// From the jump to the dodge.
     pub after: Duration,
-    /// Position in Melee's 1.0 scale, or in units / 100 for Project+.
+    /// Position in Melee's 1.0 scale, or in units / 100 for the other games.
     pub stick: Stick,
 }
 
@@ -203,6 +319,8 @@ const KEEP: usize = 10;
 const SPANS: usize = 80;
 /// A dodge later than this has nothing to do with the jump.
 const TOGETHER: Duration = Duration::from_millis(400);
+/// Two flicks further apart than this are two separate dashes.
+const RHYTHM: Duration = Duration::from_millis(700);
 /// A stick that swings past the center is back within this time.
 const SWING: Duration = Duration::from_millis(100);
 const TRACE: Duration = Duration::from_millis(2500);
@@ -238,6 +356,7 @@ pub struct Tracker {
     pub hold: Option<Duration>,
     /// How long the stick was between deadzone and dash.
     pub dashes: VecDeque<Duration>,
+    pub flicks: VecDeque<Flick>,
     /// Units past the center after a release, sideways and up or down.
     pub swings: [VecDeque<f32>; 2],
     pub spans: VecDeque<Span>,
@@ -257,6 +376,7 @@ impl Default for Tracker {
             dodges: VecDeque::new(),
             hold: None,
             dashes: VecDeque::new(),
+            flicks: VecDeque::new(),
             swings: Default::default(),
             spans: VecDeque::new(),
             trace: VecDeque::new(),
@@ -304,7 +424,7 @@ impl Tracker {
             if after < TOGETHER {
                 let stick = match self.game {
                     Game::Melee => in_melee(units),
-                    Game::ProjectPlus => Stick { x: units.x / 100.0, y: units.y / 100.0 },
+                    _ => Stick { x: units.x / 100.0, y: units.y / 100.0 },
                 };
                 push(&mut self.dodges, Dodge { at, after, stick }, KEEP);
             }
@@ -325,16 +445,29 @@ impl Tracker {
     }
 
     fn dash(&mut self, at: Instant, x: f32) {
+        let z = self.game.measured();
         let a = &mut self.axes[0];
-        if x.abs() < DEAD {
+        if let Some(f) = self.flicks.back_mut().filter(|f| f.held.is_none() && x * if f.right { 1.0 } else { -1.0 } < z.dead) {
+            f.held = Some(at.saturating_duration_since(f.at));
+        }
+        if x.abs() < z.dead {
             (a.out, a.dashed) = (None, false);
             return;
         }
         if a.out.is_none_or(|o| o.0 != x.signum()) {
             (a.out, a.dashed) = (Some((x.signum(), at)), false);
         }
-        if x.abs() >= DASH && !a.dashed {
+        if x.abs() >= z.dash && !a.dashed {
             a.dashed = true;
+            let last = self.flicks.back().filter(|f| at.saturating_duration_since(f.at) < RHYTHM);
+            let flick = Flick {
+                at,
+                right: x > 0.0,
+                held: None,
+                after: last.map(|f| at.saturating_duration_since(f.at)),
+                back: last.is_some_and(|f| f.right != (x > 0.0)),
+            };
+            push(&mut self.flicks, flick, KEEP);
             // A slow push is a walk that ends in a run, not an attempt to dash.
             let took = a.out.map_or(Duration::ZERO, |o| at.saturating_duration_since(o.1));
             if took < Duration::from_millis(120) {
@@ -344,14 +477,15 @@ impl Tracker {
     }
 
     fn swing(&mut self, at: Instant, i: usize, v: f32) {
+        let z = self.game.measured();
         let a = &mut self.axes[i];
         if let Some(r) = &mut a.release {
             let over = (-r.sign * v).max(0.0);
             // Going all the way to the other side is on purpose.
-            if over >= DASH {
+            if over >= z.dash {
                 a.release = None;
             } else if at.saturating_duration_since(r.at) > SWING {
-                if r.now < DEAD {
+                if r.now < z.dead {
                     push(&mut self.swings[i], r.far, KEEP);
                 }
                 a.release = None;
@@ -359,10 +493,10 @@ impl Tracker {
                 (r.far, r.now) = (r.far.max(over), over);
             }
         }
-        if v.abs() >= DASH {
+        if v.abs() >= z.dash {
             a.full = Some((v.signum(), at));
         } else if let Some((sign, since)) = a.full
-            && v * sign < DEAD
+            && v * sign < z.dead
         {
             a.full = None;
             if at.saturating_duration_since(since) < Duration::from_millis(60) {
@@ -374,10 +508,11 @@ impl Tracker {
 
     /// Controllers that send only changes are silent after a release.
     pub fn tick(&mut self, now: Instant) {
+        let z = self.game.measured();
         for i in 0..2 {
             if self.axes[i].release.is_some_and(|r| now.saturating_duration_since(r.at) > SWING)
                 && let Some(r) = self.axes[i].release.take()
-                && r.now < DEAD
+                && r.now < z.dead
             {
                 push(&mut self.swings[i], r.far, KEEP);
             }
@@ -479,11 +614,15 @@ mod tests {
 
     #[test]
     fn short_hops_depend_on_the_jump_squat() {
-        // Fox must be seen without the button in the third frame.
-        assert_eq!(short_hop_chance(1.9, 3), 1.0);
-        assert!((short_hop_chance(2.4, 3) - 0.6).abs() < 1e-6);
-        assert_eq!(short_hop_chance(3.1, 3), 0.0);
-        assert_eq!(short_hop_chance(6.9, 8), 1.0);
+        // Fox in Melee must be seen without the button in the third frame.
+        let fox = Game::Melee.short_hop(3);
+        assert_eq!(short_hop_chance(1.9, fox), 1.0);
+        assert!((short_hop_chance(2.4, fox) - 0.6).abs() < 1e-6);
+        assert_eq!(short_hop_chance(3.1, fox), 0.0);
+        assert_eq!(short_hop_chance(6.9, Game::Melee.short_hop(8)), 1.0);
+        // Bowser has seven frames in Melee and eight in Brawl. In Smash 64 everybody has three.
+        assert_eq!([Game::Melee, Game::Brawl, Game::Smash64].map(|g| g.short_hop(8)), [7, 8, 3]);
+        assert_eq!(Game::Ultimate.short_hop(3), 3);
     }
 
     #[test]
@@ -504,7 +643,45 @@ mod tests {
         ]);
         assert_eq!(t.dashes.len(), 2);
         assert!((t.dashes[0].as_secs_f32() - 0.005).abs() < 1e-4 && t.dashes[1].is_zero());
-        assert!((dash_chance(t.dashes[0]) - 0.70).abs() < 0.01);
+        assert!((dash_chance(t.dashes[0], 0.0) - 0.70).abs() < 0.01);
+        assert_eq!(dash_chance(t.dashes[0], Game::Smash64.spare()), 1.0);
+    }
+
+    /// A perfect pivot: dash, back for one frame, and nothing.
+    #[test]
+    fn flicks_know_their_length_and_their_distance() {
+        let (mut t, start) = (Tracker { game: Game::Smash4, ..Default::default() }, Instant::now());
+        run(&mut t, start, &[
+            (0.0, state(&[], 0.0, 0.0)),
+            (10.0, state(&[], 80.0, 0.0)),
+            (10.0 + 4.0 * FRAME_MS, state(&[], -80.0, 0.0)),
+            (10.0 + 5.0 * FRAME_MS, state(&[], 0.0, 0.0)),
+            (2000.0, state(&[], -80.0, 0.0)),
+        ]);
+        let f: Vec<Flick> = t.flicks.iter().copied().collect();
+        assert_eq!(f.len(), 3);
+        assert!(f[0].after.is_none() && f[0].right && !f[0].back);
+        assert!((frames(f[0].held.unwrap()) - 4.0).abs() < 0.01);
+        assert!(f[1].back && (frames(f[1].after.unwrap()) - 4.0).abs() < 0.01 && (frames(f[1].held.unwrap()) - 1.0).abs() < 0.01);
+        assert!(f[2].after.is_none() && f[2].held.is_none(), "a new dash, and still held");
+    }
+
+    #[test]
+    fn smash_64_has_its_own_zones() {
+        for (x, y, name) in [
+            (7.0, 0.0, "Deadzone"),
+            (8.0, 0.0, "Walk"),
+            (55.0, 0.0, "Walk"),
+            (-56.0, 0.0, "Dash"),
+            (0.0, 53.0, "Tap jump"),
+            (0.0, -80.0, "Fast fall, shield drop"),
+            (0.0, 30.0, "Tilt"),
+        ] {
+            assert_eq!(meaning_64(Stick { x, y }), name, "{x} {y}");
+        }
+        assert_eq!(in_game(Game::Smash64, Stick { x: 90.0, y: 70.4 }), Stick { x: 80.0, y: 70.0 });
+        assert_eq!(in_game(Game::Brawl, Stick { x: 100.0, y: 0.0 }), Stick { x: 80.0, y: 0.0 });
+        assert!(Game::ALL.iter().all(|g| g.0.name() == g.1 && g.0.best_angle().is_some() == matches!(g.0, Game::Melee | Game::ProjectPlus)));
     }
 
     #[test]

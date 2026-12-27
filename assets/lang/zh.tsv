@@ -1,0 +1,798 @@
+# Simplified Chinese. English, a tab, then the translation. {} stands for a number or a name.
+Settings	设置
+Input viewer	输入显示器
+Keyboard	键盘
+Mouse	鼠标
+Reaction test	反应测试
+Speedrunning	速通
+Mods	改装
+Live	实时
+Sticks	摇杆
+Latency	延迟
+Device	设备
+Looks	外观
+Special themes	特别主题
+Parts	部分
+Function	功能
+Hotkeys	快捷键
+Online data	在线数据
+Feedback	反馈
+About	关于
+Language	语言
+Looking for controllers	正在寻找手柄
+1 controller connected	已连接 1 个手柄
+{} controllers connected	已连接 {} 个手柄
+Paired, not connected	已配对，未连接
+Paired controllers that are off	已配对但关闭的手柄
+Disabled	已禁用
+Enable	启用
+Disable {}?	禁用 {}？
+Cancel	取消
+Finish	完成
+Start	开始
+Stop	停止
+Reset	重置
+Default	默认
+None	无
+Unknown	未知
+Automatic	自动
+Automatic ({})	自动（{}）
+Disconnect {} wireless	断开 {} 个无线手柄
+Copy details	复制详情
+Details copied.	详情已复制。
+No controller is connected.	没有连接手柄。
+No wireless controller is connected.	没有连接无线手柄。
+Battery {}	电量 {}
+Connection	连接
+Connected at	连接方式
+Driver	驱动程序
+Version	版本
+Type	类型
+Input method	输入方式
+Kind	种类
+Identity	身份
+Manufacturer	制造商
+Serial number	序列号
+Bluetooth address	蓝牙地址
+Vendor ID	厂商 ID
+Product ID	产品 ID
+Device ID	设备 ID
+Not reported	未提供
+Not found	未找到
+Not measured	未测量
+Not tested	未测试
+Nothing yet	暂无
+No data	没有数据
+Left	左
+Right	右
+Up	上
+Down	下
+Up left	左上
+Up right	右上
+Down left	左下
+Down right	右下
+Left stick	左摇杆
+Right stick	右摇杆
+Left trigger	左扳机
+Right trigger	右扳机
+Right button	右键
+Middle	中间
+Back	后退
+Forward	前进
+Wheel	滚轮
+Buttons	按键
+Triggers	扳机
+Gate	边框
+Gate: {}	边框：{}
+Deadzone	死区
+Deadzone: {}	死区：{}
+Angle	角度
+Tilt	倾斜
+Average tilt	平均倾斜
+Pressed	已按下
+Presses	按下次数
+{} presses	按下 {} 次
+1 press	按下 1 次
+held	按住
+Last held for	上次按住
+Last held for {}	上次按住 {}
+best {}	最佳 {}
+best {}/s	最佳 {}/秒
+{} per minute	每分钟 {}
+{} per second	每秒 {}
+Per minute	每分钟
+Per second	每秒
+Clicks per second	每秒点击数
+Inputs per minute	每分钟输入数
+inputs per minute	每分钟输入数
+Press a button	按一个键
+Last button	最后的按键
+Set buttons	设定按键
+Usual buttons	常用按键
+Press {} on your controller ({} of {})	按下手柄上的 {}（{}/{}）
+Controller picture	手柄图
+Layout: {}	布局：{}
+Vibration	振动
+Vibrate	振动
+Strong motor, left	强马达，左
+Weak motor, right	弱马达，右
+Brightness	亮度
+Lights	灯光
+Gyroscope	陀螺仪
+Pitch	俯仰
+Yaw	偏航
+Roll	翻滚
+Recenter	回正
+Correct drift	修正漂移
+Drift at rest	静止时漂移
+Noise at rest	静止时噪声
+Polling rate	轮询率
+Average	平均
+Average over	平均时长
+Fastest	最快
+Slowest	最慢
+Shortest	最短
+Longest	最长
+Jitter	抖动
+Since reset	自重置以来
+Resolution	分辨率
+Resolution in bits	分辨率（位）
+Data rate	数据速率
+Interval	间隔
+Time between reports	报告间隔时间
+Average of {} s of input	{} 秒输入的平均值
+Move a stick to measure	移动摇杆进行测量
+Move slowly	慢慢移动
+{}% done	已完成 {}%
+Supply voltage	供电电压
+Signal voltages	信号电压
+Stick values	摇杆数值
+Movement at rest	静止时的移动
+Estimate	估计
+1 thing to look at	1 处需要留意
+{} things to look at	{} 处需要留意
+Ring test	圆环测试
+Snapback viewer	回弹查看器
+Drift	漂移
+Center error	中心误差
+Circle error	圆度误差
+Average reach	平均行程
+Longest reach	最大行程
+Shortest reach	最小行程
+Furthest tilt by direction	各方向最大倾斜
+Furthest left	最左
+Furthest right	最右
+Furthest up	最上
+Furthest down	最下
+Edge rolled	已转过的边缘
+Center skip	中心跳跃
+Snapping	吸附轴向
+Asymmetry	不对称
+Even in all directions	各方向均匀
+Uneven by	不均匀度
+Middle of the ring, X and Y	圆环中心，X 和 Y
+Left-right against up-down	左右对比上下
+Diagonals against straight	斜向对比直向
+Turning left against right	左转对比右转
+Rounds differ by	各圈相差
+Deepest dip	最深凹陷
+Roll along the ring, {}% done	沿圆环转动，已完成 {}%
+Waiting for a release	等待松开
+Push the stick to its edge and let it snap back.	把摇杆推到边缘，然后让它弹回。
+Largest swing after	最大摆动出现于
+Still after	静止于
+Not turned yet	尚未转动
+Not finished	未完成
+Roll it first	请先转动
+Roll it, {}	转动，{}
+{} rounds	{} 圈
+{} times	{} 次
+Measured now	现在测得
+Measured in the lab	实验室测得
+Camera test	相机测试
+Compare two controllers	比较两个手柄
+PadVoid display delay	PadVoid 显示延迟
+Wait for the next report	等待下一个报告
+Flick a stick	快速拨动摇杆
+Press both	同时按下两个
+Start over	重新开始
+No clear difference	没有明显差别
+Usual time	通常时间
+Clean. No game notices this.	干净。没有游戏会察觉。
+Strong. Games see a short tilt to the other side.	强烈。游戏会看到短暂的反向倾斜。
+USB port	USB 接口
+Compare ports	比较接口
+Port	接口
+Plugged into	插入位置
+On the same hub	同一集线器上
+Hubs in between	中间的集线器
+Power it may use	允许的电流
+Connected through a hub	通过集线器连接
+None found	未找到
+This port is a good choice	这个接口是不错的选择
+Look up online	在线查找
+What is sent	发送的内容
+Low polling rate	轮询率低
+Uneven gaps	间隔不均
+The connection was lost several times	连接多次中断
+Highest polling rate	最高轮询率
+Asks for {} Hz	请求 {} Hz
+Port {}	接口 {}
+{} on the PC	电脑上的 {}
+{} (no own power)	{}（无独立供电）
+Keys	按键
+Speed & latency	速度与延迟
+Hall effect	霍尔效应
+Gaming	游戏
+Guide	指南
+Keys tested	已测试按键
+Down now	当前按下
+Most at once	同时最多
+Latest keys	最近的按键
+Press a key	按一个键
+Press every key once. Each one that arrives gets a color.	每个键按一次，收到的键会变色。
+Press some keys. PadVoid reads them only while this page is open and the window is in front. Nothing is saved.	按几个键。PadVoid 只在此页面打开且窗口在最前时读取按键，不会保存任何内容。
+Key travel	键程
+Actuation point	触发点
+Rapid trigger	快速触发
+Deepest	最深
+Travel and calibration	键程与校准
+Press a key slowly	慢慢按下一个键
+Double presses	重复触发
+Opposite directions (SOCD)	相反方向（SOCD）
+Counter-strafing	急停
+Buttons & wheel	按键与滚轮
+Movement	移动
+Click & aim	点击与瞄准
+DPI & sensitivity	DPI 与灵敏度
+Move the mouse	移动鼠标
+Double clicks	双击
+Clicks	点击
+Click speed	点击速度
+Click to start	点击开始
+Click here	点击这里
+Click here as fast as you can	在这里尽快点击
+Click to try again	点击再试一次
+Your best	你的最佳
+Best	最佳
+Best: {}	最佳：{}
+Best round	最佳一轮
+Best average	最佳平均
+Best second	最佳一秒
+Target {} of {}, {} missed	目标 {}/{}，{} 次未中
+Hold the left button here	在这里按住左键
+Distance	距离
+Distance for a full turn	转一整圈的距离
+Your game	你的游戏
+Sensitivity	灵敏度
+Sizes	大小
+Pointer jumps	指针跳跃
+Angle snapping	角度修正
+Smoothing	平滑
+Path of the last seconds	最近几秒的轨迹
+Movement of the last 3 seconds	最近 3 秒的移动
+Hands off	放开手
+Watching	正在观察
+Perfectly still	完全静止
+Probably on	可能已开启
+Measure the real DPI	测量真实 DPI
+DPI in your software	软件中的 DPI
+Lift-off distance	抬起高度
+Any button	任意按键
+Average {}	平均 {}
+Your last runs: {}	最近几次：{}
+Too early	太早
+Get ready	准备
+Your turn	轮到你了
+Press any button as soon as the light comes on.	灯一亮就按任意键。
+Press the button that is shown as soon as it appears. A wrong one does not count.	显示的按键一出现就按下。按错不算。
+Practice	练习
+Measurements	测量
+Frame data	帧数据
+Character	角色
+Success	成功
+Perfect	完美
+Good	不错
+{} early	早了 {}
+{} late	晚了 {}
+Missed	未中
+Wrong button	按错键
+Wrong direction	方向错误
+Search all characters	搜索所有角色
+Getting started	入门
+Exact times	精确时间
+Glossary	词汇表
+Tools	工具
+Before a run: {} of {}	开跑之前：{}/{}
+How PadVoid helps	PadVoid 能帮什么
+Clear the list	清空列表
+{} words	{} 个词
+Frames and time	帧与时间
+Frames per second	每秒帧数
+Milliseconds	毫秒
+Frames	帧
+Measure a run from its video	从视频测量速通时间
+Controllers and rules	手柄与规则
+Check the sticks	检查摇杆
+Measure the delay	测量延迟
+Count your mashing	统计连打
+Sources:	来源：
+Controller mods	手柄改装
+All mods	所有改装
+Where to get them	哪里可以买到
+Before you start	开始之前
+Before and after	改装前后
+Every controller	所有手柄
+Everything	全部
+Shell and grip	外壳与握持
+Boards and power	电路板与供电
+Weight and vibration	重量与振动
+Arcade and box	街机与按键盒
+No tools	无需工具
+Screwdriver	螺丝刀
+Steady hands	手要稳
+Soldering	焊接
+Test the sticks	测试摇杆
+Test shield drops	测试 Shield Drop
+Test it live	实时测试
+Test the delay	测试延迟
+Look at the device	查看设备
+Good questions for a seller	适合问卖家的问题
+In tournaments	比赛中
+Save as before	保存为改装前
+Forget	删除记录
+Nothing saved yet	尚未保存
+Saved on {}	保存于 {}
+Before	之前
+Now	现在
+Difference	差别
+The same	相同
+Better by {}	改善 {}
+Worse by {}	变差 {}
+{}: off center after release	{}：松开后偏离中心
+{}: way to the edge	{}：到边缘的行程
+{}: uneven circle	{}：圆不均匀
+{}: snapback	{}：回弹
+{}: furthest value	{}：最大值
+Search, for example drift or soldering	搜索，例如 drift 或 soldering
+Nothing found. Try another word or another controller.	没有结果。换个词或换个手柄试试。
+Hall effect sticks	霍尔效应摇杆
+TMR sticks	TMR 摇杆
+Stick calibration	摇杆校准
+Notches	刻槽
+Snapback module	回弹模块
+New stick box	新摇杆模组
+Other stick caps	其他摇杆帽
+Tension rings	阻尼环
+Smooth gate	光滑边框
+Eight-sided gate	八角边框
+New N64 stick	新的 N64 摇杆
+Mouse click buttons	鼠标微动按键
+Tactile Z button	有段落感的 Z 键
+Recessed buttons	降低高度的按键
+Clicky button kits	微动按键套件
+Back buttons	背键
+D-pad tape	十字键贴胶带
+Another D-pad	其他十字键
+Fresh rubber pads	新导电胶
+Other key switches	其他轴体
+Trigger plugs	扳机塞
+Trigger springs	扳机弹簧
+Clicky triggers	微动扳机
+Trigger stops	扳机限位
+Trigger extenders	扳机加长件
+New shell	新外壳
+Paint and dye	喷漆与染色
+Grips	握把
+Accessibility parts	无障碍配件
+PhobGCC board	PhobGCC 电路板
+Wireless kits	无线套件
+Open arcade board	开源街机板
+USB-C port	USB-C 接口
+Another cable	换一根线
+Larger battery	更大的电池
+Vibration motors out	拆除振动马达
+Main color	主色
+Accent color	强调色
+Colors	颜色
+Color themes	颜色主题
+My own colors	我的颜色
+RGB color cycle	RGB 循环
+Shape and effects	形状与效果
+Corner radius	圆角半径
+Size of everything	整体大小
+Stick circle size	摇杆圆圈大小
+Line width	线条粗细
+Stick trail	摇杆轨迹
+Stick outline	摇杆外圈记录
+Glow around stick lines	摇杆线条发光
+Drawn controller	手柄图案
+Own controller color	手柄单独颜色
+Original button colors	按键原色
+Decorations	装饰
+Show decorations	显示装饰
+Follow the calendar	跟随日历
+Amount	数量
+Seasons	季节
+Holidays	节日
+Games	游戏
+Movies	电影
+Countries	国家
+Memes	梗
+Humor	幽默
+Remarks and odd units	玩笑与奇怪单位
+Norwegian humor	挪威式幽默
+Today: {}	今天：{}
+Notifications and updates are off	通知和更新已关闭
+Remarks about odd results	异常结果提示
+Keep above other windows	保持在其他窗口之上
+Keep PadVoid above other windows	让 PadVoid 保持在其他窗口之上
+Use hotkeys	使用快捷键
+Combinations	组合键
+Controller combinations	手柄组合键
+Show or hide PadVoid	显示或隐藏 PadVoid
+Open or close the input viewer	打开或关闭输入显示器
+Open input viewer	打开输入显示器
+Select the next controller	选择下一个手柄
+Disconnect all wireless controllers	断开所有无线手柄
+Disconnect the selected controller	断开所选手柄
+Reset readings	重置读数
+Window for OBS	OBS 窗口
+Background	背景
+Green	绿色
+Blue	蓝色
+Magenta	品红
+Red	红色
+Hue	色相
+Saturation	饱和度
+Window	窗口
+Title bar	标题栏
+Settings file	设置文件
+Downloaded data	已下载的数据
+Smash page	Smash 页面
+Live tab	“实时”标签
+Sticks tab	“摇杆”标签
+Latency tab	“延迟”标签
+Device tab	“设备”标签
+Other tabs and lists	其他标签和列表
+Good to include	建议附上
+Made by VANDAV0ID and Claude	作者：VANDAV0ID 和 Claude
+Copy Discord name	复制 Discord 名称
+Open gamepadla.com	打开 gamepadla.com
+Open gamepadcontroller.com	打开 gamepadcontroller.com
+Update number every	数字更新间隔
+Hold for	按住时长
+Inner deadzone	内死区
+last 1	最近 1
+Move	招式
+Force	力度
+Travel	行程
+How it works	工作原理
+How a switch feels	轴体手感
+Layout	布局
+Movement tech	移动技巧
+Grabs	抓取
+Aerials	空中攻击
+Dodges	闪避
+Specials	必杀技
+Ground attacks	地面攻击
+Your choice	你的选择
+Safe	稳妥
+Total	总计
+Spread	离散程度
+Controller	手柄
+Circle	圆形
+Square	方形
+Stick	摇杆
+Comparison	比较
+Stick zones	摇杆区域
+Steps	步骤
+Global hotkeys	全局快捷键
+Good to know	小知识
+If something is wrong	如果有问题
+What it shows	显示内容
+Connector	接头
+Wireless receiver	无线接收器
+Debounce time	消抖时间
+Scan rate	扫描率
+Fastest repeat	最快重复
+Held for	按住时间
+Lets go after	松开于
+English is the default. Choose another language here, and everything changes at once.	默认语言是英语。在这里选择其他语言，所有内容会立即切换。
+Longer explanations, game terms and jokes can stay in English.	较长的说明、游戏术语和笑话可能保留英文。
+Disconnect	断开连接
+Disable	禁用
+Switch off	关机
+Read	读取
+Signal X	信号 X
+Signal Y	信号 Y
+furthest {}	最大 {}
+Adapter port {}	转接器接口 {}
+Not reached yet	尚未达到
+Functions to test on this controller	此手柄可测试的功能
+Centered	已居中
+Press it	按下它
+Both pressed	两个都已按下
+No motors	没有马达
+Movement detected	检测到移动
+Turn the controller	转动手柄
+Skip	跳过
+Reset all settings	重置所有设置
+Restore default looks	恢复默认外观
+Restore default hotkeys	恢复默认快捷键
+Press the keys	按下按键
+Hold two or more buttons	按住两个或更多按键
+Use my own colors	使用我的颜色
+A special theme is on	已启用特别主题
+{} covers the colors below.	{} 覆盖了下面的颜色。
+Slower than it could be	比应有的速度慢
+Reports arrive unevenly	报告到达不均匀
+The connection was lost once	连接中断过一次
+The battery is nearly empty	电量快用完了
+{} pressed twice by itself, {} times	{} 自己按了两下，共 {} 次
+{} has been down for a long time	{} 已按下很久
+If nobody holds it, the button is stuck.	如果没有人按着，说明按键卡住了。
+No ring noticed	未检测到圆环
+The ring is very tight	圆环太紧
+Roll both ways	两个方向都转
+Roll 3 rounds	转 3 圈
+Press every button	按下每个按键
+Press and let go	按下再松开
+No key depth yet	还没有按键深度
+Move a stick	移动摇杆
+Stick delay	摇杆延迟
+Button delay	按键延迟
+Push both	同时推动两个
+Press now	现在按
+Wait for the flash	等待闪光
+Click Start.	点击“开始”。
+This round starts again.	这一轮重新开始。
+Too late	太晚
+Wrong way	方向错了
+Your average	你的平均
+New best average	新的最佳平均
+You win	你赢了
+You lose	你输了
+{} in a row	连续 {} 次
+Your curve	你的曲线
+No button	没有按键
+No direction	没有方向
+Too much	太多
+Good timing	时机不错
+Left and right	左和右
+Up and down	上和下
+Draw fast circles	快速画圆
+Buttons and wells	按键与凹槽
+Filled body	填充机身
+Lines and symbols	线条与符号
+Layout and window	布局与窗口
+Measure first	先测量
+Words worth knowing	常用词汇
+World record	世界纪录
+Look up again	重新查找
+Read on Wikipedia	在维基百科阅读
+Works with {}.	可用于 {}。
+Tested with {}	已用 {} 测试
+Held for {} ms	按住 {} 毫秒
+{} ms later	{} 毫秒后
+{} of the last {}	{} 次，最近 {} 次中
+{} units	{} 单位
+{} steps	{} 级
+Shield, stick left or right	举盾，摇杆推左或推右
+Curve down the gate	沿边框向下划
+left	左
+right	右
+Slippi mode	Slippi 模式
+The {} stick rests at {}	摇杆（{}）：静止时为 {}
+The {} stick only reaches {}	摇杆（{}）：只能到 {}
+The {} trigger rests at {}	扳机（{}）：静止时为 {}
+The {} trigger stops at {}	扳机（{}）：停在 {}
+The {} stick swings back by {}	摇杆（{}）：回弹 {}
+The circle sits {} too far {}	圆偏移 {}，方向：{}
+A dip of {} near {}°	凹陷 {}，约在 {}°
+A bump of {} near {}°	凸起 {}，约在 {}°
+Diagonals read {} further	斜向多出 {}
+Diagonals read {} shorter	斜向少了 {}
+The wheel jumped back {} times	滚轮倒跳 {} 次
+The mouse seems to straighten lines	鼠标似乎在拉直线条
+up	上
+down	下
+{} at {}°	{}, {}°
+{} and {}	{} / {}
+{} to {} ms over {}	{} 至 {} 毫秒，{}
+You	你
+points	分
+Speedrunning Tech	速通技巧
+KBM viewer	键鼠显示窗
+Open KBM viewer	打开键鼠显示窗
+Open or close the KBM viewer	打开或关闭键鼠显示窗
+Keyboard and mouse for OBS	用于 OBS 的键盘和鼠标
+Keys, mouse and window	按键、鼠标和窗口
+Keys and buttons	按键和按钮
+Mouse to the left of the keys	鼠标在按键左侧
+Movement of the mouse	鼠标的移动
+Off leaves only the values, which then fill the window.	关闭后只剩数值，并填满窗口。
+Turning controller	转动的手柄
+For controllers that send motion data.	用于会发送动作数据的手柄。
+Gyro tab	陀螺仪标签页
+No motion data	没有动作数据
+Position	位置
+Speed of turning	转动速度
+Quality	质量
+Spirit level	水平仪
+Full turn test	整圈测试
+Aiming with the gyro	用陀螺仪瞄准
+Center the pointer	指针居中
+Fastest turn	最快转动
+Strongest shake	最强晃动
+By topic	按主题
+Easiest first	从易到难
+Hardest first	从难到易
+Quickest first	最快的在前
+Very easy	非常简单
+Easy	简单
+Medium	中等
+Hard	困难
+For experts	专家级
+Without soldering	无需焊接
+A day	一天
+What makes Brawl special	Brawl 的特别之处
+What makes Smash 4 special	Smash 4 的特别之处
+What makes Ultimate special	Ultimate 的特别之处
+No controller	没有手柄
+Two walls	两面墙
+Full tilt counts as	推到底相当于
+Speed	速度
+Height	高度
+Highest speed	最高速度
+Presses of A per second	每秒按 A 次数
+Jumps in a row	连续跳跃
+Last chain	上一次连跳
+The first frame that works	第一个有效帧
+Later frames that work	之后的有效帧
+Center	中心
+Full speed	全速
+Full tilt	推到底
+Your last tries	最近的尝试
+{} of {}, {} perfect, best streak {}	{} / {}，完美 {}，最佳连续 {}
+Long jump	远跳
+Slide kick	滑踢
+Wall kick	蹬墙跳
+Double jump	二段跳
+Triple jump	三段跳
+Running	奔跑
+Standing	站立
+Landing	落地
+On the ground	在地面
+1 frame	1 帧
+{} frames	{} 帧
+{} after landing.	落地后 {}。
+{} after the jump.	起跳后 {}。
+{} too late.	晚了 {}。
+ESS position	ESS 位置
+Link walks	林克行走
+Held now	当前保持
+The last four seconds	最近四秒
+Soft drift	轻漂移
+Soft	轻
+Kart	卡丁车
+Bike	摩托车
+Blue sparks	蓝色火花
+Orange sparks	橙色火花
+Until the next sparks	距下一级火花
+Let go now	现在松开
+Length of the drift	漂移时长
+In the soft range	在轻漂移范围内
+At full charge	满速蓄力
+The line of your drift	你的漂移路线
+This drift	本次漂移
+Charge	蓄力
+What is known	已知信息
+Decompiled source code	反编译的源代码
+{} ±{} frames	{} ±{} 帧
+Just play. Every trick that PadVoid recognizes appears here by itself.	直接玩就行。PadVoid 识别到的每个技巧都会自动出现在这里。
+Nobody has published this value. Change it to what works for you in the game.	没有人公布过这个值。请改成在游戏里对你有效的数值。
+exactly 1 frame	正好 1 帧
+now	现在
+{} of {}	{} / {}
+Run away from the stairs	跑离楼梯
+A one frame later	晚一帧按 A
+Pull the stick back	把摇杆向后拉
+Keep Z down and mash A	按住 Z 并连按 A
+Through the door	穿过门
+Run at full speed	全速奔跑
+Jump and keep A down	跳起并按住 A
+Land and keep running	落地后继续跑
+Ease the stick	放松摇杆
+Run at the wall	跑向墙壁
+Fly into the wall	飞向墙壁
+A on the next frame	下一帧按 A
+Run away from the ledge	跑离边缘
+Flick the stick back	把摇杆向后拨
+Land on the ledge	落在边缘上
+BLJ on stairs	楼梯 BLJ
+First-frame wall kick	首帧蹬墙跳
+Free run	自由奔跑
+Side flip	侧空翻
+Every landing	每次落地
+Your last attempt in frames	上一次尝试（按帧）
+Last time at the door	上次到门时
+Highest climb	最高攀升
+Ledges reached	到达的边缘
+First frames in a row	连续首帧
+{}, best {}	{}，最佳 {}
+Your stick, as the game reads it	游戏读到的摇杆
+What each step of the stick does	摇杆每一级的作用
+Step	级
+Charge per frame	每帧蓄力
+Turn	转向
+What the series does	系列其他作品
+Game	游戏
+Mini-turbos at	小加速需要
+Holding the soft drift	保持轻漂移
+Tilt to the side	横向倾斜
+Angle from straight up, at the edge	贴边时与正上方的夹角
+Fastest blue sparks	最快蓝色火花
+Fastest orange sparks	最快橙色火花
+Is it measured?	有实测吗？
+No, an estimate	没有，是估计值
+by vehicle	因车辆而异
+not published	未公布
+same for all	全部相同
+{} to {}, by the tilt	{} 到 {}，取决于倾斜
+Harder than needed	超过所需
+Charges slowly	蓄力较慢
+Drift to the right	向右漂移
+Drift to the left	向左漂移
+No drift	没有漂移
+Angle from up or down	与上或下的夹角
+Compact: outline pad	紧凑：轮廓手柄
+Compact: solid pad	紧凑：实心手柄
+Compact: arrows and letters	紧凑：箭头和字母
+Compact: GameCube, one row	紧凑：GameCube，单行
+Compact: GameCube, block	紧凑：GameCube，方块
+Compact: N64, wide	紧凑：N64，宽
+Compact: N64, block	紧凑：N64，方块
+Compact: N64, one row	紧凑：N64，单行
+Compact: NES in lines	紧凑：线条 NES
+Compact: SNES in lines	紧凑：线条 SNES
+Compact: N64 in lines	紧凑：线条 N64
+Compact: GameCube in lines	紧凑：线条 GameCube
+Compact: Classic Controller in lines	紧凑：线条 Classic Controller
+Dark buttons in compact layouts	紧凑布局使用深色按键
+Easier to see on a bright game. Off lets the game show through.	在明亮的游戏画面上更清楚。关闭后会透出游戏画面。
+Always on in compact layouts. Colors that OBS would remove become paler.	紧凑布局中始终开启。OBS 会去除的颜色会变浅。
+Updates	更新
+No check yet	尚未检查
+Looking for a new version	正在查找新版本
+PadVoid was updated to {}	PadVoid 已更新到 {}
+PadVoid is up to date	PadVoid 已是最新版本
+PadVoid {} is available	PadVoid {} 可供下载
+PadVoid {} is ready	PadVoid {} 已就绪
+PadVoid {} is here	PadVoid {} 来了
+Downloading PadVoid {}: {}%	正在下载 PadVoid {}：{}%
+It was downloaded and checked, and starts the next time you open PadVoid.	已下载并检查，下次打开 PadVoid 时启用。
+The update did not work this time	这次更新没有成功
+Restart and update	重启并更新
+Update now	立即更新
+Check now	立即检查
+What is new	新内容
+Look for new versions	查找新版本
+PadVoid asks GitHub when it starts, at most every six hours.	PadVoid 启动时询问 GitHub，最多每六小时一次。
+Install them automatically	自动安装
+PadVoid downloads a new version, checks it and uses it from the next start on. Your settings stay as they are.	PadVoid 会下载并检查新版本，从下次启动开始使用。你的设置保持不变。
+On this system, PadVoid only tells you about a new version.	在此系统上，PadVoid 只会提示有新版本。
+GitHub sees the same two things when PadVoid looks for a new version. You can turn that off under About.	PadVoid 查找新版本时，GitHub 也会看到同样的两项。可以在“关于”中关闭。
+no internet connection	没有网络连接
+the server refused the request	服务器拒绝了请求
+the server took too long to answer	服务器响应时间过长
+GitHub sent something unexpected	GitHub 返回了意外的内容
+the newest release has no usable version number	最新发布没有可用的版本号
+there is no program file for this PC	没有适用于这台电脑的程序文件
+there is no folder for it	没有可用的文件夹
+Windows does not let PadVoid change its own folder	Windows 不允许 PadVoid 更改自己的文件夹
+the download is not complete	下载不完整
+the download does not match its checksum	下载的文件与校验和不符
+the new version does not start on this PC	新版本无法在这台电脑上启动
+the old versions could not be removed	无法删除旧版本
+{} or {}	{} 或 {}

@@ -1,5 +1,6 @@
 //! Everything the user can change. Saved as readable JSON.
 
+use crate::drill::Best;
 use crate::hotkeys::Binding;
 use crate::actions::Action;
 use crate::layouts::PadChoice;
@@ -21,14 +22,22 @@ pub const DEFAULT_ACCENT: Rgb = [47, 125, 255];
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Settings {
+    /// English, whatever the system speaks, until someone chooses another one.
+    pub language: crate::lang::Lang,
     pub looks: Looks,
     pub parts: Parts,
     pub function: Function,
     pub hotkeys: Hotkeys,
     pub online: Online,
     pub viewer: Viewer,
+    pub key_viewer: KeyViewer,
     pub reaction: crate::reaction::Records,
     pub smash: Smash,
+    pub speedrun: crate::speedrun::Settings,
+    pub speedtech: crate::speedtech::Settings,
+    pub keyboard: crate::keys::Settings,
+    pub mouse: crate::mouse::Settings,
+    pub mods: crate::mods::Settings,
     pub special: Special,
     /// The chosen layout and buttons, by controller model.
     pub pads: BTreeMap<String, PadChoice>,
@@ -94,6 +103,7 @@ pub struct Parts {
     pub checks: bool,
     pub functions: bool,
     pub gyro: bool,
+    pub gyro_tab: bool,
     pub buttons: bool,
     pub voltage: bool,
     pub bit_depth: bool,
@@ -104,6 +114,9 @@ pub struct Parts {
     pub raw_report: bool,
     pub offline: bool,
     pub usb_port: bool,
+    /// The chip that counts results out of the ordinary.
+    pub notes: bool,
+    pub snapback: bool,
 }
 
 impl Default for Parts {
@@ -123,6 +136,7 @@ impl Default for Parts {
             checks: true,
             functions: true,
             gyro: true,
+            gyro_tab: true,
             buttons: true,
             voltage: true,
             bit_depth: true,
@@ -133,6 +147,8 @@ impl Default for Parts {
             raw_report: true,
             offline: true,
             usb_port: true,
+            notes: true,
+            snapback: true,
         }
     }
 }
@@ -147,6 +163,8 @@ pub struct Function {
     /// Supply voltage assumed for the calculated signal voltages.
     pub voltage: f32,
     pub correct_gyro_drift: bool,
+    /// Width of the aiming test, in degrees.
+    pub aim_width: f32,
     pub on_top: bool,
     /// Strength of the strong left and the weak right motor from 0 to 1.
     pub vibration: [f32; 2],
@@ -154,7 +172,7 @@ pub struct Function {
 
 impl Default for Function {
     fn default() -> Self {
-        Self { rate_window_s: 5.0, rate_refresh_s: 1.0, voltage: 3.3, correct_gyro_drift: true, on_top: false, vibration: [0.75; 2] }
+        Self { rate_window_s: 5.0, rate_refresh_s: 1.0, voltage: 3.3, correct_gyro_drift: true, aim_width: 40.0, on_top: false, vibration: [0.75; 2] }
     }
 }
 
@@ -180,6 +198,7 @@ impl Default for Hotkeys {
                 key(Action::ResetReadings, "Ctrl+Shift+F8"),
                 key(Action::ShowWindow, "Ctrl+Shift+F9"),
                 key(Action::Disconnect, "Ctrl+Shift+F10"),
+                key(Action::ToggleKeyViewer, "Ctrl+Shift+F11"),
             ]
             .into(),
         }
@@ -191,27 +210,75 @@ impl Default for Hotkeys {
 pub struct Online {
     pub gamepadla: bool,
     pub gamepadcontroller: bool,
+    /// Ask GitHub for a newer PadVoid.
+    pub updates: bool,
+    /// Download it and use it from the next start on.
+    pub install: bool,
     /// Gamepadla page chosen by hand, by controller. An empty value means "none of them".
     pub models: BTreeMap<String, String>,
 }
 
 impl Default for Online {
     fn default() -> Self {
-        Self { gamepadla: true, gamepadcontroller: true, models: BTreeMap::new() }
+        Self { gamepadla: true, gamepadcontroller: true, updates: true, install: true, models: BTreeMap::new() }
     }
 }
 
-/// The tab for Super Smash Bros. Melee and Project+.
+/// The tab for the Super Smash Bros. games.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Smash {
     pub game: Game,
     pub character: String,
-    /// Jump squat for Project+, where it is set by hand.
-    pub squat: u8,
+    /// The character in Project+.
+    pub plus: String,
+    /// The characters in Smash 64, Brawl, Smash 4 and Ultimate.
+    pub smash64: String,
+    pub brawl: String,
+    pub smash4: String,
+    pub ultimate: String,
     pub scale: ScaleChoice,
     pub jump: Vec<u8>,
     pub dodge: Vec<u8>,
+    pub grab: Vec<u8>,
+    pub attack: Vec<u8>,
+    pub special: Vec<u8>,
+    /// Melee with the Universal Controller Fix. Project+ always has its shield drop.
+    pub ucf: bool,
+    /// The drill that is open.
+    pub drill: String,
+    /// Shines in one round of multishine.
+    pub shines: u8,
+    pub best: BTreeMap<String, Best>,
+}
+
+impl Smash {
+    pub fn character(&self) -> &str {
+        match self.game {
+            Game::Smash64 => &self.smash64,
+            Game::Melee => &self.character,
+            Game::Brawl => &self.brawl,
+            Game::ProjectPlus => &self.plus,
+            Game::Smash4 => &self.smash4,
+            Game::Ultimate => &self.ultimate,
+        }
+    }
+
+    pub fn choose(&mut self, character: &str) {
+        *match self.game {
+            Game::Smash64 => &mut self.smash64,
+            Game::Melee => &mut self.character,
+            Game::Brawl => &mut self.brawl,
+            Game::ProjectPlus => &mut self.plus,
+            Game::Smash4 => &mut self.smash4,
+            Game::Ultimate => &mut self.ultimate,
+        } = character.to_owned();
+    }
+
+    /// The buttons in the order of the actions in [`crate::practice`].
+    pub fn map(&self) -> Vec<Vec<u8>> {
+        [&self.jump, &self.grab, &self.attack, &self.special, &self.dodge].map(Clone::clone).into()
+    }
 }
 
 impl Default for Smash {
@@ -219,10 +286,21 @@ impl Default for Smash {
         Self {
             game: Game::Melee,
             character: "Fox".into(),
-            squat: 4,
+            plus: "Fox".into(),
+            smash64: "Fox".into(),
+            brawl: "Fox".into(),
+            smash4: "Fox".into(),
+            ultimate: "Fox".into(),
             scale: ScaleChoice::Auto,
             jump: vec![btn::WEST, btn::NORTH],
             dodge: vec![btn::L2, btn::R2],
+            grab: vec![btn::R1],
+            attack: vec![btn::SOUTH],
+            special: vec![btn::EAST],
+            ucf: true,
+            drill: String::new(),
+            shines: 3,
+            best: BTreeMap::new(),
         }
     }
 }
@@ -240,7 +318,7 @@ pub struct Special {
     pub amount: f32,
     /// Norwegian remarks in the Norwegian theme.
     pub jokes: bool,
-    /// The same for the two Smash themes.
+    /// The same for the themes of games, movies, countries and memes.
     pub smash_jokes: bool,
 }
 
@@ -261,11 +339,15 @@ pub struct Viewer {
     pub accent: Rgb,
     pub shape: Shape,
     pub filled: bool,
+    /// Dark buttons in the compact layouts instead of empty ones.
+    pub dark_compact: bool,
     pub outline_width: f32,
     pub real_button_colors: bool,
     pub stick_paths: bool,
     pub controller: bool,
     pub big_sticks: bool,
+    /// A controller that turns like the real one, for those with a gyroscope.
+    pub gyro: bool,
     /// Position of both sticks as numbers.
     pub stick_values: bool,
     /// Clicks per second of the button that is clicked the most.
@@ -285,14 +367,72 @@ impl Default for Viewer {
             accent: DEFAULT_ACCENT,
             shape: Shape::Auto,
             filled: true,
+            dark_compact: false,
             outline_width: 2.5,
             real_button_colors: false,
             stick_paths: false,
             controller: true,
             big_sticks: false,
+            gyro: false,
             stick_values: true,
             clicks: true,
             inputs_per_minute: true,
+            border: true,
+            on_top: false,
+        }
+    }
+}
+
+/// The other window for OBS, with the keyboard and the mouse.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct KeyViewer {
+    pub background: Rgb,
+    pub keys: Rgb,
+    pub body: Rgb,
+    pub line: Rgb,
+    pub letters: Rgb,
+    pub accent: Rgb,
+    pub outline_width: f32,
+    pub keyboard: bool,
+    pub mouse: bool,
+    pub set: crate::keys::KeySet,
+    /// The mouse stands to the left of the keys.
+    pub mouse_left: bool,
+    /// How deep each key is, for keyboards that say so.
+    pub depth: bool,
+    /// A ring in the mouse that shows where it moves.
+    pub movement: bool,
+    pub movement_scale: f32,
+    pub per_second: bool,
+    pub per_minute: bool,
+    pub clicks: bool,
+    pub speed: bool,
+    pub border: bool,
+    pub on_top: bool,
+}
+
+impl Default for KeyViewer {
+    fn default() -> Self {
+        Self {
+            background: [0, 255, 0],
+            keys: [16, 23, 38],
+            body: [34, 44, 66],
+            line: [104, 128, 176],
+            letters: [222, 232, 252],
+            accent: DEFAULT_ACCENT,
+            outline_width: 2.0,
+            keyboard: true,
+            mouse: true,
+            set: Default::default(),
+            mouse_left: false,
+            depth: true,
+            movement: true,
+            movement_scale: 1.0,
+            per_second: false,
+            per_minute: false,
+            clicks: false,
+            speed: false,
             border: true,
             on_top: false,
         }
@@ -317,10 +457,32 @@ impl Settings {
         }
     }
 
+    /// A value that this version does not know, such as a theme that is gone, only resets itself.
     pub fn parse(text: &str) -> Result<Self, String> {
-        let mut s: Self = serde_json::from_str(text).map_err(|e| e.to_string())?;
+        let mut s: Self = match serde_json::from_str(text) {
+            Ok(s) => s,
+            Err(_) => {
+                let mut all: serde_json::Value = serde_json::from_str(text).map_err(|e| e.to_string())?;
+                Self::drop_unknown(&mut all)?;
+                serde_json::from_value(all).map_err(|e| e.to_string())?
+            }
+        };
         s.limit();
         Ok(s)
+    }
+
+    /// Tries each value on its own and removes those that cannot be read.
+    fn drop_unknown(all: &mut serde_json::Value) -> Result<(), String> {
+        use serde_json::Value;
+        let good = |section: &str, value: Value| serde_json::from_value::<Self>(serde_json::json!({ section: value })).is_ok();
+        let sections = all.as_object_mut().ok_or("The settings are not a list of names and values.")?;
+        sections.retain(|section, value| {
+            if let Value::Object(values) = value {
+                values.retain(|name, v| good(section, serde_json::json!({ name: v.clone() })));
+            }
+            good(section, value.clone())
+        });
+        Ok(())
     }
 
     pub fn save(&self) -> Result<(), String> {
@@ -345,13 +507,22 @@ impl Settings {
         fix(&mut f.rate_window_s, 1.0, 30.0, 5.0);
         fix(&mut f.rate_refresh_s, 0.2, 5.0, 1.0);
         fix(&mut f.voltage, 1.0, 5.5, 3.3);
+        fix(&mut f.aim_width, 20.0, 90.0, 40.0);
+        self.speedtech.repair();
         fix(&mut self.hotkeys.hold_s, 0.2, 3.0, 0.8);
         fix(&mut self.viewer.outline_width, 1.0, 8.0, 2.5);
+        fix(&mut self.key_viewer.outline_width, 1.0, 6.0, 2.0);
+        fix(&mut self.key_viewer.movement_scale, 0.2, 5.0, 1.0);
         for v in &mut f.vibration {
             fix(v, 0.0, 1.0, 0.75);
         }
         fix(&mut self.special.amount, 0.0, 1.0, 0.5);
-        self.smash.squat = self.smash.squat.clamp(1, 12);
+        fix(&mut self.keyboard.travel, 2.0, 5.0, 4.0);
+        fix(&mut self.mouse.sens, 0.001, 100.0, 1.0);
+        fix(&mut self.mouse.ruler, 2.0, 40.0, 10.0);
+        self.mouse.dpi = self.mouse.dpi.clamp(50, 50_000);
+        self.mouse.game = self.mouse.game.min(crate::mouse::GAMES.len() - 1);
+        self.smash.shines = self.smash.shines.clamp(2, 5);
         for b in self.smash.jump.iter_mut().chain(&mut self.smash.dodge) {
             *b = (*b).min(btn::COUNT - 1);
         }
@@ -409,5 +580,8 @@ mod tests {
         let s = Settings::parse(r#"{"looks":{"scale":90.0,"accent":[1,2,3]},"unknown":1}"#).unwrap();
         assert_eq!((s.looks.scale, s.looks.accent, s.looks.main), (1.6, [1, 2, 3], DEFAULT_MAIN));
         assert!(Settings::parse("{").is_err());
+        // A theme that is gone must not take the other settings with it.
+        let s = Settings::parse(r#"{"special":{"theme":"Bomboclat","amount":0.25},"looks":{"scale":1.2}}"#).unwrap();
+        assert_eq!((s.looks.scale, s.special.amount), (1.2, 0.25));
     }
 }

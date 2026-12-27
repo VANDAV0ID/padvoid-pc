@@ -139,6 +139,7 @@ fn crc_ok(r: &[u8]) -> bool {
 pub fn motors(protocol: Protocol, bluetooth: bool, strong: u8, weak: u8) -> Vec<u8> {
     let mut r;
     match (protocol, bluetooth) {
+        (Protocol::SInput, _) => return crate::sinput::motors(strong, weak),
         (Protocol::DualSense, false) => {
             r = vec![0u8; 48];
             r[..5].copy_from_slice(&[0x02, 0x03, 0, weak, strong]);

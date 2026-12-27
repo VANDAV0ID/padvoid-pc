@@ -15,6 +15,7 @@ use windows_sys::Win32::Devices::Properties::DEVPKEY_Device_BusReportedDeviceDes
 use windows_sys::Win32::Devices::Usb::*;
 use windows_sys::Win32::Foundation::*;
 use windows_sys::Win32::Storage::FileSystem::*;
+use windows_sys::Win32::System::Diagnostics::ToolHelp::*;
 use windows_sys::Win32::System::Registry::{HKEY_LOCAL_MACHINE, RRF_RT_REG_MULTI_SZ, RRF_RT_REG_SZ, RegGetValueW};
 use windows_sys::core::GUID;
 
@@ -118,6 +119,8 @@ struct Adapter {
 }
 
 static OPEN: Mutex<Vec<Arc<Adapter>>> = Mutex::new(Vec::new());
+/// Adapters that wait for Slippi or Dolphin to be closed.
+static WAITING: Mutex<Vec<String>> = Mutex::new(Vec::new());
 
 fn lock<T>(m: &Mutex<T>) -> MutexGuard<'_, T> {
     m.lock().unwrap_or_else(PoisonError::into_inner)
@@ -132,20 +135,81 @@ fn present() -> Vec<String> {
 }
 
 fn name_of(id: &str) -> String {
-    Node::locate(id)
-        .and_then(|n| n.text(&DEVPKEY_Device_BusReportedDeviceDesc))
-        .filter(|n| !n.eq_ignore_ascii_case("WUP-028"))
-        .unwrap_or_else(|| "GameCube adapter".into())
+    match Node::locate(id).and_then(|n| n.text(&DEVPKEY_Device_BusReportedDeviceDesc)) {
+        // The name that the HOJA firmware of the GC Ultimate gives itself in Slippi mode.
+        Some(n) if n == "GameCube Adapter" => IN_SLIPPI_MODE.into(),
+        Some(n) if !n.eq_ignore_ascii_case("WUP-028") => n,
+        _ => "GameCube adapter".into(),
+    }
+}
+
+const IN_SLIPPI_MODE: &str = "GC Ultimate (Slippi mode)";
+
+/// Slippi's own emulator is called "Slippi Dolphin.exe". Its launcher does not touch adapters.
+fn is_emulator(program: &str) -> bool {
+    let p = program.to_ascii_lowercase();
+    p.contains("dolphin") && p.ends_with(".exe")
+}
+
+fn emulator_runs() -> bool {
+    let mut e = PROCESSENTRY32W { dwSize: size_of::<PROCESSENTRY32W>() as u32, ..Default::default() };
+    // SAFETY: the entry carries its size, and the snapshot is closed after use.
+    unsafe {
+        let list = CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0);
+        if list == INVALID_HANDLE_VALUE {
+            return false;
+        }
+        let mut found = false;
+        let mut more = Process32FirstW(list, &mut e) != 0;
+        while more && !found {
+            let n = e.szExeFile.iter().position(|c| *c == 0).unwrap_or(e.szExeFile.len());
+            found = is_emulator(&String::from_utf16_lossy(&e.szExeFile[..n]));
+            more = Process32NextW(list, &mut e) != 0;
+        }
+        CloseHandle(list);
+        found
+    }
+}
+
+/// Hands the adapters over to an emulator when it starts, and takes them back afterwards. Emulators
+/// look for adapters about twice per second, so this is quick enough.
+fn give_way() {
+    static ONCE: std::sync::Once = std::sync::Once::new();
+    ONCE.call_once(|| {
+        std::thread::spawn(|| {
+            let mut quiet = 0;
+            loop {
+                std::thread::sleep(Duration::from_millis(500));
+                let open: Vec<String> = lock(&OPEN).iter().map(|a| a.id.clone()).collect();
+                if open.is_empty() && lock(&WAITING).is_empty() {
+                    continue;
+                }
+                quiet = if emulator_runs() { 0 } else { quiet + 1 };
+                if quiet == 0 {
+                    for id in open {
+                        close(&id);
+                        lock(&WAITING).push(id);
+                    }
+                } else if quiet == 4 {
+                    let waiting = std::mem::take(&mut *lock(&WAITING));
+                    for id in waiting {
+                        _ = open_and_read(&id);
+                    }
+                }
+            }
+        });
+    });
 }
 
 /// Adapters that are plugged in, whether PadVoid reads them or not.
 pub fn list() -> Vec<AdapterDevice> {
     let open = lock(&OPEN);
-    present().into_iter().map(|id| AdapterDevice { name: name_of(&id), in_use: open.iter().any(|a| a.id == id), id }).collect()
+    present().into_iter().map(|id| AdapterDevice { name: name_of(&id), in_use: open.iter().any(|a| a.id == id), waiting: lock(&WAITING).contains(&id), id }).collect()
 }
 
 pub fn hash(h: &mut impl Hasher) {
     present().hash(h);
+    lock(&WAITING).hash(h);
     for a in lock(&OPEN).iter() {
         a.id.hash(h);
         lock(&a.ports).iter().for_each(|p| (p.kind, p.power).hash(h));
@@ -218,6 +282,18 @@ pub fn start(id: &str) -> Result<String, String> {
     if lock(&OPEN).iter().any(|a| a.id == id) {
         return Ok("PadVoid already reads this adapter.".into());
     }
+    give_way();
+    if emulator_runs() {
+        let mut waiting = lock(&WAITING);
+        if !waiting.iter().any(|w| w == id) {
+            waiting.push(id.to_owned());
+        }
+        return Ok("Slippi or Dolphin is running. PadVoid reads the adapter as soon as you close it.".into());
+    }
+    open_and_read(id)
+}
+
+fn open_and_read(id: &str) -> Result<String, String> {
     let (path, link) = open_link(id)?;
     // This byte starts the reports.
     if !link.write(&[0x13]) {
@@ -240,10 +316,16 @@ pub fn start(id: &str) -> Result<String, String> {
         .map_err(|e| format!("Could not start the adapter reader: {e}"))?;
     // The first report shows what is plugged in, so the scan after this call finds it.
     std::thread::sleep(Duration::from_millis(150));
-    Ok("PadVoid reads the adapter now. Stop it before you start Slippi or Dolphin.".into())
+    Ok("PadVoid reads the adapter now. When Slippi or Dolphin starts, PadVoid lets go of it by itself.".into())
 }
 
 pub fn stop(id: &str) -> Result<String, String> {
+    lock(&WAITING).retain(|w| w != id);
+    close(id);
+    Ok("The adapter is free for other programs again.".into())
+}
+
+fn close(id: &str) {
     let found = lock(&OPEN).iter().find(|a| a.id == id).cloned();
     if let Some(a) = found {
         a.stop.store(true, Ordering::Relaxed);
@@ -253,7 +335,6 @@ pub fn stop(id: &str) -> Result<String, String> {
             std::thread::sleep(Duration::from_millis(10));
         }
     }
-    Ok("The adapter is free for other programs again.".into())
 }
 
 fn run(a: &Adapter) {
@@ -339,7 +420,11 @@ pub fn devices() -> Vec<DeviceInfo> {
         for (i, p) in lock(&a.ports).iter().enumerate().filter(|(_, p)| p.kind != 0) {
             v.push(DeviceInfo {
                 key: format!("gamecube:{}:{i}", a.id),
-                name: if p.kind & 0x20 != 0 { "WaveBird Controller" } else { "GameCube Controller" }.into(),
+                name: match name_of(&a.id) {
+                    n if n == IN_SLIPPI_MODE => n,
+                    _ if p.kind & 0x20 != 0 => "WaveBird Controller".into(),
+                    _ => "GameCube Controller".into(),
+                },
                 family: Family::GameCube,
                 form: Some("Gamepad"),
                 api: InputApi::GameCubeAdapter { port: i as u8 },
@@ -417,6 +502,14 @@ mod tests {
     #[test]
     fn a_held_stick_is_not_taken_as_the_center() {
         assert_eq!(origin(&[0x10, 0, 0, 131, 220, 120, 128, 33, 200]), [131, 128, 120, 128, 33, 0]);
+    }
+
+    #[test]
+    fn emulators_are_recognized() {
+        assert!(is_emulator("Slippi Dolphin.exe") && is_emulator("Dolphin.exe") && is_emulator("DOLPHIN.EXE"));
+        assert!(!is_emulator("Slippi Launcher.exe") && !is_emulator("explorer.exe") && !is_emulator("dolphin.txt"));
+        // Looks through the programs of this PC. The answer depends on the PC.
+        _ = emulator_runs();
     }
 
     #[test]

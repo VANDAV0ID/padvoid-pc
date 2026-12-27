@@ -4,7 +4,7 @@ use crate::backend::Backend;
 use crate::hotkeys::PadCombos;
 use crate::hub::{Device, Hub, NoticeKind};
 use crate::layouts::Pad;
-use crate::model::DisconnectMethod;
+use crate::model::{DisconnectMethod, Link};
 use crate::settings::Shared;
 use crate::smash::Scale;
 use crate::usb::UsbPort;
@@ -23,6 +23,7 @@ type WindowToggle = Box<dyn Fn(bool) + Send + Sync>;
 pub enum Action {
     ShowWindow,
     ToggleViewer,
+    ToggleKeyViewer,
     NextController,
     ResetReadings,
     Vibrate,
@@ -32,9 +33,10 @@ pub enum Action {
 }
 
 impl Action {
-    pub const ALL: [Action; 8] = [
+    pub const ALL: [Action; 9] = [
         Action::ShowWindow,
         Action::ToggleViewer,
+        Action::ToggleKeyViewer,
         Action::NextController,
         Action::ResetReadings,
         Action::Vibrate,
@@ -47,12 +49,32 @@ impl Action {
         match self {
             Action::ShowWindow => "Show or hide PadVoid",
             Action::ToggleViewer => "Open or close the input viewer",
+            Action::ToggleKeyViewer => "Open or close the KBM viewer",
             Action::NextController => "Select the next controller",
             Action::ResetReadings => "Reset readings",
             Action::Vibrate => "Vibrate",
             Action::RecenterGyro => "Recenter gyroscope",
             Action::Disconnect => "Disconnect the selected controller",
             Action::DisconnectWireless => "Disconnect all wireless controllers",
+        }
+    }
+}
+
+/// The windows for OBS. Each is a program run of its own.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Viewer {
+    Controller,
+    Keys,
+}
+
+impl Viewer {
+    pub const ALL: [Self; 2] = [Self::Controller, Self::Keys];
+
+    /// The argument that opens it.
+    pub fn argument(self) -> &'static str {
+        match self {
+            Self::Controller => "--viewer",
+            Self::Keys => "--kbm-viewer",
         }
     }
 }
@@ -78,11 +100,11 @@ pub struct Commander {
     vibrated: Mutex<HashSet<String>>,
     busy: AtomicUsize,
     resets: AtomicU64,
-    viewer: Mutex<Option<Child>>,
+    viewers: Mutex<[Option<Child>; 2]>,
     repaint: Mutex<Option<Hook>>,
     toggle_window: Mutex<Option<WindowToggle>>,
     buzz: Mutex<Option<Buzz>>,
-    ports: Mutex<HashMap<String, Option<UsbPort>>>,
+    ports: Mutex<HashMap<String, PortReading>>,
 }
 
 fn lock<T>(m: &Mutex<T>) -> MutexGuard<'_, T> {
@@ -101,7 +123,7 @@ impl Commander {
             vibrated: Mutex::default(),
             busy: AtomicUsize::new(0),
             resets: AtomicU64::new(0),
-            viewer: Mutex::default(),
+            viewers: Mutex::default(),
             repaint: Mutex::default(),
             toggle_window: Mutex::default(),
             buzz: Mutex::default(),
@@ -169,7 +191,7 @@ impl Commander {
 
     /// What is known about the USB port of a controller. The outer `None` means "not looked up yet".
     pub fn usb_port(&self, key: &str) -> Option<Option<UsbPort>> {
-        lock(&self.ports).get(key).cloned()
+        lock(&self.ports).get(key).map(|r| r.port.clone())
     }
 
     pub fn pending_confirmation(&self) -> Option<Arc<Device>> {
@@ -219,8 +241,9 @@ impl Commander {
         let missing = || self.hub.notify(NoticeKind::Info, "No controller is connected.");
         match action {
             Action::ShowWindow => self.show_window(false),
-            Action::ToggleViewer => {
-                if let Err(e) = self.toggle_viewer() {
+            Action::ToggleViewer | Action::ToggleKeyViewer => {
+                let which = if action == Action::ToggleViewer { Viewer::Controller } else { Viewer::Keys };
+                if let Err(e) = self.toggle_viewer(which) {
                     self.hub.notify(NoticeKind::Error, e);
                 }
             }
@@ -276,8 +299,8 @@ impl Commander {
         self.repaint();
     }
 
-    pub fn viewer_open(&self) -> bool {
-        let mut v = lock(&self.viewer);
+    pub fn viewer_open(&self, which: Viewer) -> bool {
+        let v = &mut lock(&self.viewers)[which as usize];
         let open = v.as_mut().is_some_and(|c| matches!(c.try_wait(), Ok(None)));
         if !open {
             *v = None;
@@ -285,26 +308,26 @@ impl Commander {
         open
     }
 
-    /// The viewer is a separate program run, so nothing in this window can disturb a recording.
-    fn toggle_viewer(&self) -> Result<(), String> {
-        if self.viewer_open() {
-            self.close_viewer();
+    /// A viewer is a separate program run, so nothing in this window can disturb a recording.
+    fn toggle_viewer(&self, which: Viewer) -> Result<(), String> {
+        if self.viewer_open(which) {
+            self.close_viewer(which);
             return Ok(());
         }
         let exe = std::env::current_exe().map_err(|e| format!("The viewer could not be started: {e}"))?;
         let mut cmd = Command::new(exe);
-        cmd.arg("--viewer").stdin(Stdio::piped());
+        cmd.arg(which.argument()).stdin(Stdio::piped());
         if self.demo {
             cmd.arg("--demo");
         }
         let child = cmd.spawn().map_err(|e| format!("The viewer could not be started: {e}"))?;
-        *lock(&self.viewer) = Some(child);
+        lock(&self.viewers)[which as usize] = Some(child);
         self.tell_viewer(self.selected().map(|d| d.info.key.clone()).as_deref());
         Ok(())
     }
 
-    pub fn close_viewer(&self) {
-        let child = lock(&self.viewer).take();
+    fn close_viewer(&self, which: Viewer) {
+        let child = lock(&self.viewers)[which as usize].take();
         if let Some(mut c) = child {
             if let Some(pipe) = &mut c.stdin {
                 let _ = pipe.write_all(b"close\n").and_then(|()| pipe.flush());
@@ -313,8 +336,13 @@ impl Commander {
         }
     }
 
+    pub fn close_viewers(&self) {
+        Viewer::ALL.into_iter().for_each(|v| self.close_viewer(v));
+    }
+
+    /// Only the viewer for controllers follows the selection.
     fn tell_viewer(&self, key: Option<&str>) {
-        if let (Some(c), Some(k)) = (&mut *lock(&self.viewer), key)
+        if let (Some(c), Some(k)) = (&mut lock(&self.viewers)[Viewer::Controller as usize], key)
             && let Some(pipe) = &mut c.stdin
         {
             // A closed viewer is noticed the next time its state is asked for.
@@ -390,22 +418,63 @@ pub fn spawn_motors(c: Arc<Commander>) {
     std::thread::Builder::new().name("motors".into()).spawn(run).expect("start motor thread");
 }
 
-/// Looks up the USB port of every controller, and again from time to time because the neighbours
-/// on a hub can change.
+struct PortReading {
+    /// A controller that was plugged in again is a new device, even if it has the same key.
+    device: Arc<Device>,
+    port: Option<UsbPort>,
+    at: Instant,
+}
+
+impl PortReading {
+    /// Neighbours on a hub can change at any time. A problem is often over in a moment, because
+    /// Windows is still setting up the port.
+    fn is_old(&self, d: &Arc<Device>) -> bool {
+        let unsettled = match &self.port {
+            Some(p) => p.problem.is_some(),
+            None => d.info.link == Link::Usb,
+        };
+        !Arc::ptr_eq(&self.device, d) || self.at.elapsed() >= Duration::from_millis(if unsettled { 300 } else { 2000 })
+    }
+}
+
+/// Reads the ports that need it. `homes` remembers where each controller was last, by its key.
+fn read_ports(c: &Commander, homes: &mut HashMap<String, (String, String)>) {
+    let devices = c.hub.snapshot().devices;
+    lock(&c.ports).retain(|k, _| devices.iter().any(|d| d.info.key == *k));
+    for d in &devices {
+        let (key, model) = (&d.info.key, d.info.model_key());
+        if lock(&c.ports).get(key).is_some_and(|r| !r.is_old(d)) {
+            continue;
+        }
+        let port = c.backend.usb_port(&d.info);
+        if let Some(place) = port.as_ref().and_then(|p| p.location.clone()) {
+            // In another port now. Without a serial number, Windows then also gives it a new key.
+            // What happened in the old port says nothing about this one.
+            homes.retain(|k, (m, l)| {
+                let moved = *l != place && (k == key || *m == model && !devices.iter().any(|d| d.info.key == *k));
+                if moved {
+                    c.hub.forget_losses(k);
+                }
+                !moved
+            });
+            homes.insert(key.clone(), (model, place));
+        }
+        let changed = lock(&c.ports)
+            .insert(key.clone(), PortReading { device: d.clone(), port: port.clone(), at: Instant::now() })
+            .is_none_or(|r| r.port != port);
+        if changed {
+            c.repaint();
+        }
+    }
+}
+
+/// Looks up the USB port of every controller, right away after it was plugged in or moved.
 pub fn spawn_port_watch(c: Arc<Commander>) {
     let run = move || {
-        let mut round = 0u32;
+        let mut homes = HashMap::new();
         loop {
-            let devices = c.hub.snapshot().devices;
-            lock(&c.ports).retain(|k, _| devices.iter().any(|d| d.info.key == *k));
-            for d in &devices {
-                if round.is_multiple_of(20) || !lock(&c.ports).contains_key(&d.info.key) {
-                    let port = c.backend.usb_port(&d.info);
-                    lock(&c.ports).insert(d.info.key.clone(), port);
-                }
-            }
-            round += 1;
-            std::thread::sleep(Duration::from_millis(500));
+            read_ports(&c, &mut homes);
+            std::thread::sleep(Duration::from_millis(100));
         }
     };
     std::thread::Builder::new().name("usb-ports".into()).spawn(run).expect("start port thread");
@@ -447,7 +516,7 @@ mod tests {
     use crate::backend::demo::DemoBackend;
     use crate::hotkeys::Binding;
     use crate::hub::refresh;
-    use crate::model::PadState;
+    use crate::model::{DeviceInfo, PadState};
 
     fn commander() -> Arc<Commander> {
         let hub = Arc::new(Hub::default());
@@ -464,6 +533,85 @@ mod tests {
             c.run(Action::NextController, None);
             assert_eq!(c.selected_key().as_ref(), Some(want));
         }
+    }
+
+    /// A PC with one controller that can be moved between ports.
+    struct Moving(Mutex<(DeviceInfo, Option<UsbPort>)>);
+
+    impl Moving {
+        fn plug(&self, key: &str, port: &str, problem: Option<&str>) {
+            let mut s = lock(&self.0);
+            s.0.key = key.into();
+            s.1 = Some(UsbPort { location: Some(port.into()), problem: problem.map(Into::into), ..Default::default() });
+        }
+    }
+
+    impl Backend for Moving {
+        fn name(&self) -> &'static str {
+            "moving"
+        }
+        fn fingerprint(&self) -> u64 {
+            0
+        }
+        fn scan(&self) -> crate::backend::Scan {
+            let s = lock(&self.0);
+            crate::backend::Scan { devices: s.1.iter().map(|_| s.0.clone()).collect(), ..Default::default() }
+        }
+        fn open(&self, _: Arc<Device>) -> Result<(), String> {
+            Ok(())
+        }
+        fn usb_port(&self, _: &DeviceInfo) -> Option<UsbPort> {
+            lock(&self.0).1.clone()
+        }
+    }
+
+    /// With and without a serial number: Windows keeps the key of a controller only if it has one.
+    #[test]
+    fn a_new_port_clears_the_old_warnings_at_once() {
+        for keys in [["pad", "pad"], ["pad at 1", "pad at 2"]] {
+            let info = DeviceInfo { link: Link::Usb, ..crate::backend::demo::demo_devices().remove(0) };
+            let (hub, b) = (Arc::new(Hub::default()), Arc::new(Moving(Mutex::new((info, None)))));
+            let c = Commander::new(hub.clone(), b.clone(), Shared::default(), true);
+            let mut homes = HashMap::new();
+            let mut step = |key: &str, port: &str, problem: Option<&str>| {
+                lock(&b.0).1 = None;
+                refresh(&hub, b.as_ref());
+                read_ports(&c, &mut homes);
+                assert!(c.usb_port(key).is_none(), "nothing old is shown while it is unplugged");
+                b.plug(key, port, problem);
+                refresh(&hub, b.as_ref());
+                read_ports(&c, &mut homes);
+                let p = c.usb_port(key).unwrap().unwrap();
+                assert_eq!((p.location.as_deref(), p.problem.as_deref()), (Some(port), problem));
+                hub.times_lost(key)
+            };
+            assert_eq!(step(keys[0], "1", None), 0);
+            assert_eq!(step(keys[0], "1", None), 1);
+            assert_eq!(step(keys[0], "1", Some("Not enough power.")), 2, "a loose cable in the same port still counts");
+            assert_eq!(step(keys[1], "2", None), 0, "another port starts from zero, without the old problem");
+            assert_eq!(step(keys[0], "1", None), 0, "and so does the first one after coming back");
+        }
+    }
+
+    #[test]
+    fn a_problem_is_checked_again_quickly() {
+        let info = DeviceInfo { link: Link::Usb, ..crate::backend::demo::demo_devices().remove(0) };
+        let (hub, b) = (Arc::new(Hub::default()), Arc::new(Moving(Mutex::new((info, None)))));
+        b.plug("pad", "1", Some("Windows could not set up the device."));
+        refresh(&hub, b.as_ref());
+        let c = Commander::new(hub, b.clone(), Shared::default(), true);
+        spawn_port_watch(c.clone());
+        let wait = |want: Option<&str>| {
+            let start = Instant::now();
+            while c.usb_port("pad").flatten().is_none_or(|p| p.problem.as_deref() != want) {
+                assert!(start.elapsed() < Duration::from_secs(5));
+                std::thread::sleep(Duration::from_millis(5));
+            }
+            start.elapsed()
+        };
+        wait(Some("Windows could not set up the device."));
+        b.plug("pad", "1", None);
+        assert!(wait(None) < Duration::from_millis(1000));
     }
 
     #[test]

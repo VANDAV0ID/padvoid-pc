@@ -1,12 +1,13 @@
 //! Identity, published specifications, lookups in public databases and the raw report.
 
+use super::words::{Label, RichText, tr};
 use super::live_tab::Scene;
 use super::online::{self, OnlineData};
 use super::theme::*;
 use crate::hub::{Hub, NoticeKind};
 use crate::lookup::{self, OnlineInfo};
-use crate::model::{DeviceInfo, format_bt_address};
-use crate::usb::{self, Level, UsbPort};
+use crate::model::{DeviceInfo, Family, format_bt_address};
+use super::parts::usb_port;
 use eframe::egui::*;
 use std::collections::HashMap;
 use std::sync::{Arc, Mutex, PoisonError};
@@ -54,7 +55,7 @@ impl DeviceTab {
                 let id = i.instance_id.as_deref().unwrap_or("Not reported");
                 ui.add(Label::new(RichText::new(id).monospace()).wrap());
                 ui.add_space(4.0);
-                if ui.button("Copy details").clicked() {
+                if ui.button(tr("Copy details")).clicked() {
                     ui.ctx().copy_text(details_text(i));
                     hub.notify(NoticeKind::Info, "Details copied.");
                 }
@@ -66,7 +67,22 @@ impl DeviceTab {
         if x.s.parts.usb_port
             && let Some(port) = x.port
         {
-            card(ui, vec2(full, 330.0), "USB port", |ui| usb_port(ui, port, x));
+            card(ui, vec2(full, 330.0), "USB port", |ui| usb_port(ui, port, Some(x.v.rate.hz).filter(|h| *h > 0.0), x.drops));
+            ui.add_space(GAP - 8.0);
+        }
+        if i.family == Family::GcUltimate || i.name.contains("Slippi mode") || i.vid == Some(0x2E8A) {
+            card(ui, vec2(full, 232.0), "Modes of the GC Ultimate", |ui| {
+                ui.spacing_mut().item_spacing.y = 5.0;
+                row(ui, "Slippi, blue-green light", "Hold Y while you plug it in. 1000 Hz, read by Slippi like an adapter");
+                row(ui, "SInput, blue light", "Hold B. 1000 Hz over USB, with motion and analog triggers");
+                row(ui, "XInput, green light", "Hold X. For games that only know Xbox controllers");
+                row(ui, "GameCube, N64, SNES", "Needs the matching cable for the console");
+                muted(
+                    ui,
+                    "Slippi mode only works over USB. Windows shows no controller then, so look under \"GameCube adapters\" on the left and click Read. \
+                     Other controllers with HOJA firmware work the same way, but the buttons for the modes can differ.",
+                );
+            });
             ui.add_space(GAP - 8.0);
         }
         card(ui, vec2(full, 250.0), "Public databases", |ui| self.databases(ui, i));
@@ -88,7 +104,7 @@ impl DeviceTab {
         }
         match x.lab {
             online::Lab::Ready(r) => {
-                ui.hyperlink_to(format!("{} on gamepadla.com", r.name), &r.url);
+                ui.hyperlink_to(tr(format!("{} on gamepadla.com", r.name)), &r.url);
                 ScrollArea::vertical().id_salt("lab").auto_shrink(false).show(ui, |ui| {
                     ui.set_max_width(ui.available_width() - 10.0);
                     ui.spacing_mut().item_spacing.y = 5.0;
@@ -103,7 +119,7 @@ impl DeviceTab {
             online::Lab::Loading => {
                 ui.horizontal(|ui| {
                     ui.add(Spinner::new().color(pal().accent));
-                    ui.label("Loading");
+                    ui.label(tr("Loading"));
                 });
             }
             other => {
@@ -135,7 +151,7 @@ impl DeviceTab {
                 Some(Lookup::Running) => {
                     ui.horizontal(|ui| {
                         ui.add(Spinner::new().color(pal().accent));
-                        ui.label("Downloading databases");
+                        ui.label(tr("Downloading databases"));
                     });
                 }
                 Some(Lookup::Done(o)) => {
@@ -143,7 +159,7 @@ impl DeviceTab {
                         ui.set_max_width(ui.available_width() - 10.0);
                         online_result(ui, o);
                         ui.add_space(6.0);
-                        start = ui.button("Look up again").clicked();
+                        start = ui.button(tr("Look up again")).clicked();
                     });
                 }
             }
@@ -160,79 +176,6 @@ impl DeviceTab {
             });
         }
     }
-}
-
-fn usb_port(ui: &mut Ui, port: &UsbPort, x: &Scene) {
-    let area = ui.available_rect_before_wrap();
-    let half = ((area.width() - 28.0) / 2.0).floor();
-    let left = Rect::from_min_size(area.min, vec2(half, area.height()));
-    let right = Rect::from_min_max(pos2(left.right() + 28.0, area.top()), area.max);
-    let k = pal();
-    ui.painter().vline(left.right() + 14.0, area.y_range(), Stroke::new(1.0, k.line));
-    let mut facts = ui.new_child(UiBuilder::new().max_rect(left).layout(Layout::top_down(Align::Min)));
-    {
-        let ui = &mut facts;
-        ui.spacing_mut().item_spacing.y = 4.0;
-        let unknown = || "Not reported".to_owned();
-        row(ui, "Plugged into", port.place());
-        row(ui, "Connector", match port.type_c {
-            Some(true) => "USB-C",
-            Some(false) => "USB-A or built in",
-            None => "Not reported",
-        });
-        row(ui, "Port", match port.port_usb3 {
-            Some(true) => "USB 3",
-            Some(false) => "USB 2",
-            None => "Not reported",
-        });
-        row(ui, "Connected at", port.speed.map_or_else(unknown, |s| s.label().to_owned()));
-        row(ui, "Highest polling rate", port.highest_rate().map_or_else(unknown, |h| format!("{h} Hz")));
-        row(ui, "Measured now", if x.v.rate.hz > 0.0 { format!("{:.0} Hz", x.v.rate.hz) } else { "Move a stick".into() });
-        row(ui, "Power it may use", port.max_ma.map_or_else(unknown, |m| format!("{m} mA")));
-        row(ui, "Served by", port.host.clone().unwrap_or_else(unknown));
-        let path: Vec<String> = port
-            .hubs
-            .iter()
-            .rev()
-            .map(|h| if h.bus_powered { format!("{} (no own power)", h.name) } else { h.name.clone() })
-            .collect();
-        row(ui, "Hubs in between", if path.is_empty() { "None".into() } else { path.join(", ") });
-        if !port.neighbours.is_empty() {
-            let all = port.neighbours.join(", ");
-            row(ui, "On the same hub", all.clone());
-            ui.interact(ui.min_rect(), ui.unique_id().with("neighbours"), Sense::hover()).on_hover_text(all);
-        }
-    }
-    let mut advice = ui.new_child(UiBuilder::new().max_rect(right).layout(Layout::top_down(Align::Min)));
-    ScrollArea::vertical().id_salt("advice").auto_shrink(false).show(&mut advice, |ui| {
-        ui.set_max_width(ui.available_width() - 10.0);
-        ui.spacing_mut().item_spacing.y = 3.0;
-        for a in usb::advice(port, x.drops) {
-            ui.horizontal(|ui| {
-                ui.spacing_mut().interact_size.y = 20.0;
-                let (r, _) = ui.allocate_exact_size(vec2(16.0, 16.0), Sense::hover());
-                let p = ui.painter();
-                let color = match a.level {
-                    Level::Warning => {
-                        warning_sign(p, r, k.error);
-                        k.error
-                    }
-                    Level::Note => {
-                        p.circle_stroke(r.center(), 6.0, Stroke::new(1.6, k.accent_hi));
-                        k.accent_hi
-                    }
-                    Level::Good => {
-                        let c = r.center();
-                        p.add(Shape::line(vec![c + vec2(-6.0, 0.0), c + vec2(-2.0, 4.5), c + vec2(6.0, -5.0)], Stroke::new(2.2, k.accent_hi)));
-                        k.accent_hi
-                    }
-                };
-                ui.label(RichText::new(&a.title).font(semibold(14.5)).color(color));
-            });
-            muted(ui, &a.text);
-            ui.add_space(8.0);
-        }
-    });
 }
 
 fn details_text(i: &DeviceInfo) -> String {
@@ -254,7 +197,7 @@ fn details_text(i: &DeviceInfo) -> String {
 fn online_result(ui: &mut Ui, o: &OnlineInfo) {
     ui.spacing_mut().item_spacing.y = 5.0;
     if o.found_nothing() && o.problems.is_empty() {
-        ui.label("None of the databases know this ID.");
+        ui.label(tr("None of the databases know this ID."));
         muted(ui, "That is common for new or small-brand controllers.");
     }
     ui.columns(2, |c| {
@@ -280,7 +223,7 @@ fn online_result(ui: &mut Ui, o: &OnlineInfo) {
         if let Some(a) = &o.article {
             ui.label(RichText::new(&a.title).font(semibold(15.0)));
             ui.add(Label::new(RichText::new(&a.extract).size(13.0)).wrap());
-            ui.hyperlink_to("Read on Wikipedia", &a.url);
+            ui.hyperlink_to(tr("Read on Wikipedia"), &a.url);
         }
     });
     for p in &o.problems {

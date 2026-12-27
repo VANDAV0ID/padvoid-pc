@@ -1,0 +1,774 @@
+# Melee frame data. Numbers from http://meleeframedata.com as collected by https://www.fightcore.gg (github.com/FightCore/frame-data).
+# character	group	move	first active	last active	total	can act from	landing lag	L-canceled	auto cancel until	auto cancel from
+Bowser	Ground attacks	Jab 1	7	9	24	21				
+Bowser	Ground attacks	Jab 2	8	10	29	26				
+Bowser	Ground attacks	Dash attack	10	17	59	56				
+Bowser	Ground attacks	Forward Tilt (Up)	12	16	47	37				
+Bowser	Ground attacks	Forward Tilt	12	16	47	37				
+Bowser	Ground attacks	Forward Tilt (Down)	12	16	47	37				
+Bowser	Ground attacks	Up Tilt	7	10	54	50				
+Bowser	Ground attacks	Down Tilt	14	31	59	55				
+Bowser	Ground attacks	Forward Smash	29	33	69	66				
+Bowser	Ground attacks	Up Smash	16	30	59	53				
+Bowser	Ground attacks	Down Smash	14	32	69	68				
+Bowser	Aerials	Neutral Air	8	23	49	48	15	7	8	39
+Bowser	Aerials	Forward Air	8	11	45	42	30	15	9	30
+Bowser	Aerials	Back Air	9	17	49		35	17	9	44
+Bowser	Aerials	Up Air	22	25	47	45	30	15	10	39
+Bowser	Aerials	Down Air	14	39	79	78	40	20	14	69
+Bowser	Grabs	Grab	9	10	40					
+Bowser	Grabs	Dash grab	10	12	50					
+Bowser	Dodges	Spot dodge	4	24	42					
+Bowser	Dodges	Roll forwards	4	19	39					
+Bowser	Dodges	Roll backwards	4	19	39					
+Bowser	Dodges	Air dodge	2		49					
+Bowser	Specials	Whirling Fortress	5	46	79					
+Bowser	Specials	Bowser Bomb	42	47	106					
+Bowser	Specials	Fire Breath	23	62	92					
+Bowser	Specials	Koopa Klaw	16	18	59					
+Bowser	Specials	Koopa Klaw (Air)	16	18	59					
+Bowser	Specials	Bowser Bomb (Air)	32							
+Bowser	Specials	Whirling Fortress (Air)	5	46	49					
+Bowser	Specials	Fire Breath (Air)	23	62	92					
+Captain Falcon	Ground attacks	Jab 1	3	5	21	16				
+Captain Falcon	Ground attacks	Jab 2	4	6	19	18				
+Captain Falcon	Ground attacks	Jab 3	5	11	31	22				
+Captain Falcon	Ground attacks	Dash attack	7	16	39	38				
+Captain Falcon	Ground attacks	Forward Tilt (Up)	9	11	29					
+Captain Falcon	Ground attacks	Forward Tilt	9	11	29					
+Captain Falcon	Ground attacks	Forward Tilt (Down)	9	11	29					
+Captain Falcon	Ground attacks	Up Tilt	17	21	39	38				
+Captain Falcon	Ground attacks	Down Tilt	10	15	35	35				
+Captain Falcon	Ground attacks	Forward Smash	18	21	64	60				
+Captain Falcon	Ground attacks	Up Smash	21	28	54	40				
+Captain Falcon	Ground attacks	Down Smash	19	32	49	45				
+Captain Falcon	Aerials	Neutral Air	7	29	44		15	7	4	33
+Captain Falcon	Aerials	Forward Air	14	30	39	36	19	9	7	34
+Captain Falcon	Aerials	Back Air	10	17	35	29	18	9	7	20
+Captain Falcon	Aerials	Up Air	6	13	33	30	15	7	1	21
+Captain Falcon	Aerials	Down Air	16	20	44	38	24	12	4	35
+Captain Falcon	Grabs	Grab	7	8	30					
+Captain Falcon	Grabs	Dash grab	11	12	40					
+Captain Falcon	Dodges	Spot dodge	3	20	32					
+Captain Falcon	Dodges	Roll forwards	4	19	31					
+Captain Falcon	Dodges	Roll backwards	4	19	31					
+Captain Falcon	Dodges	Air dodge			49					
+Captain Falcon	Specials	Falcon Punch	52	56	99	65				
+Captain Falcon	Specials	Raptor Boost	15	34	79					
+Captain Falcon	Specials	Facon kick	14	32	64					
+Captain Falcon	Specials	Falcon Dive	13	33	64					
+Captain Falcon	Specials	Falcon Kick (Air)	15	29	57		45			
+Captain Falcon	Specials	Falcon Punch (Air)	52	56	99	65				
+Captain Falcon	Specials	Raptor Boost (Air)	15	34	79		20			
+Captain Falcon	Specials	Falcon Dive (Air)	13	33	64					
+Donkey Kong	Ground attacks	Jab 1	5	7	24					
+Donkey Kong	Ground attacks	Jab 2	4	10	33					
+Donkey Kong	Ground attacks	Dash attack	9	20	54					
+Donkey Kong	Ground attacks	Forward Tilt (Up)	8	11	33					
+Donkey Kong	Ground attacks	Forward Tilt	8	11	33					
+Donkey Kong	Ground attacks	Forward Tilt (Down)	8	11	33					
+Donkey Kong	Ground attacks	Up Tilt	6	11	39					
+Donkey Kong	Ground attacks	Down Tilt	6	9	22					
+Donkey Kong	Ground attacks	Forward Smash	22	23	54					
+Donkey Kong	Ground attacks	Up Smash	14	16	53					
+Donkey Kong	Ground attacks	Down Smash	10	13	55					
+Donkey Kong	Aerials	Neutral Air	10	26	43	39	20	10	10	38
+Donkey Kong	Aerials	Forward Air	25	29	59		30	15	1	59
+Donkey Kong	Aerials	Back Air	7	15	39	32	15	7	7	19
+Donkey Kong	Aerials	Up Air	6	8	44	38	25	12	6	12
+Donkey Kong	Aerials	Down Air	18	23	54		31	15	3	49
+Donkey Kong	Grabs	Grab	8	9	30					
+Donkey Kong	Grabs	Dash grab	10	11	40					
+Donkey Kong	Dodges	Spot dodge	2	23	37					
+Donkey Kong	Dodges	Roll forwards	4	19	31					
+Donkey Kong	Dodges	Roll backwards	4	19	31					
+Donkey Kong	Dodges	Air dodge			49					
+Donkey Kong	Specials	Giant Punch	17	21	46					
+Donkey Kong	Specials	Headbutt	20	21	59					
+Donkey Kong	Specials	Spinning Kong	3	58	84					
+Donkey Kong	Specials	Hand Slap	19	31	60					
+Donkey Kong	Specials	Headbutt (Air)	20	21	59					
+Donkey Kong	Specials	Spinning Kong (Air)	2	66	84					
+Donkey Kong	Specials	Giant Punch (Air)	17	21	46					
+Donkey Kong	Specials	Hand Slap (Air)	19	31	60					
+Dr. Mario	Ground attacks	Jab 1	2	3	15					
+Dr. Mario	Ground attacks	Jab 2	2	3	17					
+Dr. Mario	Ground attacks	Jab 3	4	8	21					
+Dr. Mario	Ground attacks	Dash attack	6	25	43	38				
+Dr. Mario	Ground attacks	Forward Tilt (Up)	4	8	29					
+Dr. Mario	Ground attacks	Forward Tilt	4	8	29					
+Dr. Mario	Ground attacks	Forward Tilt (Down)	4	8	29					
+Dr. Mario	Ground attacks	Up Tilt	4	13	30	30				
+Dr. Mario	Ground attacks	Down Tilt	5	8	34					
+Dr. Mario	Ground attacks	Forward Smash	12	16	41					
+Dr. Mario	Ground attacks	Up Smash	9	11	39					
+Dr. Mario	Ground attacks	Down Smash	5	15	37					
+Dr. Mario	Aerials	Neutral Air	3	31	45		18	9	3	35
+Dr. Mario	Aerials	Forward Air	18	22	74	60	25	12	3	42
+Dr. Mario	Aerials	Back Air	6	16	28		18	9	6	18
+Dr. Mario	Aerials	Up Air	4	9	33	30	18	9	2	15
+Dr. Mario	Aerials	Down Air	10	32	38	38	24	12	6	35
+Dr. Mario	Grabs	Grab	7	8	30					
+Dr. Mario	Grabs	Dash grab	11	12	40					
+Dr. Mario	Dodges	Spot dodge	2	15	22					
+Dr. Mario	Dodges	Roll forwards	4	19	31					
+Dr. Mario	Dodges	Roll backwards	4	19	31					
+Dr. Mario	Dodges	Air dodge			48					
+Dr. Mario	Specials	Super Sheet	12	14	35					
+Dr. Mario	Specials	Super Jump Punch	3	21	37		30			
+Dr. Mario	Specials	Dr. Tornado	8	39	79					
+Dr. Mario	Specials	Megavitamins	14	89	43					
+Dr. Mario	Specials	Dr. Tornado (Air)	8	39	79					
+Dr. Mario	Specials	Megavitamins (Air)	14	89	43					
+Dr. Mario	Specials	Super Sheet (Air)	12	14	35					
+Dr. Mario	Specials	Super Jump Punch (Air)	3	21	37		30			
+Falco	Ground attacks	Jab 1	2	3	17	16				
+Falco	Ground attacks	Jab 2	2	3	19	18				
+Falco	Ground attacks	Dash attack	4	17	39	36				
+Falco	Ground attacks	Forward Tilt (Up)	5	9	26					
+Falco	Ground attacks	Forward Tilt	5	9	26					
+Falco	Ground attacks	Forward Tilt (Down)	5	9	26					
+Falco	Ground attacks	Up Tilt	5	11	23	23				
+Falco	Ground attacks	Down Tilt	7	9	29	28				
+Falco	Ground attacks	Forward Smash	12	21	39					
+Falco	Ground attacks	Up Smash	7	15	43					
+Falco	Ground attacks	Down Smash	6	10	49	46				
+Falco	Aerials	Neutral Air	4	31	49	42	15	7	4	36
+Falco	Aerials	Forward Air	6	45	59	53	22	11	6	48
+Falco	Aerials	Back Air	4	19	39	38	20	10	4	22
+Falco	Aerials	Up Air	8	14	39	36	18	9	8	25
+Falco	Aerials	Down Air	5	24	49		18	9	5	29
+Falco	Grabs	Grab	7	8	30					
+Falco	Grabs	Dash grab	12	13	40					
+Falco	Dodges	Spot dodge	2	15	22					
+Falco	Dodges	Roll forwards	4	19	31					
+Falco	Dodges	Roll backwards	4	19	31					
+Falco	Dodges	Air dodge			49					
+Falco	Specials	Fire Bird	43	64	84		6			
+Falco	Specials	Reflector	1	1	3					
+Falco	Specials	Blaster	23	122	57					
+Falco	Specials	Falco Phantasm	18	21	59					
+Falco	Specials	Falco Phantasm (Air)	18	21	59		20			
+Falco	Specials	Fire Bird (Air)	43	64	84		6			
+Falco	Specials	Blaster (Air)	13	112	42					
+Falco	Specials	Reflector (Air)	1	1	3					
+Fox	Ground attacks	Jab 1	2	3	17	16				
+Fox	Ground attacks	Jab 2	2	3	19	18				
+Fox	Ground attacks	Dash attack	4	17	39	36				
+Fox	Ground attacks	Forward Tilt (Up)	5	8	26					
+Fox	Ground attacks	Forward Tilt	5	8	26					
+Fox	Ground attacks	Forward Tilt (Down)	5	8	26					
+Fox	Ground attacks	Up Tilt	5	11	23	23				
+Fox	Ground attacks	Down Tilt	7	9	29	28				
+Fox	Ground attacks	Forward Smash	12	22	39					
+Fox	Ground attacks	Up Smash	7	17	41					
+Fox	Ground attacks	Down Smash	6	10	49	46				
+Fox	Aerials	Neutral Air	4	31	49	42	15	7	4	36
+Fox	Aerials	Forward Air	6	45	59	53	22	11	6	48
+Fox	Aerials	Back Air	4	19	39	38	20	10	4	22
+Fox	Aerials	Up Air	8	14	39		18	9	8	25
+Fox	Aerials	Down Air	5	27	49		18	9	5	33
+Fox	Grabs	Grab	7	8	30					
+Fox	Grabs	Dash grab	12	13	40					
+Fox	Dodges	Spot dodge	2	15	22					
+Fox	Dodges	Roll forwards	4	19	31					
+Fox	Dodges	Roll backwards	4	19	31					
+Fox	Dodges	Air dodge			49					
+Fox	Specials	Fox Illusion	22	25	63					
+Fox	Specials	Reflector	1	1	3					
+Fox	Specials	Blaster	10	44	36					
+Fox	Specials	Fire Fox	20	72	92		6			
+Fox	Specials	Blaster (Air)	10	44	36					
+Fox	Specials	Fox Illusion (Air)	22	25	63		20			
+Fox	Specials	Reflector (Air)	1	1	3					
+Fox	Specials	Fire Fox (Air)	20	72	92		6			
+Ganondorf	Ground attacks	Jab 1	3	5	21	19				
+Ganondorf	Ground attacks	Dash attack	7	16	39	38				
+Ganondorf	Ground attacks	Forward Tilt (Up)	9	11	29					
+Ganondorf	Ground attacks	Forward Tilt	9	11	29					
+Ganondorf	Ground attacks	Forward Tilt (Down)	9	11	29					
+Ganondorf	Ground attacks	Up Tilt	81	83	114	113				
+Ganondorf	Ground attacks	Down Tilt	10	12	35	35				
+Ganondorf	Ground attacks	Forward Smash	20	24	66	60				
+Ganondorf	Ground attacks	Up Smash	21	29	54	40				
+Ganondorf	Ground attacks	Down Smash	19	32	49	47				
+Ganondorf	Aerials	Neutral Air	7	21	44		25	12	4	25
+Ganondorf	Aerials	Forward Air	14	19	44	35	25	12	7	33
+Ganondorf	Aerials	Back Air	10	15	35	29	25	12	7	18
+Ganondorf	Aerials	Up Air	6	16	33	30	25	12	1	21
+Ganondorf	Aerials	Down Air	16	20	44	38	35	17	4	35
+Ganondorf	Grabs	Grab	7	8	30					
+Ganondorf	Grabs	Dash grab	11	13	40					
+Ganondorf	Dodges	Spot dodge	2	20	32					
+Ganondorf	Dodges	Roll forwards	4	19	31					
+Ganondorf	Dodges	Roll backwards	4	19	31					
+Ganondorf	Dodges	Air dodge			49					
+Ganondorf	Specials	Warlock Punch	70	72	119	117				
+Ganondorf	Specials	Gerudo Dragon	15	34	79					
+Ganondorf	Specials	Dark Dive	13	33	64		30			
+Ganondorf	Specials	Wizard's Foot	14	34	77					
+Ganondorf	Specials	Gerudo Dragon (Air)	15	34	79		40			
+Ganondorf	Specials	Wizard's Foot (Air)	15	29	58		57			
+Ganondorf	Specials	Dark Dive (Air)	13	33	64		30			
+Ice Climbers	Ground attacks	Jab 1	4	7	29	16				
+Ice Climbers	Ground attacks	Jab 2	5	7	29	18				
+Ice Climbers	Ground attacks	Dash attack	11	12	41	38				
+Ice Climbers	Ground attacks	Forward Tilt (Up)	6	9	31	28				
+Ice Climbers	Ground attacks	Forward Tilt	6	9	31	28				
+Ice Climbers	Ground attacks	Forward Tilt (Down)	6	9	31	28				
+Ice Climbers	Ground attacks	Up Tilt	8	26	49	42				
+Ice Climbers	Ground attacks	Down Tilt	8	11	34	29				
+Ice Climbers	Ground attacks	Forward Smash	13	14	47	47				
+Ice Climbers	Ground attacks	Up Smash	14	18	49	44				
+Ice Climbers	Ground attacks	Down Smash	6	11	39	36				
+Ice Climbers	Aerials	Neutral Air	6	23	49	46	20	10	6	29
+Ice Climbers	Aerials	Forward Air	19	22	59	55	20	10	2	55
+Ice Climbers	Aerials	Back Air	8	11	39	36	20	10	8	18
+Ice Climbers	Aerials	Up Air	6	23	39	30	32	16	6	26
+Ice Climbers	Aerials	Down Air	3	52	65	64	25	12	3	57
+Ice Climbers	Grabs	Grab	7	8	30					
+Ice Climbers	Grabs	Dash grab	7	8	40					
+Ice Climbers	Dodges	Spot dodge	2	18	27					
+Ice Climbers	Dodges	Roll forwards	4	19	31					
+Ice Climbers	Dodges	Roll backwards	4	19	31					
+Ice Climbers	Dodges	Air dodge			48					
+Ice Climbers	Specials	Ice Shot	15	20	59					
+Ice Climbers	Specials	Squall Hammer	12	55	89					
+Ice Climbers	Specials	Blizzard	16	66	79					
+Ice Climbers	Specials	Belay	17	59	89					
+Ice Climbers	Specials	Squall Hammer (Air)	12	55	89					
+Ice Climbers	Specials	Blizzard (Air)	16	66	79					
+Ice Climbers	Specials	Belay (Air)	17	59	89					
+Jigglypuff	Ground attacks	Jab 1	5	6	17	16				
+Jigglypuff	Ground attacks	Jab 2	5	6	19	16				
+Jigglypuff	Ground attacks	Dash attack	4	14	39	39				
+Jigglypuff	Ground attacks	Forward Tilt (Up)	6	9	27					
+Jigglypuff	Ground attacks	Forward Tilt	6	9	27					
+Jigglypuff	Ground attacks	Forward Tilt (Down)	6	9	27					
+Jigglypuff	Ground attacks	Up Tilt	8	14	23					
+Jigglypuff	Ground attacks	Down Tilt	10	12	39	30				
+Jigglypuff	Ground attacks	Forward Smash	12	20	44					
+Jigglypuff	Ground attacks	Up Smash	7	10	54	45				
+Jigglypuff	Ground attacks	Down Smash	9	10	54	48				
+Jigglypuff	Aerials	Neutral Air	6	28	49		20	10	6	28
+Jigglypuff	Aerials	Forward Air	7	22	39	35	20	10	7	33
+Jigglypuff	Aerials	Back Air	9	12	39	31	20	10	9	24
+Jigglypuff	Aerials	Up Air	9	12	39	38	20	10	9	36
+Jigglypuff	Aerials	Down Air	5	27	49		30	15	5	41
+Jigglypuff	Grabs	Grab	7	8	30					
+Jigglypuff	Grabs	Dash grab	11	12	40					
+Jigglypuff	Dodges	Spot dodge	2	15	27					
+Jigglypuff	Dodges	Roll forwards	2	18	34					
+Jigglypuff	Dodges	Roll backwards	4	19	34					
+Jigglypuff	Dodges	Air dodge			49					
+Jigglypuff	Specials	Rest	1	1	249					
+Jigglypuff	Specials	Sing	28	125	179					
+Jigglypuff	Specials	Pound	12	27	45					
+Jigglypuff	Specials	Rest (Air)	1	1	249					
+Jigglypuff	Specials	Sing (Air)	28	125	179					
+Jigglypuff	Specials	Pound (Air)	12	27	45					
+Kirby	Ground attacks	Jab 1	3	4	17	16				
+Kirby	Ground attacks	Jab 2	2	3	19	16				
+Kirby	Ground attacks	Rapid Jabs	2	3	19					
+Kirby	Ground attacks	Dash attack	9	43	63	60				
+Kirby	Ground attacks	Forward Tilt (Up)	5	8	32	28				
+Kirby	Ground attacks	Forward Tilt	5	8	32	28				
+Kirby	Ground attacks	Forward Tilt (Down)	5	8	32	28				
+Kirby	Ground attacks	Up Tilt	4	7	23					
+Kirby	Ground attacks	Down Tilt	4	7	29					
+Kirby	Ground attacks	Forward Smash	13	21	49					
+Kirby	Ground attacks	Up Smash	13	23	49					
+Kirby	Ground attacks	Down Smash	7	22	55	50				
+Kirby	Aerials	Neutral Air	10	34	79	50	15	7	10	37
+Kirby	Aerials	Forward Air	10	26	49	40	20	10	10	37
+Kirby	Aerials	Back Air	6	20	43	36	15	7	6	27
+Kirby	Aerials	Up Air	11	13	39	36	15	7	11	16
+Kirby	Aerials	Down Air	18	34	59	55	20	10	18	47
+Kirby	Grabs	Grab	7	8	30					
+Kirby	Grabs	Dash grab	11	12	40					
+Kirby	Dodges	Spot dodge	2	15	22					
+Kirby	Dodges	Roll forwards	4	19	31					
+Kirby	Dodges	Roll backwards	4	19	31					
+Kirby	Dodges	Air dodge			49					
+Kirby	Specials	Swallow	17	60	79					
+Kirby	Specials	Hammer Hit	22	28	59					
+Kirby	Specials	Final Cutter	2	26	34					
+Kirby	Specials	Stone	30	47	78					
+Kirby	Specials	Hammer Spin (Air)	7	46	69		16			
+Kirby	Specials	Final Cutter (Air)	2	26	34					
+Kirby	Specials	Stone (Air)	30	47	78					
+Kirby	Specials	Swallow (air)	17	60	79					
+Link	Ground attacks	Jab 1	6	8	24	20				
+Link	Ground attacks	Jab 2	6	7	21	17				
+Link	Ground attacks	Jab 3	6	10	49	32				
+Link	Ground attacks	Rapid Jabs	9	10	34					
+Link	Ground attacks	Dash attack	7	12	53	40				
+Link	Ground attacks	Forward Tilt	16	19	39					
+Link	Ground attacks	Up Tilt	9	15	29					
+Link	Ground attacks	Down Tilt	14	16	39	30				
+Link	Ground attacks	Forward Smash	15	18	49					
+Link	Ground attacks	Forward Smash 2	10	13	59	50				
+Link	Ground attacks	Up Smash	11	43	60	52				
+Link	Ground attacks	Down Smash	9	23	49	42				
+Link	Aerials	Neutral Air	4	39	41	36	15	7	4	31
+Link	Aerials	Forward Air	14	33	55		15	7	1	50
+Link	Aerials	Back Air	6	23	39	30	15	7	1	28
+Link	Aerials	Up Air	5	49	69	60	30	15	5	55
+Link	Aerials	Down Air	13	64	89	80	50	25	13	64
+Link	Grabs	Grab	11	17	85					
+Link	Grabs	Dash grab	12	17	95					
+Link	Dodges	Spot dodge	2	15	22					
+Link	Dodges	Roll forwards	4	19	37					
+Link	Dodges	Roll backwards	4	19	37					
+Link	Dodges	Air dodge			49					
+Link	Specials	Spin Attack	8	41	79					
+Link	Specials	Bow	18	78	42					
+Link	Specials	Boomerang	27	168	45					
+Link	Specials	Bomb	39	316	316					
+Link	Specials	Spin Attack (Air)	8	50	79		24			
+Link	Specials	Boomerang (Air)	27	168	45					
+Link	Specials	Bomb (Air)	39	316	316					
+Luigi	Ground attacks	Jab 1	2	3	15					
+Luigi	Ground attacks	Jab 2	2	3	17					
+Luigi	Ground attacks	Jab 3	4	5	29	22				
+Luigi	Ground attacks	Dash attack	4	37	63	59				
+Luigi	Ground attacks	Forward Tilt (Up)	4	8	32	32				
+Luigi	Ground attacks	Forward Tilt	4	8	32	32				
+Luigi	Ground attacks	Forward Tilt (Down)	4	8	32	32				
+Luigi	Ground attacks	Up Tilt	4	12	29					
+Luigi	Ground attacks	Down Tilt	5	8	34					
+Luigi	Ground attacks	Forward Smash	12	13	41					
+Luigi	Ground attacks	Up Smash	9	11	39					
+Luigi	Ground attacks	Down Smash	5	15	37					
+Luigi	Aerials	Neutral Air	3	31	45		15	7	3	35
+Luigi	Aerials	Forward Air	7	10	34	33	25	12	2	19
+Luigi	Aerials	Back Air	6	17	28		15	7	6	18
+Luigi	Aerials	Up Air	5	7	33	30	15	7	2	15
+Luigi	Aerials	Down Air	10	14	32	29	18	9	6	23
+Luigi	Grabs	Grab	7	8	30					
+Luigi	Grabs	Dash grab	11	12	40					
+Luigi	Dodges	Spot dodge	2	15	22					
+Luigi	Dodges	Roll forwards	4	19	31					
+Luigi	Dodges	Roll backwards	4	19	31					
+Luigi	Dodges	Air dodge			48					
+Luigi	Specials	Green Missile	23	62	92					
+Luigi	Specials	Super Jump Punch	5	23	39		40			
+Luigi	Specials	Luigi Cyclone	6	43	79					
+Luigi	Specials	Fireball	17	67	46					
+Luigi	Specials	Luigi Cyclone (Air)	6	43	79					
+Luigi	Specials	Super Jump Punch (Air)	5	23	39		40			
+Luigi	Specials	Green Missile (Misfire)	5	44	74					
+Luigi	Specials	Green Missile (Air)	23	62	92					
+Mario	Ground attacks	Jab 1	2	3	15					
+Mario	Ground attacks	Jab 2	2	3	17					
+Mario	Ground attacks	Jab 3	4	8	21					
+Mario	Ground attacks	Dash attack	6	25	48	38				
+Mario	Ground attacks	Forward Tilt (Up)	5	7	32					
+Mario	Ground attacks	Forward Tilt	5	7	32					
+Mario	Ground attacks	Forward Tilt (Down)	5	7	32					
+Mario	Ground attacks	Up Tilt	4	12	30	30				
+Mario	Ground attacks	Down Tilt	5	8	34					
+Mario	Ground attacks	Forward Smash	12	16	41					
+Mario	Ground attacks	Up Smash	9	11	39					
+Mario	Ground attacks	Down Smash	5	14	37					
+Mario	Aerials	Neutral Air	3	32	45		16	8	3	35
+Mario	Aerials	Forward Air	18	22	74	60	21	10	3	42
+Mario	Aerials	Back Air	6	17	28		15	7	6	18
+Mario	Aerials	Up Air	4	9	33	30	15	7	2	15
+Mario	Aerials	Down Air	10	29	38	38	23	11	6	32
+Mario	Grabs	Grab	7	8	30					
+Mario	Grabs	Dash grab	11	12	40					
+Mario	Dodges	Spot dodge	2	15	22					
+Mario	Dodges	Roll forwards	4	19	31					
+Mario	Dodges	Roll backwards	4	19	31					
+Mario	Dodges	Air dodge			48					
+Mario	Specials	Cape	12	14	35					
+Mario	Specials	Super Jump Punch	3	24	37					
+Mario	Specials	Mario Tornado	8	39	79					
+Mario	Specials	Fireball	14	89	43					
+Mario	Specials	Cape (Air)	12	14	35					
+Mario	Specials	Mario Tornado (Air)	8	39	79					
+Mario	Specials	Super Jump Punch (Air)	3	24	37					
+Marth	Ground attacks	Jab 1	4	7	27	26				
+Marth	Ground attacks	Jab 2	4	8	27	26				
+Marth	Ground attacks	Dash attack	12	15	49	40				
+Marth	Ground attacks	Forward Tilt	7	10	35					
+Marth	Ground attacks	Up Tilt	6	12	39	32				
+Marth	Ground attacks	Down Tilt	7	9	49	20				
+Marth	Ground attacks	Forward Smash	10	13	49	48				
+Marth	Ground attacks	Up Smash	13	16	54	46				
+Marth	Ground attacks	Down Smash	5	22	64	62				
+Marth	Aerials	Neutral Air	6	21	49		15	7	6	24
+Marth	Aerials	Forward Air	4	7	33	30	15	7	1	26
+Marth	Aerials	Back Air	7	11	39	35	24	12	1	31
+Marth	Aerials	Up Air	5	8	45		15	7	5	26
+Marth	Aerials	Down Air	6	9	59		32	16	6	47
+Marth	Grabs	Grab	7	8	30					
+Marth	Grabs	Dash grab	10	11	40					
+Marth	Dodges	Spot dodge	2	18	27					
+Marth	Dodges	Roll forwards	4	19	35					
+Marth	Dodges	Roll backwards	4	23	35					
+Marth	Dodges	Air dodge	4	29	49					
+Marth	Specials	Counter	5	29	59					
+Marth	Specials	Dolphin Slash	5	11	39					
+Marth	Specials	Sword Dance (1, Side)	6	8	29					
+Marth	Specials	Shield Breaker	16	20	29					
+Marth	Specials	Dolphin Slash (Air)	5	11	39					
+Marth	Specials	Sword Dance (2, Neutral/Side/Down)	14	16	40					
+Marth	Specials	Sword Dance (2, Up)	12	15	40					
+Marth	Specials	Sword Dance (3, Side/Neutral)	11	14	46					
+Marth	Specials	Sword Dance (3, Up)	13	17	46					
+Marth	Specials	Sword Dance (3, Down)	15	18	46					
+Marth	Specials	Sword Dance (4, Side/Neutral)	23	26	50					
+Marth	Specials	Sword Dance (4, Up)	20	25	50					
+Marth	Specials	Sword Dance (4, Down)			60					
+Marth	Specials	Counter (Air)	5	29	59					
+Marth	Specials	Sword Dance (1, Side) (Air)	6	8	29					
+Mewtwo	Ground attacks	Jab 1	8	8	29	26				
+Mewtwo	Ground attacks	Rapid Jabs	7	48	50					
+Mewtwo	Ground attacks	Dash attack	10	29	49	38				
+Mewtwo	Ground attacks	Forward Tilt (Up)	6	8	31	29				
+Mewtwo	Ground attacks	Forward Tilt	6	8	31	29				
+Mewtwo	Ground attacks	Forward Tilt (Down)	6	8	31	29				
+Mewtwo	Ground attacks	Up Tilt	6	11	31	28				
+Mewtwo	Ground attacks	Down Tilt	5	7	29	20				
+Mewtwo	Ground attacks	Forward Smash	18	19	59	52				
+Mewtwo	Ground attacks	Up Smash	9	34	79	70				
+Mewtwo	Ground attacks	Down Smash	20	21	59	38				
+Mewtwo	Aerials	Neutral Air	5	42	54	42	26	13	5	36
+Mewtwo	Aerials	Forward Air	5	7	39	36	25	12	1	34
+Mewtwo	Aerials	Back Air	12	15	31		28	14	3	29
+Mewtwo	Aerials	Up Air	9	11	37	35	20	10	4	32
+Mewtwo	Aerials	Down Air	18	21	57	47	28	14	6	44
+Mewtwo	Grabs	Grab	7	8	30					
+Mewtwo	Grabs	Dash grab	9	10	40					
+Mewtwo	Dodges	Spot dodge	2	21	37					
+Mewtwo	Dodges	Roll forwards	4	22	37					
+Mewtwo	Dodges	Roll backwards	4	20	37					
+Mewtwo	Dodges	Air dodge			39					
+Mewtwo	Specials	Confusion	12	15	55					
+Mewtwo	Specials	Shadow Ball	17	17	26					
+Mewtwo	Specials	Disable	15	21	41					
+Mewtwo	Specials	Teleport	7	17	32					
+Mewtwo	Specials	Confusion (Air)	12	15	55					
+Mewtwo	Specials	Disable (Air)	15	21	41					
+Mewtwo	Specials	Teleport (Air)	7	17	32					
+Mr. Game & Watch	Ground attacks	Jab 1	4	6	17	16				
+Mr. Game & Watch	Ground attacks	Dash attack	6	29	37					
+Mr. Game & Watch	Ground attacks	Forward Tilt	13	30	44	42				
+Mr. Game & Watch	Ground attacks	Up Tilt	9	29						
+Mr. Game & Watch	Ground attacks	Down Tilt	6	13	29	26				
+Mr. Game & Watch	Ground attacks	Forward Smash	13	33	44	42				
+Mr. Game & Watch	Ground attacks	Up Smash	24	28	44	40				
+Mr. Game & Watch	Ground attacks	Down Smash	15	19	34					
+Mr. Game & Watch	Aerials	Neutral Air	20	29	44		15		3	44
+Mr. Game & Watch	Aerials	Forward Air	10	32	44		25	12	3	44
+Mr. Game & Watch	Aerials	Back Air	10	24	39		18		10	39
+Mr. Game & Watch	Aerials	Up Air	7	22	39		15		7	39
+Mr. Game & Watch	Aerials	Down Air	12	38	49		20	10	6	49
+Mr. Game & Watch	Grabs	Grab	7	8	30					
+Mr. Game & Watch	Grabs	Dash grab	11	12	40					
+Mr. Game & Watch	Dodges	Spot dodge	2	12	32					
+Mr. Game & Watch	Dodges	Roll forwards	4	19	35					
+Mr. Game & Watch	Dodges	Roll backwards	4	19	35					
+Mr. Game & Watch	Dodges	Air dodge			49					
+Mr. Game & Watch	Specials	Chef	18	21	49					
+Mr. Game & Watch	Specials	Judgement	16	29	49					
+Mr. Game & Watch	Specials	Fire	1	37	39		40			
+Mr. Game & Watch	Specials	Oil Panic	2	37	49					
+Mr. Game & Watch	Specials	Judgement (Air)	16	29	49					
+Mr. Game & Watch	Specials	Fire (Air)	1	37	39		40			
+Mr. Game & Watch	Specials	Oil Panic (Air)	2	37	49					
+Ness	Ground attacks	Jab 1	3	4	19					
+Ness	Ground attacks	Jab 2	3	4	19					
+Ness	Ground attacks	Jab 3	6	9	29					
+Ness	Ground attacks	Dash attack	8	22	41	40				
+Ness	Ground attacks	Forward Tilt (Up)	7	11	34					
+Ness	Ground attacks	Forward Tilt	7	11	34					
+Ness	Ground attacks	Forward Tilt (Down)	7	11	34					
+Ness	Ground attacks	Up Tilt	5	9	39	32				
+Ness	Ground attacks	Down Tilt	3	5	13					
+Ness	Ground attacks	Forward Smash	16	17	49					
+Ness	Ground attacks	Up Smash	12	31	49	49				
+Ness	Ground attacks	Down Smash	12	31	61	59				
+Ness	Aerials	Neutral Air	5	23	39		22	11	5	26
+Ness	Aerials	Forward Air	8	21	41	40	18	9	8	29
+Ness	Aerials	Back Air	10	19	39	36	18	9	10	24
+Ness	Aerials	Up Air	8	11	45	42	18	9	8	26
+Ness	Aerials	Down Air	20	28	59		28	14	20	28
+Ness	Grabs	Grab	8	9	30					
+Ness	Grabs	Dash grab	10	11	40					
+Ness	Dodges	Spot dodge	2	18	27					
+Ness	Dodges	Roll forwards	4	19	31					
+Ness	Dodges	Roll backwards	4	19	31					
+Ness	Dodges	Air dodge			48					
+Ness	Specials	PK Thunder	19	139	193		30			
+Ness	Specials	PK Flash	64	77	109					
+Ness	Specials	PK Fire	20	40	69					
+Ness	Specials	PSI Magnet	10	39	59					
+Ness	Specials	PK Flash (Air)	64	77	109					
+Ness	Specials	PK Fire (Air)	20	40	69		30			
+Ness	Specials	PK Thunder (Air)	19	139	193		30			
+Ness	Specials	PSI Magnet (Air)	10	39	59					
+Peach	Ground attacks	Jab 1	2	3	19	16				
+Peach	Ground attacks	Jab 2	2	3	19	16				
+Peach	Ground attacks	Dash attack	6	20	37	36				
+Peach	Ground attacks	Forward Tilt	6	13	41	37				
+Peach	Ground attacks	Up Tilt	9	13	39	37				
+Peach	Ground attacks	Down Tilt	12	13	27	26				
+Peach	Ground attacks	Forward Smash	15	18	47					
+Peach	Ground attacks	Up Smash	13	22	44					
+Peach	Ground attacks	Down Smash	5	22	39					
+Peach	Aerials	Neutral Air	3	23	49	42	17	8	3	35
+Peach	Aerials	Forward Air	16	20	54	51	25	12	16	38
+Peach	Aerials	Back Air	6	22	44	38	15	7	6	22
+Peach	Aerials	Up Air	7	11	35	34	15	7	7	21
+Peach	Aerials	Down Air	12	31	39	36	15	7	12	39
+Peach	Grabs	Grab	7	8	30					
+Peach	Grabs	Dash grab	7	8	40					
+Peach	Dodges	Spot dodge	2	18	27					
+Peach	Dodges	Roll forwards	4	19	31					
+Peach	Dodges	Roll backwards	4	19	31					
+Peach	Dodges	Air dodge	4	19	49					
+Peach	Specials	Peach Parasol	6	29	40		30			
+Peach	Specials	Vegetable	29	29	29					
+Peach	Specials	Toad	10	30	64					
+Peach	Specials	Peach Bomber	21	31	46		33			
+Peach	Specials	Peach Bomber (Air)	31	41	56		33			
+Peach	Specials	Peach Parasol (Air)	6	29	40		30			
+Peach	Specials	Vegetable (Air)	29	29	29					
+Pichu	Ground attacks	Jab 1	2	3	21					
+Pichu	Ground attacks	Dash attack	5	16	49					
+Pichu	Ground attacks	Forward Tilt (Up)	5	14	29					
+Pichu	Ground attacks	Forward Tilt	5	14	29					
+Pichu	Ground attacks	Forward Tilt (Down)	5	14	29					
+Pichu	Ground attacks	Up Tilt	7	14	23					
+Pichu	Ground attacks	Down Tilt	7	9	21	19				
+Pichu	Ground attacks	Forward Smash	16	33	49					
+Pichu	Ground attacks	Up Smash	9	11	43	41				
+Pichu	Ground attacks	Down Smash	7	13	54					
+Pichu	Aerials	Neutral Air	3	28	39		12	6	3	34
+Pichu	Aerials	Forward Air	10	24	39		15	7	10	33
+Pichu	Aerials	Back Air	4	37	59		18	9	4	49
+Pichu	Aerials	Up Air	4	9	27		18	9	4	17
+Pichu	Aerials	Down Air	14	26	57	48	26	13	1	38
+Pichu	Grabs	Grab	7	8	30					
+Pichu	Grabs	Dash grab	11	12	40					
+Pichu	Dodges	Spot dodge	2	15	22					
+Pichu	Dodges	Roll forwards	4	19	31					
+Pichu	Dodges	Roll backwards	4	19	31					
+Pichu	Dodges	Air dodge			49					
+Pichu	Specials	Skull Bash	5	40	70		30			
+Pichu	Specials	Thunder	20	49	109					
+Pichu	Specials	Thunder Jolt	18	117	57					
+Pichu	Specials	Agility	13	71	158		12			
+Pichu	Specials	Thunder Jolt (Air)	18	117	57					
+Pichu	Specials	Skull Bash (Air)	5	40	70		30			
+Pichu	Specials	Thunder (Air)	20	49	109					
+Pichu	Specials	Agility (Air)	13	71	158		12			
+Pikachu	Ground attacks	Jab 1	2	3	21					
+Pikachu	Ground attacks	Dash attack	5	16	49					
+Pikachu	Ground attacks	Forward Tilt (Up)	5	14	29					
+Pikachu	Ground attacks	Forward Tilt	5	14	29					
+Pikachu	Ground attacks	Forward Tilt (Down)	5	14	29					
+Pikachu	Ground attacks	Up Tilt	7	14	23					
+Pikachu	Ground attacks	Down Tilt	7	9	21	19				
+Pikachu	Ground attacks	Forward Smash	16	23	49					
+Pikachu	Ground attacks	Up Smash	8	17	43	41				
+Pikachu	Ground attacks	Down Smash	7	25	54	51				
+Pikachu	Aerials	Neutral Air	3	28	39		15	7	3	34
+Pikachu	Aerials	Forward Air	10	24	39		20	10	10	33
+Pikachu	Aerials	Back Air	4	37	59		30	15	4	49
+Pikachu	Aerials	Up Air	3	8	27		26	13	3	17
+Pikachu	Aerials	Down Air	14	26	57	48	40	20	1	38
+Pikachu	Grabs	Grab	7	8	30					
+Pikachu	Grabs	Dash grab	11	12	40					
+Pikachu	Dodges	Spot dodge	2	15	22					
+Pikachu	Dodges	Roll forwards	4	19	31					
+Pikachu	Dodges	Roll backwards	4	19	31					
+Pikachu	Dodges	Air dodge			49					
+Pikachu	Specials	Skull Bash	5	40	70					
+Pikachu	Specials	Quick Attack	13		149		24			
+Pikachu	Specials	Thunder	20	49	109					
+Pikachu	Specials	Thunder Jolt	18	117	57					
+Pikachu	Specials	Thunder Jolt (Air)	18	117	57					
+Pikachu	Specials	Skull Bash (Air)	5	40	70					
+Pikachu	Specials	Quick Attack (Air)	13		149		24			
+Pikachu	Specials	Thunder (Air)	20	49	109					
+Roy	Ground attacks	Jab 1	4	7	31	26				
+Roy	Ground attacks	Dash attack	12	15	57	40				
+Roy	Ground attacks	Forward Tilt	9	13	40	40				
+Roy	Ground attacks	Up Tilt	7	13	45	40				
+Roy	Ground attacks	Down Tilt	8	10	57	20				
+Roy	Ground attacks	Forward Smash	12	14	57	54				
+Roy	Ground attacks	Up Smash	15	24	62	46				
+Roy	Ground attacks	Down Smash	6	25	74	72				
+Roy	Aerials	Neutral Air	7	20	57	50	20	10	7	31
+Roy	Aerials	Forward Air	5	7	38	35	20	10	1	29
+Roy	Aerials	Back Air	8	10	45	43	24	12	1	33
+Roy	Aerials	Up Air	5	10	52	49	18	9	5	29
+Roy	Aerials	Down Air	7	10	68	64	32	16	7	54
+Roy	Grabs	Grab	7	8	30					
+Roy	Grabs	Dash grab	10	11	40					
+Roy	Dodges	Spot dodge	2	18	27					
+Roy	Dodges	Roll forwards	4	19	35					
+Roy	Dodges	Roll backwards	4	23	35					
+Roy	Dodges	Air dodge			49					
+Roy	Specials	Counter	8	20	59					
+Roy	Specials	Flare Blade	16	21	45					
+Roy	Specials	Double Edged Dance	6	8	29					
+Roy	Specials	Blazer	9	21	48		30			
+Roy	Specials	Double Edged Dance (2 Forward/Neutral/Down)	14	16	40					
+Roy	Specials	Double Edged Dance (2, Up)	12	15	40					
+Roy	Specials	Double Edged Dance (3, Forward/Neutral)	11	14	46					
+Roy	Specials	Double Edged Dance (3, Up)	13	17	46					
+Roy	Specials	Double Edged Dance (3, Down)			46					
+Roy	Specials	Double Edged Dance (4, Forward/Neutral)	23	26	50					
+Roy	Specials	Double Edged Dance (4, Up)	20	25	50					
+Roy	Specials	Double Edged Dance (4, Down)			50					
+Roy	Specials	Counter (Air)	8	20	59					
+Roy	Specials	Double Edged Dance (Air)	6	8	29					
+Roy	Specials	Blazer (Air)	9	21	48		30			
+Samus	Ground attacks	Jab 1	3	4	17					
+Samus	Ground attacks	Jab 2	4	6	29					
+Samus	Ground attacks	Dash attack	7	16	37					
+Samus	Ground attacks	Forward Tilt (Up)	6	8	31	30				
+Samus	Ground attacks	Forward Tilt	6	8	31	30				
+Samus	Ground attacks	Forward Tilt (Down)	6	8	31	30				
+Samus	Ground attacks	Up Tilt	14	17	39	35				
+Samus	Ground attacks	Down Tilt	6	8	39					
+Samus	Ground attacks	Forward Smash	10	13	43					
+Samus	Ground attacks	Up Smash	12	29	59	58				
+Samus	Ground attacks	Down Smash	6	16	48	45				
+Samus	Aerials	Neutral Air	5	29	49	40	15	7	5	34
+Samus	Aerials	Forward Air	4	31	55	50	15	7	1	46
+Samus	Aerials	Back Air	9	12	39	37	15	7	9	30
+Samus	Aerials	Up Air	5	21	39	39	15	7	5	33
+Samus	Aerials	Down Air	18	22	54	49	15	7	3	33
+Samus	Grabs	Grab	18	37	94					
+Samus	Grabs	Dash grab	18	33	74					
+Samus	Dodges	Spot dodge	2	15	22					
+Samus	Dodges	Roll forwards	4	23	44					
+Samus	Dodges	Roll backwards	4	23	44					
+Samus	Dodges	Air dodge			49					
+Samus	Specials	Screw Attack	4	33	49		24			
+Samus	Specials	Charge Shot	14	83	44					
+Samus	Specials	Homing Missile	22	98	49					
+Samus	Specials	Bomb	10	83	53					
+Samus	Specials	Homing Missile (Air)	15	91	49					
+Samus	Specials	Screw Attack (Air)	4	31	47		24			
+Samus	Specials	Bomb (Air)	10	83	53					
+Sheik	Ground attacks	Jab 1	2	3	17	16				
+Sheik	Ground attacks	Jab 2	2	4	17	16				
+Sheik	Ground attacks	Rapid Jabs	2	33	35					
+Sheik	Ground attacks	Dash attack	6	12	37	36				
+Sheik	Ground attacks	Forward Tilt	5	10	29	27				
+Sheik	Ground attacks	Up Tilt	5	24	33	26				
+Sheik	Ground attacks	Down Tilt	5	8	29	28				
+Sheik	Ground attacks	Forward Smash	12	29	50	46				
+Sheik	Ground attacks	Up Smash	12	16	47	40				
+Sheik	Ground attacks	Down Smash	5	24	49	46				
+Sheik	Aerials	Neutral Air	3	30	48	42	16	8	3	30
+Sheik	Aerials	Forward Air	5	7	33		16	8	5	10
+Sheik	Aerials	Back Air	4	19	37		16	8	4	24
+Sheik	Aerials	Up Air	5	20	39	37	24	12	5	29
+Sheik	Aerials	Down Air	15	33	48		20	10	3	48
+Sheik	Grabs	Grab	7	8	30					
+Sheik	Grabs	Dash grab	8	9	40					
+Sheik	Dodges	Spot dodge	2	15	22					
+Sheik	Dodges	Roll forwards	4	19	31					
+Sheik	Dodges	Roll backwards	4	19	31					
+Sheik	Dodges	Air dodge			49					
+Sheik	Specials	Chain	22	65	75					
+Sheik	Specials	Needle Storm	4	19	40					
+Sheik	Specials	Vanish	36	42	94		30			
+Sheik	Specials	Transform	27	36	62					
+Sheik	Specials	Needle Storm (Air)	11	26	39					
+Sheik	Specials	Up B (Air)	36	42	94		30			
+Sheik	Specials	Chain (Air)	22	65	75					
+Sheik	Specials	Transform (Air)	27	36	62					
+Yoshi	Ground attacks	Jab 1	3	5	17					
+Yoshi	Ground attacks	Jab 2	3	5	19					
+Yoshi	Ground attacks	Dash attack	10	23	43	42				
+Yoshi	Ground attacks	Forward Tilt (Up)	6	8	29					
+Yoshi	Ground attacks	Forward Tilt	6	8	29					
+Yoshi	Ground attacks	Forward Tilt (Down)	6	8	29					
+Yoshi	Ground attacks	Up Tilt	8	12	29					
+Yoshi	Ground attacks	Down Tilt	8	10	23					
+Yoshi	Ground attacks	Forward Smash	14	16	47	44				
+Yoshi	Ground attacks	Up Smash	11	15	43	40				
+Yoshi	Ground attacks	Down Smash	6	22	49					
+Yoshi	Aerials	Neutral Air	3	33	47	45	15	7	3	35
+Yoshi	Aerials	Forward Air	19	21	49	44	21	10	4	35
+Yoshi	Aerials	Back Air	10	30	39	38	15	7	10	32
+Yoshi	Aerials	Up Air	5	6	39	39	19	9	5	32
+Yoshi	Aerials	Down Air	18	44	59	53	26	13	16	49
+Yoshi	Grabs	Grab	18	23	79					
+Yoshi	Grabs	Dash grab	11	16	70					
+Yoshi	Dodges	Spot dodge	2	15	22					
+Yoshi	Dodges	Roll forwards	4	19	37					
+Yoshi	Dodges	Roll backwards	4	19	37					
+Yoshi	Dodges	Air dodge			49					
+Yoshi	Specials	Egg Lay	17	21	39					
+Yoshi	Specials	Yoshi Bomb	27	52	76					
+Yoshi	Specials	Egg Throw	18	74	54					
+Yoshi	Specials	Yoshi Bomb (Air)	19							
+Yoshi	Specials	Egg Throw (Air)	18	74	54					
+Young Link	Ground attacks	Jab 1	6	8	23	20				
+Young Link	Ground attacks	Jab 2	7	8	22	18				
+Young Link	Ground attacks	Jab 3	7	10	50	33				
+Young Link	Ground attacks	Rapid Jabs	3	32	35					
+Young Link	Ground attacks	Dash attack	7	12	53	40				
+Young Link	Ground attacks	Forward Tilt	11	13	33					
+Young Link	Ground attacks	Up Tilt	9	15	29					
+Young Link	Ground attacks	Down Tilt	14	16	39	32				
+Young Link	Ground attacks	Forward Smash	15	17	49					
+Young Link	Ground attacks	Forward Smash 2	10	13	40					
+Young Link	Ground attacks	Up Smash	11	44	60	52				
+Young Link	Ground attacks	Down Smash	9	11	23	42				
+Young Link	Aerials	Neutral Air	4	27	39	36	15	7	4	31
+Young Link	Aerials	Forward Air	14	33	55	47	15	7	1	46
+Young Link	Aerials	Back Air	6	23	39	30	15	7	1	28
+Young Link	Aerials	Up Air	5	49	69		30	15	5	55
+Young Link	Aerials	Down Air	13	64	89	80	50	25	13	64
+Young Link	Grabs	Grab	11	14	85					
+Young Link	Grabs	Dash grab	14	17	95					
+Young Link	Dodges	Spot dodge	2	15	22					
+Young Link	Dodges	Roll forwards	4	20	38					
+Young Link	Dodges	Roll backwards	4	20	38					
+Young Link	Dodges	Air dodge	4	29	49					
+Young Link	Specials	Fire Bow	14	46	38					
+Young Link	Specials	Boomerang	27	167	45					
+Young Link	Specials	Bomb	16	40						
+Young Link	Specials	Spin Attack	8	44	79					
+Young Link	Specials	Spin Attack (Air)	8	50	80					
+Young Link	Specials	Boomerang (Air)	27	167	45					
+Young Link	Specials	Bomb (Air)	16	40						
+Zelda	Ground attacks	Jab 1	11	15	29	27				
+Zelda	Ground attacks	Dash attack	6	13	37	36				
+Zelda	Ground attacks	Forward Tilt (Up)	12	14	37	37				
+Zelda	Ground attacks	Forward Tilt	12	14	37	37				
+Zelda	Ground attacks	Forward Tilt (Down)	12	14	37	37				
+Zelda	Ground attacks	Up Tilt	10	24	43	40				
+Zelda	Ground attacks	Down Tilt	5	7	31	30				
+Zelda	Ground attacks	Forward Smash	16	24	39					
+Zelda	Ground attacks	Up Smash	5	34	56	51				
+Zelda	Ground attacks	Down Smash	4	16	39	32				
+Zelda	Aerials	Neutral Air	6	31	49	42	18	9	6	37
+Zelda	Aerials	Forward Air	8	11	39	36	18	9	8	24
+Zelda	Aerials	Back Air	5	8	35	33	18	9	5	25
+Zelda	Aerials	Up Air	14	16	54		25	12	14	44
+Zelda	Aerials	Down Air	14	17	43	43	24	12	1	39
+Zelda	Grabs	Grab	12	13	30					
+Zelda	Grabs	Dash grab	12	13	40					
+Zelda	Dodges	Spot dodge	3	20	32					
+Zelda	Dodges	Roll forwards	4	19	31					
+Zelda	Dodges	Roll backwards	4	19	31					
+Zelda	Dodges	Air dodge	4	19	49					
+Zelda	Specials	Nayru's Love	12	27	59					
+Zelda	Specials	Farores Wind	10	11	114		30			
+Zelda	Specials	Din's Fire	60	62	77					
+Zelda	Specials	Transform	34	43	69					
+Zelda	Specials	Din's Fire (Air)	60	62	77					
+Zelda	Specials	Farores Wind (Air)	10	11	114		30			
+Zelda	Specials	Transform (Air)	34	43	69					

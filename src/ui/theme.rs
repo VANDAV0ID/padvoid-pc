@@ -3,6 +3,9 @@
 //! All colours follow from the main and the accent colour in the settings. The defaults use a
 //! hand-tuned palette.
 
+use super::words::{Button, Label, RichText, tr};
+use crate::lang::{self, Lang};
+use crate::notes::Note;
 use crate::settings::{DEFAULT_ACCENT, DEFAULT_MAIN, Looks, Rgb};
 use eframe::egui::*;
 use std::cell::Cell;
@@ -203,6 +206,10 @@ pub fn regular(size: f32) -> FontId {
 }
 
 pub fn install_fonts(ctx: &Context) {
+    fonts_for(ctx, &[lang::current()]);
+}
+
+fn fonts_for(ctx: &Context, langs: &[Lang]) {
     let mut fonts = FontDefinitions::default();
     let mut bold = fonts.families[&FontFamily::Proportional].clone();
     // Fonts that come with Windows. Other systems keep egui's built-in fonts.
@@ -219,8 +226,53 @@ pub fn install_fonts(ctx: &Context) {
             }
         }
     }
+    // Letters that the first font does not have. These files are large, so only when needed.
+    for files in langs.iter().filter_map(|l| l.fonts()) {
+        for (file, thick) in files.iter().zip([false, true]) {
+            let name = file.to_string_lossy().into_owned();
+            if !fonts.font_data.contains_key(&name) {
+                let Ok(bytes) = std::fs::read(file) else { continue };
+                fonts.font_data.insert(name.clone(), Arc::new(FontData::from_owned(bytes)));
+            }
+            if thick {
+                bold.push(name);
+            } else {
+                fonts.families.entry(FontFamily::Proportional).or_default().push(name.clone());
+                fonts.families.entry(FontFamily::Monospace).or_default().push(name);
+            }
+        }
+    }
     fonts.families.insert(FontFamily::Name("semibold".into()), bold);
     ctx.set_fonts(fonts);
+}
+
+/// The language of a window, with the letters it needs.
+#[derive(Default)]
+pub struct Letters {
+    lang: Lang,
+    /// Also the letters for the names of all languages.
+    names: bool,
+}
+
+impl Letters {
+    /// Call it at the start of every frame.
+    pub fn follow(&mut self, ctx: &Context, lang: Lang, names: bool) {
+        if (self.lang, self.names) == (lang, names) {
+            lang::set(lang);
+            return;
+        }
+        // The names stay readable until the letters of a language are loaded, so one frame waits.
+        if self.lang.fonts() != lang.fonts() || self.names != names {
+            let all = Lang::ALL.map(|l| l.0);
+            let mut wanted = vec![lang];
+            if names {
+                wanted.extend(all);
+            }
+            fonts_for(ctx, &wanted);
+        }
+        ctx.request_repaint();
+        *self = Self { lang, names };
+    }
 }
 
 /// Switches everything to these looks. Cheap enough to call many times per second.
@@ -283,7 +335,21 @@ pub fn card<R>(ui: &mut Ui, size: Vec2, title: &str, add: impl FnOnce(&mut Ui) -
     if !title.is_empty() {
         child.label(RichText::new(title).font(semibold(14.5)));
     }
-    add(&mut child)
+    let answer = add(&mut child);
+    #[cfg(test)]
+    TOO_FULL.with_borrow_mut(|all| {
+        let over = child.min_rect().max - inner.max;
+        if over.x > 6.0 || over.y > 6.0 {
+            all.push(format!("card {title:?} is {:.0} too narrow and {:.0} too low", over.x.max(0.0), over.y.max(0.0)));
+        }
+    });
+    answer
+}
+
+#[cfg(test)]
+thread_local! {
+    /// Cards whose content did not fit.
+    pub static TOO_FULL: std::cell::RefCell<Vec<String>> = const { std::cell::RefCell::new(Vec::new()) };
 }
 
 /// A rounded panel as wide as the window and as tall as its content.
@@ -296,13 +362,24 @@ pub fn section<R>(ui: &mut Ui, title: &str, add: impl FnOnce(&mut Ui) -> R) -> R
         .inner_margin(Margin::symmetric(18, 15))
         .show(ui, |ui| {
             ui.set_width(ui.available_width());
-            ui.label(RichText::new(title).font(semibold(14.5)));
+            if !title.is_empty() {
+                ui.label(RichText::new(title).font(semibold(14.5)));
+            }
             add(ui)
         })
         .inner
 }
 
+/// Goes to the next line if a chip with this text does not fit any more. Frames do not do that.
+fn make_room(ui: &mut Ui, text: &str, extra: f32) {
+    let w = ui.painter().layout_no_wrap(tr(text), FontId::proportional(12.5), Color32::WHITE).size().x + 26.0 + extra;
+    if ui.available_size_before_wrap().x < w {
+        ui.end_row();
+    }
+}
+
 pub fn chip(ui: &mut Ui, text: &str, strong: bool) {
+    make_room(ui, text, 0.0);
     let c = pal();
     let (fill, line, color) =
         if strong { (c.accent_dim, c.accent, c.text) } else { (c.raised, c.line, c.muted) };
@@ -316,6 +393,7 @@ pub fn chip(ui: &mut Ui, text: &str, strong: bool) {
 
 /// A chip with a warning sign that can be clicked.
 pub fn alert(ui: &mut Ui, text: &str) -> Response {
+    make_room(ui, text, 20.0);
     let c = pal();
     let r = Frame::new()
         .fill(mix(c.raised, c.error, 0.10))
@@ -325,13 +403,64 @@ pub fn alert(ui: &mut Ui, text: &str) -> Response {
         .show(ui, |ui| {
             // A single label, so that this chip is as tall as the others.
             let mut job = text::LayoutJob::default();
-            job.append(text, 20.0, TextFormat::simple(FontId::proportional(12.5), c.text));
+            job.append(&tr(text), 20.0, TextFormat::simple(FontId::proportional(12.5), c.text));
             let r = ui.add(Label::new(job).extend().selectable(false)).rect;
             warning_sign(ui.painter(), Rect::from_center_size(pos2(r.left() + 7.0, r.center().y), vec2(14.0, 14.0)), c.error);
         });
     let r = r.response.interact(Sense::click());
-    r.widget_info(|| WidgetInfo::labeled(Role::Button, true, text));
+    r.widget_info(|| WidgetInfo::labeled(Role::Button, true, tr(text)));
     r.on_hover_cursor(CursorIcon::PointingHand)
+}
+
+/// A calm chip that says how many results are out of the ordinary. A click explains them.
+pub fn notes_chip(ui: &mut Ui, list: &[Note]) {
+    if list.is_empty() {
+        return;
+    }
+    let c = pal();
+    let hue = mix(c.error, c.muted, 0.35);
+    let text = if list.len() == 1 { "1 thing to look at".to_owned() } else { format!("{} things to look at", list.len()) };
+    make_room(ui, &text, 14.0);
+    let r = Frame::new()
+        .fill(c.raised)
+        .stroke(Stroke::new(1.0, c.line))
+        .corner_radius(13.min(c.radius))
+        .inner_margin(Margin::symmetric(11, 4))
+        .show(ui, |ui| {
+            let mut job = text::LayoutJob::default();
+            job.append(&tr(&text), 14.0, TextFormat::simple(FontId::proportional(12.5), c.muted));
+            let r = ui.add(Label::new(job).extend().selectable(false)).rect;
+            ui.painter().circle_filled(pos2(r.left() + 4.0, r.center().y), 3.5, hue);
+        });
+    let r = r.response.interact(Sense::click()).on_hover_cursor(CursorIcon::PointingHand);
+    r.widget_info(|| WidgetInfo::labeled(Role::Button, true, tr(&text)));
+    Popup::menu(&r).close_behavior(PopupCloseBehavior::CloseOnClickOutside).show(|ui| {
+        ui.set_width(430.0);
+        ui.spacing_mut().item_spacing.y = 4.0;
+        ScrollArea::vertical().max_height(420.0).show(ui, |ui| {
+            for (i, n) in list.iter().enumerate() {
+                if i > 0 {
+                    ui.add_space(6.0);
+                }
+                remark(ui, &n.title, &n.text);
+            }
+        });
+    });
+}
+
+/// One result that is out of the ordinary, with its explanation.
+pub fn remark(ui: &mut Ui, title: &str, text: &str) {
+    let c = pal();
+    ui.horizontal_top(|ui| {
+        ui.spacing_mut().item_spacing.x = 8.0;
+        let (r, _) = ui.allocate_exact_size(vec2(8.0, 18.0), Sense::hover());
+        ui.painter().circle_filled(r.center(), 3.5, mix(c.error, c.muted, 0.35));
+        ui.vertical(|ui| {
+            ui.spacing_mut().item_spacing.y = 1.0;
+            ui.add(Label::new(RichText::new(title).font(semibold(13.5))).wrap());
+            muted(ui, text);
+        });
+    });
 }
 
 pub fn warning_sign(p: &Painter, r: Rect, c: Color32) {
@@ -342,7 +471,7 @@ pub fn warning_sign(p: &Painter, r: Rect, c: Color32) {
     p.circle_filled(at(0.5, 0.77), s * 0.065, c);
 }
 
-pub fn primary(text: &str) -> Button<'_> {
+pub fn primary(text: &str) -> eframe::egui::Button<'static> {
     let c = pal();
     Button::new(RichText::new(text).color(c.on_button)).fill(c.button).stroke(Stroke::new(1.0, c.accent))
 }
@@ -355,12 +484,12 @@ pub fn choice(ui: &mut Ui, on: bool, text: &str, width: f32) -> bool {
         .stroke(Stroke::new(1.0, if on { c.accent } else { c.line }))
         .min_size(vec2(width, 34.0));
     let r = ui.add(b);
-    r.widget_info(|| WidgetInfo::selected(Role::Button, true, on, text));
+    r.widget_info(|| WidgetInfo::selected(Role::Button, true, on, tr(text)));
     r.clicked()
 }
 
 /// A left-aligned label of a fixed size, so that the controls behind it line up.
-pub fn cell(ui: &mut Ui, width: f32, height: f32, text: RichText) -> Response {
+pub fn cell(ui: &mut Ui, width: f32, height: f32, text: eframe::egui::RichText) -> Response {
     ui.allocate_ui_with_layout(vec2(width, height), Layout::left_to_right(Align::Center), |ui| {
         ui.set_min_size(vec2(width, height));
         ui.add(Label::new(text).truncate())
@@ -399,11 +528,15 @@ pub fn row(ui: &mut Ui, label: &str, value: impl Into<String>) {
     // `horizontal` takes its height from the interaction size, which is meant for buttons.
     let height = std::mem::replace(&mut ui.spacing_mut().interact_size.y, 21.0);
     ui.horizontal(|ui| {
-        ui.label(RichText::new(label).size(13.0).color(pal().muted));
+        // In some languages the name is much longer. It leaves at least a third to the value.
+        let width = ui.painter().layout_no_wrap(tr(label), regular(13.0), Color32::WHITE).size().x;
+        let room = ui.available_width() * 0.66;
+        let size = if width > room { (13.0 * room / width).max(10.0) } else { 13.0 };
+        ui.label(RichText::new(label).size(size).color(pal().muted));
         ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
             // In a narrow card, a value gets smaller before it is cut off.
             let value = value.into();
-            let width = ui.painter().layout_no_wrap(value.clone(), semibold(13.5), Color32::WHITE).size().x;
+            let width = ui.painter().layout_no_wrap(tr(value.clone()), semibold(13.5), Color32::WHITE).size().x;
             let size = if width > ui.available_width() { (13.5 * ui.available_width() / width * 0.98).max(10.0) } else { 13.5 };
             ui.add(Label::new(RichText::new(value).font(semibold(size))).truncate());
         });
@@ -419,15 +552,15 @@ pub fn muted(ui: &mut Ui, text: &str) -> Response {
 pub fn switch(ui: &mut Ui, on: &mut bool, label: &str, hint: &str) -> bool {
     let c = pal();
     let width = ui.available_width();
-    let text = ui.painter().layout(label.to_owned(), regular(14.0), c.text, width - 56.0);
-    let note = (!hint.is_empty()).then(|| ui.painter().layout(hint.to_owned(), regular(12.5), c.muted, width - 56.0));
+    let text = ui.painter().layout(tr(label), regular(14.0), c.text, width - 56.0);
+    let note = (!hint.is_empty()).then(|| ui.painter().layout(tr(hint), regular(12.5), c.muted, width - 56.0));
     let height = text.size().y + note.as_ref().map_or(0.0, |n| n.size().y + 2.0);
     let (rect, mut r) = ui.allocate_exact_size(vec2(width, height.max(24.0) + 4.0), Sense::click());
     if r.clicked() {
         *on = !*on;
         r.mark_changed();
     }
-    r.widget_info(|| WidgetInfo::selected(Role::Switch, true, *on, label));
+    r.widget_info(|| WidgetInfo::selected(Role::Switch, true, *on, tr(label)));
     let t = ui.ctx().animate_bool(r.id, *on);
     let track = Rect::from_min_size(rect.min + vec2(0.0, 3.0), vec2(40.0, 22.0));
     let line = if r.hovered() || r.has_focus() { c.accent } else { mix(c.line, c.accent, t) };
@@ -525,7 +658,7 @@ mod tests {
     #[test]
     fn special_themes_are_readable() {
         use crate::special::{Date, Theme};
-        for theme in Theme::ALL {
+        for theme in Theme::GROUPS.iter().flat_map(|g| g.1.iter().copied()) {
             let special = crate::settings::Special { theme: Some(theme), ..Default::default() };
             let p = Palette::of(&special.over(&Looks::default(), Date::new(2026, 7, 1)));
             for (name, a, on, least) in [

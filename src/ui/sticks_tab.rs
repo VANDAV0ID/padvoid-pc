@@ -1,5 +1,6 @@
 //! The full analysis of both sticks: large circles, checks, figures and the reach per direction.
 
+use super::words::{Button, RichText, tr};
 use super::live_tab::{SETUP, Scene, angle_text, setup, stick_circle};
 use super::theme::*;
 use super::{data_rate, resolution_text};
@@ -64,6 +65,28 @@ pub fn show(ui: &mut Ui, x: &Scene, trails: &[VecDeque<Stick>; 2]) -> (bool, Opt
             switch_ring = checks(ui, x, height, &sticks);
         }
     });
+    if sticks.iter().any(|s| s.2.ring_mode || s.2.ring_test.laps() > 0.1) {
+        ui.add_space(GAP - 8.0);
+        section(ui, "Ring test", |ui| {
+            muted(ui, "Put a small ring around the stick, for example a cut piece of a straw or a 3D-printed one, so that it stops at about half tilt. \
+                       Roll along it with light pressure, a few rounds in both directions. The line shows how far each direction is from the average.");
+            ui.add_space(4.0);
+            ui.horizontal_top(|ui| {
+                ui.spacing_mut().item_spacing.x = 28.0;
+                let width = (ui.available_width() - 28.0 * (sticks.len() as f32 - 1.0)) / sticks.len() as f32;
+                for (_, name, t) in &sticks {
+                    ui.vertical(|ui| {
+                        ui.set_width(width);
+                        super::snap_view::ring(ui, name, &t.ring_test, t.ring_mode);
+                    });
+                }
+            });
+        });
+    }
+    if parts.snapback {
+        ui.add_space(GAP - 8.0);
+        card(ui, vec2(w, 342.0), "Snapback", |ui| super::snap_view::snapback(ui, x, &sticks));
+    }
     if parts.directions {
         ui.add_space(GAP - 8.0);
         card(ui, vec2(w, 60.0 + (DIRECTIONS / 4) as f32 * 29.0 + 22.0), "Furthest tilt by direction", |ui| {
@@ -92,9 +115,9 @@ fn lab<'a>(x: &'a Scene, side: usize) -> Option<&'a LabStick> {
 fn two_values(ui: &mut Ui, name: &str, own: &str, lab: &str, color: Color32) {
     let (r, _) = ui.allocate_exact_size(vec2(ui.available_width(), 21.0), Sense::hover());
     let p = ui.painter();
-    p.text(r.left_center(), Align2::LEFT_CENTER, name, regular(13.0), pal().muted);
-    p.text(r.right_center() - vec2(62.0, 0.0), Align2::RIGHT_CENTER, own, semibold(13.5), color);
-    p.text(r.right_center(), Align2::RIGHT_CENTER, lab, semibold(13.5), pal().muted);
+    p.text(r.left_center(), Align2::LEFT_CENTER, tr(name), regular(13.0), pal().muted);
+    p.text(r.right_center() - vec2(62.0, 0.0), Align2::RIGHT_CENTER, tr(own), semibold(13.5), color);
+    p.text(r.right_center(), Align2::RIGHT_CENTER, tr(lab), semibold(13.5), pal().muted);
 }
 
 fn percent(v: Option<f32>) -> String {
@@ -159,13 +182,13 @@ fn checks(ui: &mut Ui, x: &Scene, height: f32, sticks: &[(usize, &str, &StickTra
         ui.spacing_mut().item_spacing.y = 3.0;
         let columns = |ui: &mut Ui, name: &str, cells: Vec<(String, Color32)>, help: &str| {
             let (r, response) = ui.allocate_exact_size(vec2(ui.available_width(), 25.0), Sense::hover());
-            ui.painter().text(r.left_center(), Align2::LEFT_CENTER, name, regular(13.0), k.muted);
+            ui.painter().text(r.left_center(), Align2::LEFT_CENTER, tr(name), regular(13.0), k.muted);
             for (i, (text, color)) in cells.iter().rev().enumerate() {
                 let right = pos2(r.right() - i as f32 * 44.0, r.center().y);
-                ui.painter().text(right, Align2::RIGHT_CENTER, text, semibold(13.0), *color);
+                ui.painter().text(right, Align2::RIGHT_CENTER, tr(text), semibold(13.0), *color);
             }
             if !help.is_empty() {
-                response.on_hover_text(help);
+                response.on_hover_text(tr(help));
             }
         };
         columns(ui, "", sticks.iter().map(|s| (if s.0 == 0 { "Left" } else { "Right" }.to_owned(), k.text)).collect(), "");
@@ -249,13 +272,13 @@ fn directions(ui: &mut Ui, sticks: &[(usize, &str, &StickTracker)]) {
         if i % rows == 0 {
             for (j, s) in sticks.iter().rev().enumerate() {
                 let right = pos2(cell.right() - j as f32 * 62.0, cell.top() - 5.0);
-                p.text(right, Align2::RIGHT_CENTER, if s.0 == 0 { "Left" } else { "Right" }, semibold(12.5), k.text);
+                p.text(right, Align2::RIGHT_CENTER, tr(if s.0 == 0 { "Left" } else { "Right" }), semibold(12.5), k.text);
             }
         }
-        p.text(cell.left_center(), Align2::LEFT_CENTER, format!("{a:.0}°"), semibold(13.0), k.text);
-        // In a narrow window there is only room for the short names.
-        if width > 220.0 || i % 4 == 0 {
-            p.text(cell.left_center() + vec2(40.0, 0.0), Align2::LEFT_CENTER, name(a), regular(12.5), k.muted);
+        p.text(cell.left_center(), Align2::LEFT_CENTER, tr(format!("{a:.0}°")), semibold(13.0), k.text);
+        // A narrow window has only room for the angles.
+        if width > 220.0 {
+            p.text(cell.left_center() + vec2(40.0, 0.0), Align2::LEFT_CENTER, tr(name(a)), regular(12.5), k.muted);
         }
         for (j, s) in sticks.iter().rev().enumerate() {
             let right = pos2(cell.right() - j as f32 * 62.0, cell.center().y);
@@ -266,7 +289,7 @@ fn directions(ui: &mut Ui, sticks: &[(usize, &str, &StickTracker)]) {
                 Some(v) if v < 0.97 => k.error,
                 Some(_) => k.accent_hi,
             };
-            p.text(right, Align2::RIGHT_CENTER, text, semibold(13.0), color);
+            p.text(right, Align2::RIGHT_CENTER, tr(text), semibold(13.0), color);
         }
     }
 }

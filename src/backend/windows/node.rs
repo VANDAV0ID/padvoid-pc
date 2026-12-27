@@ -1,5 +1,6 @@
 //! Device-tree helpers on top of the Configuration Manager API.
 
+use std::ffi::c_void;
 use std::ptr::{null, null_mut};
 use windows_sys::Win32::Devices::DeviceAndDriverInstallation::*;
 use windows_sys::Win32::Devices::Properties::*;
@@ -43,6 +44,32 @@ pub fn interfaces(class: &GUID) -> Vec<String> {
         }
     }
     Vec::new()
+}
+
+type Changed = Box<dyn Fn() + Send + Sync>;
+
+/// Windows calls this on one of its own threads, so it only passes the news on.
+unsafe extern "system" fn on_change(_: HCMNOTIFICATION, context: *const c_void, action: CM_NOTIFY_ACTION, _: *const CM_NOTIFY_EVENT_DATA, _: u32) -> u32 {
+    if matches!(action, CM_NOTIFY_ACTION_DEVICEINTERFACEARRIVAL | CM_NOTIFY_ACTION_DEVICEINTERFACEREMOVAL) {
+        // SAFETY: `watch` passes a box that is never freed.
+        let changed = unsafe { &*context.cast::<Changed>() };
+        changed();
+    }
+    0
+}
+
+/// Calls `changed` whenever a device of any kind comes or goes, until the program ends.
+pub fn watch(changed: Changed) {
+    // SAFETY: all zeros is valid for this plain C structure.
+    let mut filter: CM_NOTIFY_FILTER = unsafe { std::mem::zeroed() };
+    filter.cbSize = size_of::<CM_NOTIFY_FILTER>() as u32;
+    filter.Flags = CM_NOTIFY_FILTER_FLAG_ALL_INTERFACE_CLASSES;
+    filter.FilterType = CM_NOTIFY_FILTER_TYPE_DEVICEINTERFACE;
+    let context: &'static Changed = Box::leak(Box::new(changed));
+    let mut handle = null_mut();
+    // SAFETY: the filter outlives the call, and the context lives forever. Without the
+    // notification, the regular check still finds every change.
+    unsafe { CM_Register_Notification(&filter, std::ptr::from_ref(context).cast(), Some(on_change), &mut handle) };
 }
 
 /// The device instance ID that owns an interface path.

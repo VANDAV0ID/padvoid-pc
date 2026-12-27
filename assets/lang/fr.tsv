@@ -1,0 +1,798 @@
+# French. English, a tab, then the translation. {} stands for a number or a name.
+Settings	Paramètres
+Input viewer	Affichage des entrées
+Keyboard	Clavier
+Mouse	Souris
+Reaction test	Test de réaction
+Speedrunning	Speedrunning
+Mods	Mods
+Live	En direct
+Sticks	Sticks
+Latency	Latence
+Device	Appareil
+Looks	Apparence
+Special themes	Thèmes spéciaux
+Parts	Éléments
+Function	Fonctionnement
+Hotkeys	Raccourcis
+Online data	Données en ligne
+Feedback	Retours
+About	À propos
+Language	Langue
+Looking for controllers	Recherche de manettes
+1 controller connected	1 manette connectée
+{} controllers connected	{} manettes connectées
+Paired, not connected	Appairée, non connectée
+Paired controllers that are off	Manettes appairées qui sont éteintes
+Disabled	Désactivée
+Enable	Activer
+Disable {}?	Désactiver {} ?
+Cancel	Annuler
+Finish	Terminer
+Start	Démarrer
+Stop	Arrêter
+Reset	Réinitialiser
+Default	Par défaut
+None	Aucun
+Unknown	Inconnu
+Automatic	Automatique
+Automatic ({})	Automatique ({})
+Disconnect {} wireless	Déconnecter {} sans fil
+Copy details	Copier les détails
+Details copied.	Détails copiés.
+No controller is connected.	Aucune manette connectée.
+No wireless controller is connected.	Aucune manette sans fil connectée.
+Battery {}	Batterie {}
+Connection	Connexion
+Connected at	Connecté à
+Driver	Pilote
+Version	Version
+Type	Type
+Input method	Méthode d'entrée
+Kind	Catégorie
+Identity	Identité
+Manufacturer	Fabricant
+Serial number	Numéro de série
+Bluetooth address	Adresse Bluetooth
+Vendor ID	ID du fournisseur
+Product ID	ID du produit
+Device ID	ID de l'appareil
+Not reported	Non indiqué
+Not found	Introuvable
+Not measured	Non mesuré
+Not tested	Non testé
+Nothing yet	Rien pour l'instant
+No data	Pas de données
+Left	Gauche
+Right	Droite
+Up	Haut
+Down	Bas
+Up left	Haut gauche
+Up right	Haut droite
+Down left	Bas gauche
+Down right	Bas droite
+Left stick	Stick gauche
+Right stick	Stick droit
+Left trigger	Gâchette gauche
+Right trigger	Gâchette droite
+Right button	Bouton droit
+Middle	Milieu
+Back	Arrière
+Forward	Avant
+Wheel	Molette
+Buttons	Boutons
+Triggers	Gâchettes
+Gate	Cadre
+Gate: {}	Cadre : {}
+Deadzone	Zone morte
+Deadzone: {}	Zone morte : {}
+Angle	Angle
+Tilt	Inclinaison
+Average tilt	Inclinaison moyenne
+Pressed	Appuyé
+Presses	Appuis
+{} presses	{} appuis
+1 press	1 appui
+held	maintenu
+Last held for	Dernier maintien
+Last held for {}	Dernier maintien {}
+best {}	record {}
+best {}/s	record {}/s
+{} per minute	{} par minute
+{} per second	{} par seconde
+Per minute	Par minute
+Per second	Par seconde
+Clicks per second	Clics par seconde
+Inputs per minute	Entrées par minute
+inputs per minute	entrées par minute
+Press a button	Appuie sur un bouton
+Last button	Dernier bouton
+Set buttons	Définir les boutons
+Usual buttons	Boutons habituels
+Press {} on your controller ({} of {})	Appuie sur {} sur ta manette ({} sur {})
+Controller picture	Image de la manette
+Layout: {}	Disposition : {}
+Vibration	Vibration
+Vibrate	Vibrer
+Strong motor, left	Moteur fort, gauche
+Weak motor, right	Moteur faible, droite
+Brightness	Luminosité
+Lights	Lumières
+Gyroscope	Gyroscope
+Pitch	Tangage
+Yaw	Lacet
+Roll	Roulis
+Recenter	Recentrer
+Correct drift	Corriger la dérive
+Drift at rest	Dérive au repos
+Noise at rest	Bruit au repos
+Polling rate	Fréquence d'interrogation
+Average	Moyenne
+Average over	Moyenne sur
+Fastest	Le plus rapide
+Slowest	Le plus lent
+Shortest	Le plus court
+Longest	Le plus long
+Jitter	Jitter
+Since reset	Depuis la remise à zéro
+Resolution	Résolution
+Resolution in bits	Résolution en bits
+Data rate	Débit
+Interval	Intervalle
+Time between reports	Temps entre les rapports
+Average of {} s of input	Moyenne sur {} s d'entrées
+Move a stick to measure	Bouge un stick pour mesurer
+Move slowly	Bouge lentement
+{}% done	{}% fait
+Supply voltage	Tension d'alimentation
+Signal voltages	Tensions du signal
+Stick values	Valeurs des sticks
+Movement at rest	Mouvement au repos
+Estimate	Estimation
+1 thing to look at	1 point à regarder
+{} things to look at	{} points à regarder
+Ring test	Test de l'anneau
+Snapback viewer	Affichage du snapback
+Drift	Dérive
+Center error	Erreur au centre
+Circle error	Erreur du cercle
+Average reach	Portée moyenne
+Longest reach	Portée maximale
+Shortest reach	Portée minimale
+Furthest tilt by direction	Inclinaison maximale par direction
+Furthest left	Maximum à gauche
+Furthest right	Maximum à droite
+Furthest up	Maximum en haut
+Furthest down	Maximum en bas
+Edge rolled	Bord parcouru
+Center skip	Saut au centre
+Snapping	Accrochage aux axes
+Asymmetry	Asymétrie
+Even in all directions	Égal dans toutes les directions
+Uneven by	Inégal de
+Middle of the ring, X and Y	Milieu de l'anneau, X et Y
+Left-right against up-down	Gauche-droite contre haut-bas
+Diagonals against straight	Diagonales contre droites
+Turning left against right	Rotation à gauche contre à droite
+Rounds differ by	Les tours diffèrent de
+Deepest dip	Creux le plus profond
+Roll along the ring, {}% done	Tourne le long de l'anneau, {}% fait
+Waiting for a release	En attente d'un relâchement
+Push the stick to its edge and let it snap back.	Pousse le stick au bord et laisse-le revenir.
+Largest swing after	Plus grande oscillation après
+Still after	Immobile après
+Not turned yet	Pas encore tourné
+Not finished	Pas terminé
+Roll it first	Tourne-le d'abord
+Roll it, {}	Tourne-le, {}
+{} rounds	{} tours
+{} times	{} fois
+Measured now	Mesuré maintenant
+Measured in the lab	Mesuré en laboratoire
+Camera test	Test avec caméra
+Compare two controllers	Comparer deux manettes
+PadVoid display delay	Délai d'affichage de PadVoid
+Wait for the next report	Attente du prochain rapport
+Flick a stick	Donne un coup de stick
+Press both	Appuie sur les deux
+Start over	Recommencer
+No clear difference	Pas de différence nette
+Usual time	Temps habituel
+Clean. No game notices this.	Propre. Aucun jeu ne le remarque.
+Strong. Games see a short tilt to the other side.	Fort. Les jeux voient une brève inclinaison de l'autre côté.
+USB port	Port USB
+Compare ports	Comparer les ports
+Port	Port
+Plugged into	Branché sur
+On the same hub	Sur le même hub
+Hubs in between	Hubs entre les deux
+Power it may use	Courant autorisé
+Connected through a hub	Connecté via un hub
+None found	Aucun trouvé
+This port is a good choice	Ce port est un bon choix
+Look up online	Chercher en ligne
+What is sent	Ce qui est envoyé
+Low polling rate	Fréquence d'interrogation basse
+Uneven gaps	Écarts irréguliers
+The connection was lost several times	La connexion a été perdue plusieurs fois
+Highest polling rate	Fréquence d'interrogation maximale
+Asks for {} Hz	Demande {} Hz
+Port {}	Port {}
+{} on the PC	{} sur le PC
+{} (no own power)	{} (sans alimentation propre)
+Keys	Touches
+Speed & latency	Vitesse et latence
+Hall effect	Effet Hall
+Gaming	Jeu
+Guide	Guide
+Keys tested	Touches testées
+Down now	Enfoncées maintenant
+Most at once	Maximum à la fois
+Latest keys	Dernières touches
+Press a key	Appuie sur une touche
+Press every key once. Each one that arrives gets a color.	Appuie une fois sur chaque touche. Celles qui arrivent prennent une couleur.
+Press some keys. PadVoid reads them only while this page is open and the window is in front. Nothing is saved.	Appuie sur quelques touches. PadVoid ne les lit que lorsque cette page est ouverte et la fenêtre au premier plan. Rien n'est enregistré.
+Key travel	Course de la touche
+Actuation point	Point d'activation
+Rapid trigger	Rapid trigger
+Deepest	Le plus profond
+Travel and calibration	Course et calibrage
+Press a key slowly	Appuie lentement sur une touche
+Double presses	Doubles appuis
+Opposite directions (SOCD)	Directions opposées (SOCD)
+Counter-strafing	Counter-strafing
+Buttons & wheel	Boutons et molette
+Movement	Mouvement
+Click & aim	Clic et visée
+DPI & sensitivity	DPI et sensibilité
+Move the mouse	Bouge la souris
+Double clicks	Doubles clics
+Clicks	Clics
+Click speed	Vitesse de clic
+Click to start	Clique pour commencer
+Click here	Clique ici
+Click here as fast as you can	Clique ici aussi vite que possible
+Click to try again	Clique pour réessayer
+Your best	Ton record
+Best	Record
+Best: {}	Record : {}
+Best round	Meilleure manche
+Best average	Meilleure moyenne
+Best second	Meilleure seconde
+Target {} of {}, {} missed	Cible {} sur {}, {} ratées
+Hold the left button here	Maintiens le bouton gauche ici
+Distance	Distance
+Distance for a full turn	Distance pour un tour complet
+Your game	Ton jeu
+Sensitivity	Sensibilité
+Sizes	Tailles
+Pointer jumps	Sauts du pointeur
+Angle snapping	Correction d'angle
+Smoothing	Lissage
+Path of the last seconds	Tracé des dernières secondes
+Movement of the last 3 seconds	Mouvement des 3 dernières secondes
+Hands off	Lâche tout
+Watching	Observation
+Perfectly still	Parfaitement immobile
+Probably on	Probablement activé
+Measure the real DPI	Mesurer le vrai DPI
+DPI in your software	DPI dans ton logiciel
+Lift-off distance	Hauteur de décollage
+Any button	N'importe quel bouton
+Average {}	Moyenne {}
+Your last runs: {}	Tes dernières séries : {}
+Too early	Trop tôt
+Get ready	Prépare-toi
+Your turn	À toi
+Press any button as soon as the light comes on.	Appuie sur un bouton dès que la lumière s'allume.
+Press the button that is shown as soon as it appears. A wrong one does not count.	Appuie sur le bouton affiché dès qu'il apparaît. Un mauvais bouton ne compte pas.
+Practice	Entraînement
+Measurements	Mesures
+Frame data	Données de frames
+Character	Personnage
+Success	Réussi
+Perfect	Parfait
+Good	Bien
+{} early	{} trop tôt
+{} late	{} trop tard
+Missed	Raté
+Wrong button	Mauvais bouton
+Wrong direction	Mauvaise direction
+Search all characters	Chercher dans tous les personnages
+Getting started	Pour commencer
+Exact times	Temps exacts
+Glossary	Glossaire
+Tools	Outils
+Before a run: {} of {}	Avant un run : {} sur {}
+How PadVoid helps	Comment PadVoid aide
+Clear the list	Vider la liste
+{} words	{} mots
+Frames and time	Frames et temps
+Frames per second	Frames par seconde
+Milliseconds	Millisecondes
+Frames	Frames
+Measure a run from its video	Mesurer un run depuis sa vidéo
+Controllers and rules	Manettes et règles
+Check the sticks	Vérifier les sticks
+Measure the delay	Mesurer le délai
+Count your mashing	Compter ton mashing
+Sources:	Sources :
+Controller mods	Mods de manette
+All mods	Tous les mods
+Where to get them	Où les trouver
+Before you start	Avant de commencer
+Before and after	Avant et après
+Every controller	Toutes les manettes
+Everything	Tout
+Shell and grip	Coque et prise en main
+Boards and power	Cartes et alimentation
+Weight and vibration	Poids et vibration
+Arcade and box	Arcade et box
+No tools	Sans outils
+Screwdriver	Tournevis
+Steady hands	Main sûre
+Soldering	Soudure
+Test the sticks	Tester les sticks
+Test shield drops	Tester les shield drops
+Test it live	Tester en direct
+Test the delay	Tester le délai
+Look at the device	Voir l'appareil
+Good questions for a seller	Bonnes questions au vendeur
+In tournaments	En tournoi
+Save as before	Enregistrer comme avant
+Forget	Oublier
+Nothing saved yet	Rien d'enregistré
+Saved on {}	Enregistré le {}
+Before	Avant
+Now	Maintenant
+Difference	Différence
+The same	Pareil
+Better by {}	Mieux de {}
+Worse by {}	Moins bien de {}
+{}: off center after release	{} : décentré au relâchement
+{}: way to the edge	{} : course jusqu'au bord
+{}: uneven circle	{} : cercle irrégulier
+{}: snapback	{} : snapback
+{}: furthest value	{} : valeur maximale
+Search, for example drift or soldering	Cherche, par exemple drift ou soldering
+Nothing found. Try another word or another controller.	Rien trouvé. Essaie un autre mot ou une autre manette.
+Hall effect sticks	Sticks à effet Hall
+TMR sticks	Sticks TMR
+Stick calibration	Calibrage des sticks
+Notches	Encoches
+Snapback module	Module de snapback
+New stick box	Nouveau boîtier de stick
+Other stick caps	Autres têtes de stick
+Tension rings	Anneaux de tension
+Smooth gate	Cadre lisse
+Eight-sided gate	Cadre octogonal
+New N64 stick	Nouveau stick N64
+Mouse click buttons	Boutons à clic de souris
+Tactile Z button	Bouton Z tactile
+Recessed buttons	Boutons abaissés
+Clicky button kits	Kits de boutons cliquants
+Back buttons	Boutons arrière
+D-pad tape	Ruban sur la croix
+Another D-pad	Une autre croix
+Fresh rubber pads	Caoutchoucs neufs
+Other key switches	Autres switches
+Trigger plugs	Cales de gâchette
+Trigger springs	Ressorts de gâchette
+Clicky triggers	Gâchettes cliquantes
+Trigger stops	Butées de gâchette
+Trigger extenders	Extensions de gâchette
+New shell	Nouvelle coque
+Paint and dye	Peinture et teinture
+Grips	Grips
+Accessibility parts	Pièces d'accessibilité
+PhobGCC board	Carte PhobGCC
+Wireless kits	Kits sans fil
+Open arcade board	Carte arcade ouverte
+USB-C port	Port USB-C
+Another cable	Un autre câble
+Larger battery	Batterie plus grande
+Vibration motors out	Moteurs de vibration retirés
+Main color	Couleur principale
+Accent color	Couleur d'accent
+Colors	Couleurs
+Color themes	Thèmes de couleur
+My own colors	Mes propres couleurs
+RGB color cycle	Cycle de couleurs RGB
+Shape and effects	Forme et effets
+Corner radius	Rayon des coins
+Size of everything	Taille générale
+Stick circle size	Taille du cercle du stick
+Line width	Épaisseur des lignes
+Stick trail	Traînée du stick
+Stick outline	Contour du stick
+Glow around stick lines	Lueur autour des lignes du stick
+Drawn controller	Manette dessinée
+Own controller color	Couleur propre à la manette
+Original button colors	Couleurs d'origine des boutons
+Decorations	Décorations
+Show decorations	Afficher les décorations
+Follow the calendar	Suivre le calendrier
+Amount	Quantité
+Seasons	Saisons
+Holidays	Fêtes
+Games	Jeux
+Movies	Films
+Countries	Pays
+Memes	Memes
+Humor	Humour
+Remarks and odd units	Remarques et unités bizarres
+Norwegian humor	Humour norvégien
+Today: {}	Aujourd'hui : {}
+Notifications and updates are off	Notifications et mises à jour désactivées
+Remarks about odd results	Remarques sur les résultats inhabituels
+Keep above other windows	Garder au-dessus des autres fenêtres
+Keep PadVoid above other windows	Garder PadVoid au-dessus des autres fenêtres
+Use hotkeys	Utiliser les raccourcis
+Combinations	Combinaisons
+Controller combinations	Combinaisons de manette
+Show or hide PadVoid	Afficher ou masquer PadVoid
+Open or close the input viewer	Ouvrir ou fermer l'affichage des entrées
+Open input viewer	Ouvrir l'affichage des entrées
+Select the next controller	Choisir la manette suivante
+Disconnect all wireless controllers	Déconnecter toutes les manettes sans fil
+Disconnect the selected controller	Déconnecter la manette choisie
+Reset readings	Remettre les mesures à zéro
+Window for OBS	Fenêtre pour OBS
+Background	Arrière-plan
+Green	Vert
+Blue	Bleu
+Magenta	Magenta
+Red	Rouge
+Hue	Teinte
+Saturation	Saturation
+Window	Fenêtre
+Title bar	Barre de titre
+Settings file	Fichier de paramètres
+Downloaded data	Données téléchargées
+Smash page	Page Smash
+Live tab	Onglet En direct
+Sticks tab	Onglet Sticks
+Latency tab	Onglet Latence
+Device tab	Onglet Appareil
+Other tabs and lists	Autres onglets et listes
+Good to include	Bon à joindre
+Made by VANDAV0ID and Claude	Créé par VANDAV0ID et Claude
+Copy Discord name	Copier le nom Discord
+Open gamepadla.com	Ouvrir gamepadla.com
+Open gamepadcontroller.com	Ouvrir gamepadcontroller.com
+Update number every	Actualiser le nombre toutes les
+Hold for	Maintenir pendant
+Inner deadzone	Zone morte intérieure
+last 1	dernier 1
+Move	Attaque
+Force	Force
+Travel	Course
+How it works	Comment ça marche
+How a switch feels	Sensation d'un switch
+Layout	Disposition
+Movement tech	Techniques de mouvement
+Grabs	Saisies
+Aerials	Attaques aériennes
+Dodges	Esquives
+Specials	Attaques spéciales
+Ground attacks	Attaques au sol
+Your choice	Ton choix
+Safe	Sûr
+Total	Total
+Spread	Dispersion
+Controller	Manette
+Circle	Cercle
+Square	Carré
+Stick	Stick
+Comparison	Comparaison
+Stick zones	Zones du stick
+Steps	Étapes
+Global hotkeys	Raccourcis globaux
+Good to know	Bon à savoir
+If something is wrong	Si quelque chose ne va pas
+What it shows	Ce qu'il montre
+Connector	Connecteur
+Wireless receiver	Récepteur sans fil
+Debounce time	Temps d'anti-rebond
+Scan rate	Fréquence de balayage
+Fastest repeat	Répétition la plus rapide
+Held for	Maintenu
+Lets go after	Relâche après
+English is the default. Choose another language here, and everything changes at once.	L'anglais est la langue par défaut. Choisis-en une autre ici et tout change aussitôt.
+Longer explanations, game terms and jokes can stay in English.	Les longues explications, les termes de jeu et les blagues peuvent rester en anglais.
+Disconnect	Déconnecter
+Disable	Désactiver
+Switch off	Éteindre
+Read	Lire
+Signal X	Signal X
+Signal Y	Signal Y
+furthest {}	maximum {}
+Adapter port {}	Port de l'adaptateur {}
+Not reached yet	Pas encore atteint
+Functions to test on this controller	Fonctions à tester sur cette manette
+Centered	Centré
+Press it	Appuie dessus
+Both pressed	Les deux appuyés
+No motors	Pas de moteurs
+Movement detected	Mouvement détecté
+Turn the controller	Tourne la manette
+Skip	Passer
+Reset all settings	Réinitialiser tous les paramètres
+Restore default looks	Rétablir l'apparence par défaut
+Restore default hotkeys	Rétablir les raccourcis par défaut
+Press the keys	Appuie sur les touches
+Hold two or more buttons	Maintiens au moins deux boutons
+Use my own colors	Utiliser mes propres couleurs
+A special theme is on	Un thème spécial est actif
+{} covers the colors below.	{} recouvre les couleurs ci-dessous.
+Slower than it could be	Plus lent que possible
+Reports arrive unevenly	Les rapports arrivent irrégulièrement
+The connection was lost once	La connexion a été perdue une fois
+The battery is nearly empty	La batterie est presque vide
+{} pressed twice by itself, {} times	{} a appuyé deux fois tout seul, {} fois
+{} has been down for a long time	{} est enfoncé depuis longtemps
+If nobody holds it, the button is stuck.	Si personne ne le tient, le bouton est coincé.
+No ring noticed	Aucun anneau détecté
+The ring is very tight	L'anneau est très serré
+Roll both ways	Tourne dans les deux sens
+Roll 3 rounds	Fais 3 tours
+Press every button	Appuie sur chaque bouton
+Press and let go	Appuie et relâche
+No key depth yet	Pas encore de profondeur de touche
+Move a stick	Bouge un stick
+Stick delay	Délai du stick
+Button delay	Délai du bouton
+Push both	Pousse les deux
+Press now	Appuie maintenant
+Wait for the flash	Attends le flash
+Click Start.	Clique sur Démarrer.
+This round starts again.	Cette manche recommence.
+Too late	Trop tard
+Wrong way	Mauvais sens
+Your average	Ta moyenne
+New best average	Nouvelle meilleure moyenne
+You win	Tu as gagné
+You lose	Tu as perdu
+{} in a row	{} d'affilée
+Your curve	Ta courbe
+No button	Aucun bouton
+No direction	Aucune direction
+Too much	Trop
+Good timing	Bon timing
+Left and right	Gauche et droite
+Up and down	Haut et bas
+Draw fast circles	Dessine des cercles rapides
+Buttons and wells	Boutons et creux
+Filled body	Corps rempli
+Lines and symbols	Lignes et symboles
+Layout and window	Disposition et fenêtre
+Measure first	Mesure d'abord
+Words worth knowing	Mots utiles
+World record	Record du monde
+Look up again	Chercher à nouveau
+Read on Wikipedia	Lire sur Wikipédia
+Works with {}.	Fonctionne avec {}.
+Tested with {}	Testé avec {}
+Held for {} ms	Maintenu {} ms
+{} ms later	{} ms plus tard
+{} of the last {}	{} sur les {} derniers
+{} units	{} unités
+{} steps	{} pas
+Shield, stick left or right	Bouclier, stick à gauche ou à droite
+Curve down the gate	Courbe vers le bas le long du cadre
+left	gauche
+right	droite
+Slippi mode	Mode Slippi
+The {} stick rests at {}	Stick ({}) : au repos il indique {}
+The {} stick only reaches {}	Stick ({}) : n'atteint que {}
+The {} trigger rests at {}	Gâchette ({}) : au repos elle indique {}
+The {} trigger stops at {}	Gâchette ({}) : s'arrête à {}
+The {} stick swings back by {}	Stick ({}) : rebond de {}
+The circle sits {} too far {}	Le cercle est décalé de {} vers : {}
+A dip of {} near {}°	Un creux de {} près de {}°
+A bump of {} near {}°	Une bosse de {} près de {}°
+Diagonals read {} further	Les diagonales indiquent {} de plus
+Diagonals read {} shorter	Les diagonales indiquent {} de moins
+The wheel jumped back {} times	La molette a sauté en arrière {} fois
+The mouse seems to straighten lines	La souris semble redresser les lignes
+up	haut
+down	bas
+{} at {}°	{}, {}°
+{} and {}	{} / {}
+{} to {} ms over {}	{} à {} ms sur {}
+You	Toi
+points	points
+Speedrunning Tech	Techniques de speedrun
+KBM viewer	Vue clavier et souris
+Open KBM viewer	Ouvrir la vue clavier et souris
+Open or close the KBM viewer	Ouvrir ou fermer la vue clavier et souris
+Keyboard and mouse for OBS	Clavier et souris pour OBS
+Keys, mouse and window	Touches, souris et fenêtre
+Keys and buttons	Touches et boutons
+Mouse to the left of the keys	Souris à gauche des touches
+Movement of the mouse	Mouvement de la souris
+Off leaves only the values, which then fill the window.	Désactivé, il ne reste que les valeurs, qui remplissent la fenêtre.
+Turning controller	Manette qui tourne
+For controllers that send motion data.	Pour les manettes qui envoient des données de mouvement.
+Gyro tab	Onglet gyroscope
+No motion data	Pas de données de mouvement
+Position	Position
+Speed of turning	Vitesse de rotation
+Quality	Qualité
+Spirit level	Niveau à bulle
+Full turn test	Test du tour complet
+Aiming with the gyro	Viser avec le gyroscope
+Center the pointer	Centrer le pointeur
+Fastest turn	Rotation la plus rapide
+Strongest shake	Secousse la plus forte
+By topic	Par thème
+Easiest first	Les plus faciles d'abord
+Hardest first	Les plus difficiles d'abord
+Quickest first	Les plus rapides d'abord
+Very easy	Très facile
+Easy	Facile
+Medium	Moyen
+Hard	Difficile
+For experts	Pour experts
+Without soldering	Sans soudure
+A day	Une journée
+What makes Brawl special	Ce que Brawl a de spécial
+What makes Smash 4 special	Ce que Smash 4 a de spécial
+What makes Ultimate special	Ce qu'Ultimate a de spécial
+No controller	Aucune manette
+Two walls	Deux murs
+Full tilt counts as	L'inclinaison maximale vaut
+Speed	Vitesse
+Height	Hauteur
+Highest speed	Vitesse maximale
+Presses of A per second	Appuis sur A par seconde
+Jumps in a row	Sauts d'affilée
+Last chain	Dernière série
+The first frame that works	La première frame qui marche
+Later frames that work	Les frames suivantes qui marchent
+Center	Centre
+Full speed	Pleine vitesse
+Full tilt	Inclinaison maximale
+Your last tries	Tes derniers essais
+{} of {}, {} perfect, best streak {}	{} sur {}, {} parfaits, meilleure série {}
+Long jump	Saut en longueur
+Slide kick	Coup de pied glissé
+Wall kick	Saut mural
+Double jump	Double saut
+Triple jump	Triple saut
+Running	Court
+Standing	Debout
+Landing	Atterrissage
+On the ground	Au sol
+1 frame	1 frame
+{} frames	{} frames
+{} after landing.	{} après l'atterrissage.
+{} after the jump.	{} après le saut.
+{} too late.	{} trop tard.
+ESS position	Position ESS
+Link walks	Link marche
+Held now	Tenu maintenant
+The last four seconds	Les quatre dernières secondes
+Soft drift	Dérapage doux
+Soft	Doux
+Kart	Kart
+Bike	Moto
+Blue sparks	Étincelles bleues
+Orange sparks	Étincelles orange
+Until the next sparks	Jusqu'aux prochaines étincelles
+Let go now	Relâche maintenant
+Length of the drift	Durée du dérapage
+In the soft range	Dans la zone douce
+At full charge	À pleine charge
+The line of your drift	La ligne de ton dérapage
+This drift	Ce dérapage
+Charge	Charge
+What is known	Ce que l'on sait
+Decompiled source code	Code source décompilé
+{} ±{} frames	{} ±{} frames
+Just play. Every trick that PadVoid recognizes appears here by itself.	Joue, tout simplement. Chaque technique reconnue par PadVoid apparaît ici toute seule.
+Nobody has published this value. Change it to what works for you in the game.	Personne n'a publié cette valeur. Règle-la sur ce qui marche pour toi dans le jeu.
+exactly 1 frame	exactement 1 frame
+now	maintenant
+{} of {}	{} sur {}
+Run away from the stairs	Courir loin de l'escalier
+A one frame later	A une frame plus tard
+Pull the stick back	Tirer le stick en arrière
+Keep Z down and mash A	Garder Z et marteler A
+Through the door	Par la porte
+Run at full speed	Courir à pleine vitesse
+Jump and keep A down	Sauter et garder A
+Land and keep running	Atterrir et continuer à courir
+Ease the stick	Relâcher un peu le stick
+Run at the wall	Courir vers le mur
+Fly into the wall	Voler contre le mur
+A on the next frame	A à la frame suivante
+Run away from the ledge	Courir loin du rebord
+Flick the stick back	Basculer le stick en arrière
+Land on the ledge	Atterrir sur le rebord
+BLJ on stairs	BLJ sur l'escalier
+First-frame wall kick	Saut mural à la première frame
+Free run	Course libre
+Side flip	Salto latéral
+Every landing	Chaque atterrissage
+Your last attempt in frames	Votre dernier essai en frames
+Last time at the door	Dernière fois à la porte
+Highest climb	Plus haute montée
+Ledges reached	Rebords atteints
+First frames in a row	Premières frames d'affilée
+{}, best {}	{}, record {}
+Your stick, as the game reads it	Votre stick, tel que le jeu le lit
+What each step of the stick does	L'effet de chaque cran du stick
+Step	Cran
+Charge per frame	Charge par frame
+Turn	Virage
+What the series does	Ce que fait la série
+Game	Jeu
+Mini-turbos at	Mini-turbos à
+Holding the soft drift	Tenir le dérapage doux
+Tilt to the side	Inclinaison sur le côté
+Angle from straight up, at the edge	Angle depuis le haut, au bord
+Fastest blue sparks	Étincelles bleues les plus rapides
+Fastest orange sparks	Étincelles orange les plus rapides
+Is it measured?	Est-ce mesuré ?
+No, an estimate	Non, c'est une estimation
+by vehicle	selon le véhicule
+not published	non publié
+same for all	pareil pour tous
+{} to {}, by the tilt	{} à {}, selon l'inclinaison
+Harder than needed	Plus que nécessaire
+Charges slowly	Charge lentement
+Drift to the right	Dérapage à droite
+Drift to the left	Dérapage à gauche
+No drift	Pas de dérapage
+Angle from up or down	Angle avec la verticale
+Compact: outline pad	Compact : manette en contour
+Compact: solid pad	Compact : manette pleine
+Compact: arrows and letters	Compact : flèches et lettres
+Compact: GameCube, one row	Compact : GameCube, une ligne
+Compact: GameCube, block	Compact : GameCube, bloc
+Compact: N64, wide	Compact : N64, large
+Compact: N64, block	Compact : N64, bloc
+Compact: N64, one row	Compact : N64, une ligne
+Compact: NES in lines	Compact : NES en traits
+Compact: SNES in lines	Compact : SNES en traits
+Compact: N64 in lines	Compact : N64 en traits
+Compact: GameCube in lines	Compact : GameCube en traits
+Compact: Classic Controller in lines	Compact : Classic Controller en traits
+Dark buttons in compact layouts	Boutons sombres dans les dispositions compactes
+Easier to see on a bright game. Off lets the game show through.	Plus lisible sur un jeu clair. Désactivé, le jeu se voit à travers.
+Always on in compact layouts. Colors that OBS would remove become paler.	Toujours actif dans les dispositions compactes. Les couleurs qu'OBS retirerait pâlissent.
+Updates	Mises à jour
+No check yet	Pas encore vérifié
+Looking for a new version	Recherche d'une nouvelle version
+PadVoid was updated to {}	PadVoid a été mis à jour vers {}
+PadVoid is up to date	PadVoid est à jour
+PadVoid {} is available	PadVoid {} est disponible
+PadVoid {} is ready	PadVoid {} est prêt
+PadVoid {} is here	PadVoid {} est là
+Downloading PadVoid {}: {}%	Téléchargement de PadVoid {} : {} %
+It was downloaded and checked, and starts the next time you open PadVoid.	La version est téléchargée et vérifiée, et démarrera à la prochaine ouverture de PadVoid.
+The update did not work this time	La mise à jour n'a pas marché cette fois
+Restart and update	Redémarrer et mettre à jour
+Update now	Mettre à jour
+Check now	Vérifier
+What is new	Nouveautés
+Look for new versions	Chercher les nouvelles versions
+PadVoid asks GitHub when it starts, at most every six hours.	PadVoid interroge GitHub au démarrage, au plus toutes les six heures.
+Install them automatically	Les installer automatiquement
+PadVoid downloads a new version, checks it and uses it from the next start on. Your settings stay as they are.	PadVoid télécharge la nouvelle version, la vérifie et l'utilise dès le prochain démarrage. Vos réglages restent tels quels.
+On this system, PadVoid only tells you about a new version.	Sur ce système, PadVoid vous signale seulement une nouvelle version.
+GitHub sees the same two things when PadVoid looks for a new version. You can turn that off under About.	GitHub voit les deux mêmes choses quand PadVoid cherche une nouvelle version. Cela se désactive sous À propos.
+no internet connection	pas de connexion à Internet
+the server refused the request	le serveur a refusé la demande
+the server took too long to answer	le serveur a mis trop de temps à répondre
+GitHub sent something unexpected	GitHub a envoyé quelque chose d'inattendu
+the newest release has no usable version number	la dernière version n'a pas de numéro utilisable
+there is no program file for this PC	il n'y a pas de fichier de programme pour ce PC
+there is no folder for it	il n'y a pas de dossier pour cela
+Windows does not let PadVoid change its own folder	Windows ne laisse pas PadVoid modifier son propre dossier
+the download is not complete	le téléchargement n'est pas complet
+the download does not match its checksum	le téléchargement ne correspond pas à sa somme de contrôle
+the new version does not start on this PC	la nouvelle version ne démarre pas sur ce PC
+the old versions could not be removed	les anciennes versions n'ont pas pu être supprimées
+{} or {}	{} ou {}

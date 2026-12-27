@@ -6,7 +6,7 @@
 use padvoid_pc::backend::{self, Backend};
 use padvoid_pc::hub::{Hub, refresh};
 use padvoid_pc::model::format_bt_address;
-use padvoid_pc::ui::{self, Page, Section, Start, Tab};
+use padvoid_pc::ui::{self, KeysView, ModsView, MouseView, Page, RunView, Section, SmashView, Start, Tab};
 use padvoid_pc::usb;
 use std::fmt::Write;
 use std::sync::Arc;
@@ -18,7 +18,13 @@ const HELP: &str = "PadVoid, a controller tester and device manager
   padvoid-pc --list [FILE]   list controllers as text, or write the list to FILE
   padvoid-pc --demo          open the window with simulated controllers
   padvoid-pc --viewer        open only the input viewer for OBS
-  padvoid-pc --tab NAME      start on live, sticks, smash, latency, device, reaction, settings or feedback
+  padvoid-pc --kbm-viewer    open only the viewer for keyboard and mouse
+  padvoid-pc --version       print the version
+  padvoid-pc --tab NAME      start on live, gyro, sticks, smash, practice, frames, latency, device, reaction,
+                             speedrun, times, glossary, tech, mario64, speedkick, wall-kick, side-flip,
+                             free-run, ocarina, kart, kart-world, lego, keyboard, key-speed, hall,
+                             key-gaming, key-usb, mouse, mouse-move, mouse-tests, sensitivity,
+                             mouse-usb, settings or feedback
 ";
 
 fn list(backend: &dyn Backend) -> String {
@@ -84,6 +90,10 @@ fn main() {
         print!("{HELP}");
         return;
     }
+    if after("--version").is_some() {
+        println!("PadVoid {}", env!("CARGO_PKG_VERSION"));
+        return;
+    }
     let demo = after("--demo").is_some();
     let backend: Arc<dyn Backend> = if demo { Arc::new(backend::demo::DemoBackend) } else { backend::native() };
     if let Some(file) = after("--list") {
@@ -105,22 +115,69 @@ fn main() {
     let start = Start {
         tab: match name {
             "sticks" => Tab::Sticks,
-            "smash" => Tab::Smash,
+            "gyro" => Tab::Gyro,
             "latency" => Tab::Latency,
             "device" => Tab::Device,
             _ => Tab::Live,
         },
         page: match name {
             "reaction" => Page::Reaction,
+            "smash" | "practice" | "frames" => Page::Smash,
+            "keyboard" | "key-speed" | "hall" | "key-gaming" | "key-usb" | "key-guide" => Page::Keyboard,
+            "mouse" | "mouse-move" | "mouse-tests" | "sensitivity" | "mouse-usb" | "mouse-guide" => Page::Mouse,
+            "tech" | "mario64" | "speedkick" | "wall-kick" | "side-flip" | "free-run" | "ocarina" | "kart" | "kart-world" | "lego" => Page::Speedtech,
+            "speedrun" | "times" | "glossary" | "tools" => Page::Speedrun,
+            "mods" | "mod-shops" | "mod-steps" | "before-after" => Page::Mods,
             "settings" => Page::Settings,
             _ if Section::ALL.iter().any(section) => Page::Settings,
             _ => Page::Controller,
         },
+        smash: match name {
+            "practice" => SmashView::Practice,
+            "frames" => SmashView::Frames,
+            _ => SmashView::Measure,
+        },
+        keys: match name {
+            "key-speed" => KeysView::Speed,
+            "hall" => KeysView::Hall,
+            "key-gaming" => KeysView::Gaming,
+            "key-usb" => KeysView::Port,
+            "key-guide" => KeysView::Guide,
+            _ => KeysView::Keys,
+        },
+        mouse: match name {
+            "mouse-move" => MouseView::Movement,
+            "mouse-tests" => MouseView::Tests,
+            "sensitivity" => MouseView::Sensitivity,
+            "mouse-usb" => MouseView::Port,
+            "mouse-guide" => MouseView::Guide,
+            _ => MouseView::Buttons,
+        },
+        run: match name {
+            "times" => RunView::Times,
+            "glossary" => RunView::Words,
+            "tools" => RunView::Tools,
+            _ => RunView::Start,
+        },
+        mods: match name {
+            "mod-shops" => ModsView::Shops,
+            "mod-steps" => ModsView::Steps,
+            "before-after" => ModsView::Compare,
+            _ => ModsView::All,
+        },
+        tech: ui::speedtech_page::Choice::named(name),
         section: Section::ALL.iter().find(|s| section(s)).map_or(Section::Looks, |s| s.0),
     };
-    let result = if after("--viewer").is_some() { ui::viewer::run(backend) } else { ui::run(backend, start, demo) };
+    let result = if after("--viewer").is_some() {
+        ui::viewer::run(backend)
+    } else if after("--kbm-viewer").is_some() {
+        ui::key_viewer::run(backend)
+    } else {
+        ui::run(backend, start, demo)
+    };
     if let Err(e) = result {
         eprintln!("Could not open the window: {e}");
         std::process::exit(1);
     }
+    padvoid_pc::update::again();
 }

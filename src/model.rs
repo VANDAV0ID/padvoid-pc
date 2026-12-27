@@ -25,6 +25,7 @@ pub mod btn {
     pub const FN_RIGHT: u8 = 20;
     pub const PADDLE_LEFT: u8 = 21;
     pub const PADDLE_RIGHT: u8 = 22;
+    pub const CAPTURE: u8 = 23;
     /// First of the numbered buttons on generic devices ("Button 1").
     pub const NUMBERED: u8 = 24;
     pub const COUNT: u8 = 128;
@@ -48,6 +49,8 @@ pub enum Family {
     Stadia,
     AnalogKeyboard,
     GameCube,
+    /// A GameCube controller with its own electronics by Hand Held Legend.
+    GcUltimate,
     /// A box controller for Smash that runs open firmware.
     BoxController,
     XInputCompatible,
@@ -73,6 +76,7 @@ impl Family {
             Family::Stadia => "Stadia controller",
             Family::AnalogKeyboard => "Analog keyboard with gamepad output",
             Family::GameCube => "Nintendo GameCube controller",
+            Family::GcUltimate => "GC Ultimate",
             Family::BoxController => "Box controller for Smash",
             Family::XInputCompatible => "Xbox-compatible controller",
             Family::Generic => "Generic game controller",
@@ -92,7 +96,7 @@ impl Family {
 
     /// Named after the buttons of a GameCube controller.
     pub fn has_gamecube_names(self) -> bool {
-        matches!(self, Family::GameCube | Family::BoxController)
+        matches!(self, Family::GameCube | Family::GcUltimate | Family::BoxController)
     }
 
     /// The name printed on the physical control for this kind of controller.
@@ -103,7 +107,12 @@ impl Family {
         let ps = self.is_playstation();
         let nin = self.is_nintendo();
         let cube = self.has_gamecube_names();
+        let ultimate = self == Family::GcUltimate;
         let s = match b {
+            btn::L1 if ultimate => "ZL",
+            btn::START if ultimate => "Plus",
+            btn::SELECT if ultimate => "Minus",
+            btn::MIC if ultimate => "Power",
             btn::R1 if cube => "Z",
             btn::L2 if cube => "L",
             btn::R2 if cube => "R",
@@ -158,6 +167,7 @@ impl Family {
             btn::RIGHT => "Right",
             btn::TOUCHPAD => "Touchpad",
             btn::MIC => "Mic",
+            btn::CAPTURE => "Capture",
             btn::FN_LEFT => "Fn left",
             btn::FN_RIGHT => "Fn right",
             btn::PADDLE_LEFT => "Back left",
@@ -186,6 +196,8 @@ pub enum InputApi {
 pub enum Protocol {
     DualSense,
     DualShock4,
+    /// The open format of the GC Ultimate and other controllers with HOJA firmware.
+    SInput,
 }
 
 impl InputApi {
@@ -194,6 +206,7 @@ impl InputApi {
             InputApi::XInput { slot } => format!("XInput, player {}", slot + 1),
             InputApi::HidNative { protocol: Protocol::DualSense } => "HID, DualSense protocol".into(),
             InputApi::HidNative { protocol: Protocol::DualShock4 } => "HID, DualShock 4 protocol".into(),
+            InputApi::HidNative { protocol: Protocol::SInput } => "HID, SInput protocol".into(),
             InputApi::HidGeneric => "HID (DirectInput device)".into(),
             InputApi::GameCubeAdapter { port } => format!("GameCube adapter, port {}", port + 1),
             InputApi::Evdev => "evdev".into(),
@@ -308,6 +321,8 @@ pub struct AdapterDevice {
     pub name: String,
     /// PadVoid reads it right now, so no other program can.
     pub in_use: bool,
+    /// PadVoid goes on reading it as soon as Slippi or Dolphin is closed.
+    pub waiting: bool,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]

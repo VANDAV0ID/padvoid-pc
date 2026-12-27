@@ -1,11 +1,19 @@
 //! The application window.
 
+mod arena;
 mod decor;
 mod device_tab;
+mod drop_gate;
+mod gyro_tab;
+mod keyboard_page;
 mod latency_tab;
 mod live_tab;
+mod mod_pictures;
+mod mods_page;
+mod mouse_page;
 mod online;
 mod pad_art;
+mod parts;
 mod pad_shapes;
 mod pad_view;
 #[cfg(test)]
@@ -13,28 +21,43 @@ mod picture;
 mod reaction_page;
 mod settings_page;
 mod smash_tab;
+mod snap_view;
+mod runner;
+mod speedrun_page;
+pub mod speedtech_page;
 mod sticks_tab;
 mod theme;
+pub mod key_viewer;
 pub mod viewer;
+mod words;
 
-use crate::actions::{Action, Commander, spawn_motors, spawn_port_watch, spawn_service};
+use self::words::{Button, Label, RichText, tr};
+use crate::actions::{Action, Commander, Viewer, spawn_motors, spawn_port_watch, spawn_service};
 use crate::backend::Backend;
 use crate::features::{self, Item, Profile};
 use crate::gyro::Gyro;
 use crate::hotkeys::Listener;
+use crate::keys::Reader;
 use crate::hub::{Device, Hub, NoticeKind, Snapshot, spawn_manager};
 use crate::layouts::Pad;
-use crate::metrics::{InputMeter, Press, RateSummary};
+use crate::metrics::{ClickStat, InputMeter, Press, RateSummary};
 use crate::model::{ChargeState, DisconnectMethod, InputApi, Link, PadState, ReportMode, Stick, format_bt_address};
+use crate::notes::{Note, Readings};
 use crate::settings::{Looks, Settings, Shared};
 use crate::smash::Tracker;
 use crate::special::{self, Date, Theme as Special};
 use crate::stick::{StepMeter, StickTracker};
+use crate::update::{State, Updater};
 use crate::usb::{self, Level};
 use eframe::egui::*;
 use live_tab::Scene;
 use online::{Lab, OnlineData};
+pub use keyboard_page::KeysView;
+pub use mods_page::ModsView;
+pub use mouse_page::MouseView;
 pub use settings_page::Section;
+pub use smash_tab::View as SmashView;
+pub use speedrun_page::RunView;
 use std::collections::{HashMap, VecDeque};
 use std::sync::Arc;
 use std::time::{Duration, Instant};
@@ -43,8 +66,8 @@ use theme::*;
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum Tab {
     Live,
+    Gyro,
     Sticks,
-    Smash,
     Latency,
     Device,
 }
@@ -60,6 +83,7 @@ pub struct View {
     trigger_max: [f32; 2],
     gyro: Gyro,
     clicks: Vec<Click>,
+    stats: Vec<(u8, ClickStat)>,
     functions: Vec<Item>,
     raw: Vec<u8>,
     press: Option<Press>,
@@ -111,6 +135,7 @@ impl View {
                     }
                 })
                 .collect(),
+            stats: d.info.buttons.iter().map(|&b| (b, l.clicks[b as usize].clone())).collect(),
             functions: features::checklist(&d.info, &l, features::profile_for(&d.info, profiles), vibrated),
             raw: l.raw.clone(),
             press: l.last_press,
@@ -169,6 +194,12 @@ pub enum Page {
     #[default]
     Controller,
     Reaction,
+    Smash,
+    Speedrun,
+    Speedtech,
+    Keyboard,
+    Mouse,
+    Mods,
     Settings,
 }
 
@@ -177,16 +208,34 @@ pub struct Start {
     pub tab: Tab,
     pub page: Page,
     pub section: Section,
+    pub smash: SmashView,
+    pub keys: KeysView,
+    pub mouse: MouseView,
+    pub run: RunView,
+    pub mods: ModsView,
+    /// Opens a game of the Speedrunning Tech page, or the one from last time.
+    pub tech: Option<speedtech_page::Choice>,
 }
 
 pub struct App {
     cmd: Arc<Commander>,
+    backend: Arc<dyn Backend>,
+    demo: bool,
+    /// Reads keyboards while a page needs them.
+    keys: Arc<Reader>,
+    keyboard: keyboard_page::KeyboardPage,
+    mice: Arc<crate::mouse::Reader>,
+    mouse: mouse_page::MousePage,
+    speedrun: speedrun_page::SpeedrunPage,
+    speedtech: speedtech_page::SpeedtechPage,
+    mods: mods_page::ModsPage,
     listener: Arc<Listener>,
     settings: Settings,
     /// Set while there are changes that are not on disk yet.
     unsaved: Option<Instant>,
     /// Looks behind the current palette. The colour cycle changes them all the time.
     applied: Option<Looks>,
+    letters: theme::Letters,
     cycled: Instant,
     page: Page,
     settings_page: settings_page::SettingsPage,
@@ -198,12 +247,17 @@ pub struct App {
     online: OnlineData,
     trails: [VecDeque<Stick>; 2],
     latency: latency_tab::LatencyTab,
+    smash: smash_tab::SmashTab,
+    gyro: gyro_tab::GyroTab,
     device: device_tab::DeviceTab,
     wizard: Option<live_tab::Wizard>,
     /// Height of the list on the left in the last frame. The scene uses the space below it.
     list_height: f32,
+    /// Height of the buttons below the list, from the last picture.
+    footer_height: f32,
     /// Clicks on the scene. Each one brings the next remark.
     pokes: u32,
+    updates: Updater,
 }
 
 impl App {
@@ -213,10 +267,13 @@ impl App {
         theme::window_icons(cc);
         // The size belongs to the settings. Ctrl and plus would only change it until the next start.
         cc.egui_ctx.options_mut(|o| o.zoom_with_keyboard = false);
-        let settings = Settings::load();
+        let mut settings = Settings::load();
+        if let Some(tech) = start.tech {
+            tech.apply(&mut settings.speedtech);
+        }
         let hub = Arc::new(Hub::default());
         spawn_manager(hub.clone(), backend.clone());
-        let cmd = Commander::new(hub, backend, Shared::new(settings.clone()), demo);
+        let cmd = Commander::new(hub, backend.clone(), Shared::new(settings.clone()), demo);
         let (repaint, window) = (cc.egui_ctx.clone(), window_toggle(cc));
         cmd.connect_window(Box::new(move || repaint.request_repaint()), window);
         spawn_service(cmd.clone());
@@ -225,8 +282,18 @@ impl App {
         Self {
             listener: Listener::spawn(cmd.clone()),
             cmd,
+            backend,
+            demo,
+            keys: Arc::default(),
+            keyboard: keyboard_page::KeyboardPage::new(start.keys),
+            mice: Arc::default(),
+            mouse: mouse_page::MousePage::new(start.mouse),
+            speedrun: speedrun_page::SpeedrunPage::new(start.run),
+            speedtech: Default::default(),
+            mods: mods_page::ModsPage::new(start.mods),
             unsaved: None,
             applied: None,
+            letters: Default::default(),
             cycled: Instant::now(),
             page: start.page,
             settings_page: settings_page::SettingsPage::new(start.section),
@@ -239,10 +306,14 @@ impl App {
             online: OnlineData::default(),
             trails: Default::default(),
             latency: Default::default(),
+            smash: smash_tab::SmashTab::new(start.smash),
+            gyro: Default::default(),
             device: Default::default(),
             wizard: None,
             list_height: 0.0,
+            footer_height: 190.0,
             pokes: 0,
+            updates: Updater::default(),
         }
     }
 
@@ -299,6 +370,11 @@ impl App {
         }
     }
 
+    /// True while keys belong to a test, and not to the buttons of the window.
+    fn wants_keys(&self) -> bool {
+        self.page == Page::Keyboard
+    }
+
     /// Opens a page, or goes back to the controller if it is open.
     fn turn_to(&mut self, page: Page) {
         self.page = if self.page == page { Page::Controller } else { page };
@@ -313,7 +389,7 @@ impl App {
             decor::particles(&ui.painter().clone().with_clip_rect(all), all, theme, &self.settings.special, t);
         }
         let humor = self.settings.special.humor(special::Date::today());
-        // Presses on the controller and clicks on the scene count as hits in the Smash themes.
+        // Presses on the controller and clicks on the scene count as hits in the themes of games.
         let hits = self.pokes * 9 + selected.and_then(|k| snap.devices.iter().find(|d| d.info.key == k)).map_or(0, |d| d.live().inputs.total);
         ui.add_space(2.0);
         let n = snap.devices.len();
@@ -328,6 +404,13 @@ impl App {
                 ui.spacing_mut().item_spacing.y = 0.0;
                 ui.label(RichText::new("PadVoid").font(semibold(22.0)));
                 ui.label(RichText::new(count).color(if n > 0 { c.accent_hi } else { c.muted }));
+                if let State::Ready(r) | State::Found(r) = self.updates.state() {
+                    let text = RichText::new(tr(format!("PadVoid {} is here", r.version))).size(12.5).color(c.muted);
+                    if ui.add(Label::new(text).sense(Sense::click())).on_hover_cursor(CursorIcon::PointingHand).clicked() {
+                        self.page = Page::Settings;
+                        self.settings_page.section = Section::About;
+                    }
+                }
             });
         });
         if let Some((theme, t)) = decor.filter(|d| decor::has_border(d.0)) {
@@ -346,9 +429,8 @@ impl App {
         ui.add_space(6.0);
 
         let wireless = self.cmd.wireless().len();
-        let footer = if wireless > 1 { 138.0 } else { 94.0 };
         let every = Duration::from_secs_f32(self.settings.function.rate_refresh_s);
-        let space = ui.available_height() - footer;
+        let space = ui.available_height() - self.footer_height;
         if let Some((theme, t)) = decor {
             let below = space - self.list_height - 12.0;
             let w = ui.available_width();
@@ -395,19 +477,25 @@ impl App {
             if !snap.adapters.is_empty() {
                 ui.add_space(12.0);
                 ui.label(RichText::new("GameCube adapters").font(semibold(13.0)).color(c.muted)).on_hover_text(
-                    "Windows does not see these as controllers. PadVoid can read them, but only one program can do that at a time. \
-                     Stop it before you start Slippi or Dolphin.",
+                    tr("Windows does not see these as controllers. PadVoid can read them, but only one program can do that at a time. \
+                     When Slippi or Dolphin starts, PadVoid lets go of them, and it goes on when you close the game. \
+                     A GC Ultimate or another controller in Slippi mode appears here too."),
                 );
                 for a in &snap.adapters {
-                    let (detail, button) = if a.in_use { ("Read by PadVoid", "Stop") } else { ("Free for Slippi and Dolphin", "Read") };
+                    let (detail, button) = match (a.in_use, a.waiting) {
+                        (true, _) => ("Read by PadVoid", "Stop"),
+                        (_, true) => ("Waits for the end of Slippi", "Stop"),
+                        _ => ("Free for Slippi and Dolphin", "Read"),
+                    };
                     if small_item(ui, &a.name, detail, Some(button)) && !self.cmd.is_busy() {
-                        let (id, on) = (a.id.clone(), !a.in_use);
+                        let (id, on) = (a.id.clone(), !a.in_use && !a.waiting);
                         self.cmd.work(move |b| b.use_adapter(&id, on));
                     }
                 }
             }
         });
         self.list_height = list.content_size.y;
+        let top = ui.cursor().top();
         ui.add_space(8.0);
         if wireless > 1 {
             let b = Button::new(format!("Disconnect {wireless} wireless"));
@@ -417,23 +505,56 @@ impl App {
             }
             ui.add_space(2.0);
         }
-        ui.horizontal(|ui| {
-            let w = ui.available_width();
-            if choice(ui, self.page == Page::Reaction, "Reaction test", w) {
-                self.turn_to(Page::Reaction);
-            }
-        });
+        let lines: [&[(Page, &str)]; 3] = [
+            if self.settings.parts.smash_tab { &[(Page::Smash, "Smash")] } else { &[] },
+            &[(Page::Keyboard, "Keyboard"), (Page::Mouse, "Mouse")],
+            &[(Page::Reaction, "Reaction test"), (Page::Mods, "Mods")],
+        ];
+        for line in lines.into_iter().filter(|l| !l.is_empty()) {
+            ui.horizontal(|ui| {
+                let half = (ui.available_width() + 8.0) / line.len() as f32 - 8.0;
+                ui.spacing_mut().item_spacing.x = 8.0;
+                for &(page, name) in line {
+                    if choice(ui, self.page == page, name, half) {
+                        self.turn_to(page);
+                    }
+                }
+            });
+            ui.add_space(2.0);
+        }
         ui.add_space(2.0);
         ui.horizontal(|ui| {
             let half = (ui.available_width() - 8.0) / 2.0;
             ui.spacing_mut().item_spacing.x = 8.0;
-            if choice(ui, self.cmd.viewer_open(), "Input viewer", half) {
+            if choice(ui, self.cmd.viewer_open(Viewer::Controller), "Input viewer", half) {
                 self.cmd.run(Action::ToggleViewer, None);
             }
+            if choice(ui, self.cmd.viewer_open(Viewer::Keys), "KBM viewer", half) {
+                self.cmd.run(Action::ToggleKeyViewer, None);
+            }
+        });
+        ui.add_space(2.0);
+        ui.horizontal(|ui| {
+            ui.spacing_mut().item_spacing.x = 8.0;
+            // Both names are long, so each gets the room that it needs.
+            let names = [(Page::Speedrun, "Speedrunning"), (Page::Speedtech, "Speedrunning Tech")];
+            let wide = names.map(|(_, n)| ui.painter().layout_no_wrap(tr(n), TextStyle::Button.resolve(ui.style()), Color32::WHITE).size().x);
+            let spare = (ui.available_width() - 8.0 - wide[0] - wide[1]) / 2.0;
+            ui.spacing_mut().button_padding.x = ui.spacing().button_padding.x.min(spare / 2.0).max(0.0);
+            for ((page, name), w) in names.into_iter().zip(wide) {
+                if choice(ui, self.page == page, name, w + spare) {
+                    self.turn_to(page);
+                }
+            }
+        });
+        ui.add_space(2.0);
+        ui.horizontal(|ui| {
+            let half = ui.available_width();
             if choice(ui, self.page == Page::Settings, "Settings", half) {
                 self.turn_to(Page::Settings);
             }
         });
+        self.footer_height = ui.min_rect().bottom() - top + 2.0;
     }
 
     fn header(&mut self, ui: &mut Ui, d: &Arc<Device>, v: &View) {
@@ -458,7 +579,7 @@ impl App {
                 if i.can_rumble && ui.add_enabled(!busy, Button::new("Vibrate")).clicked() {
                     run = Some(Action::Vibrate);
                 }
-                if ui.button("Reset readings").clicked() {
+                if ui.button(tr("Reset readings")).clicked() {
                     run = Some(Action::ResetReadings);
                 }
                 if let Some(a) = run {
@@ -484,12 +605,36 @@ impl App {
             if self.settings.parts.usb_port
                 && let Some(Some(port)) = self.cmd.usb_port(&i.key)
                 && let Some(a) = usb::advice(&port, self.cmd.hub.times_lost(&i.key)).into_iter().find(|a| a.level == Level::Warning)
-                && alert(ui, &a.title).on_hover_text(&a.text).clicked()
+                && alert(ui, &a.title).on_hover_text(tr(&a.text)).clicked()
                 && self.settings.parts.device_tab
             {
                 self.tab = Tab::Device;
             }
+            if self.settings.parts.notes {
+                notes_chip(ui, &self.notes(d, v));
+            }
         });
+    }
+
+    /// What is out of the ordinary with this controller.
+    fn notes(&self, d: &Arc<Device>, v: &View) -> Vec<Note> {
+        let i = &d.info;
+        let pad = Pad::of(i, self.settings.pads.get(&i.model_key()));
+        let lying_still = v.gyro.still.as_ref().map(|s| s.drift.iter().map(|a| a * a).sum::<f32>().sqrt());
+        let r = Readings {
+            now: v.now,
+            info: i,
+            sticks: [&v.left, &v.right],
+            triggers: [v.state.lt, v.state.rt],
+            trigger_max: v.trigger_max,
+            clicks: &v.stats,
+            rate: &v.rate,
+            usual_hz: self.cmd.usb_port(&i.key).flatten().and_then(|p| p.highest_rate()).map(|h| h as f32),
+            drops: self.cmd.hub.times_lost(&i.key),
+            drift: lying_still,
+            battery: v.state.battery,
+        };
+        crate::notes::controller(&r, |b| pad.button_name(b))
     }
 
     fn banners(&mut self, ui: &mut Ui, d: &Arc<Device>, v: &View) {
@@ -509,8 +654,8 @@ impl App {
         let p = &self.settings.parts;
         let all = [
             (Tab::Live, "Live", true),
+            (Tab::Gyro, "Gyro", p.gyro_tab),
             (Tab::Sticks, "Sticks", p.sticks_tab),
-            (Tab::Smash, "Smash", p.smash_tab),
             (Tab::Latency, "Latency", p.latency_tab),
             (Tab::Device, "Device", p.device_tab),
         ];
@@ -539,7 +684,7 @@ impl App {
         } else {
             Lab::Off
         };
-        let v = View::take(d, rate, &functions.profiles, self.cmd.has_vibrated(&d.info.key), self.tab == Tab::Smash);
+        let v = View::take(d, rate, &functions.profiles, self.cmd.has_vibrated(&d.info.key), self.page == Page::Smash);
         let keep = usize::from(self.settings.looks.trail);
         for (trail, s) in self.trails.iter_mut().zip([v.state.left, v.state.right]) {
             trail.push_back(s);
@@ -549,16 +694,17 @@ impl App {
         }
         ui.scope(|ui| {
             ui.set_max_width(ui.available_width() - 10.0);
-            self.header(ui, d, &v);
-            ui.add_space(4.0);
-            self.tabs(ui);
+            if self.page == Page::Smash {
+                title(ui, "Smash", &d.info.name);
+            } else {
+                self.header(ui, d, &v);
+                ui.add_space(4.0);
+                self.tabs(ui);
+            }
             ui.add_space(4.0);
             self.banners(ui, d, &v);
         });
-        if self.tab != Tab::Latency {
-            self.latency.leave();
-        }
-        ScrollArea::vertical().id_salt(self.tab as u8).auto_shrink(false).show(ui, |ui| {
+        ScrollArea::vertical().id_salt((self.page == Page::Smash, self.tab as u8)).auto_shrink(false).show(ui, |ui| {
             ui.set_max_width(ui.available_width() - 10.0);
             ui.spacing_mut().item_spacing.y = 8.0;
             let key = d.info.model_key();
@@ -577,6 +723,11 @@ impl App {
             };
             let mut chosen = None;
             match self.tab {
+                _ if self.page == Page::Smash => {
+                    let mut smash = self.settings.smash.clone();
+                    self.smash.show(ui, &scene, &d.live(), &mut smash);
+                    self.settings.smash = smash;
+                }
                 Tab::Live => {
                     let wish = live_tab::show(ui, &scene, &self.trails, &mut self.wizard);
                     if wish.recenter {
@@ -590,11 +741,6 @@ impl App {
                     }
                     chosen = wish.choice;
                 }
-                Tab::Smash => {
-                    let mut smash = self.settings.smash.clone();
-                    smash_tab::show(ui, &scene, &mut smash);
-                    self.settings.smash = smash;
-                }
                 Tab::Sticks => {
                     let (switch_ring, choice) = sticks_tab::show(ui, &scene, &self.trails);
                     chosen = choice;
@@ -606,8 +752,20 @@ impl App {
                             t.ring_mode = on;
                             if on {
                                 t.ring = Default::default();
+                                t.ring_test = Default::default();
                             }
                         }
+                    }
+                }
+                Tab::Gyro => {
+                    let mut wide = self.settings.function.aim_width;
+                    let wish = self.gyro.show(ui, &scene, &mut wide);
+                    self.settings.function.aim_width = wide;
+                    if wish.recenter {
+                        self.cmd.run(Action::RecenterGyro, Some(d.clone()));
+                    }
+                    if wish.zero {
+                        d.live().gyro.zero();
                     }
                 }
                 Tab::Latency => self.latency.show(ui, &scene, d, snap),
@@ -653,13 +811,13 @@ impl App {
                 .wrap(),
             );
             if d.info.link == Link::Receiver {
-                ui.label("This also switches off other controllers on the same receiver.");
+                ui.label(tr("This also switches off other controllers on the same receiver."));
             }
             muted(ui, "Windows will ask for administrator permission.");
             ui.add_space(8.0);
             ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
                 let yes = ui.add(primary("Disable")).clicked();
-                let no = ui.button("Cancel").clicked();
+                let no = ui.button(tr("Cancel")).clicked();
                 (yes, no)
             })
             .inner
@@ -742,7 +900,7 @@ fn banner(ui: &mut Ui, text: &str, button: Option<&str>) -> bool {
             // Without a fixed height, the centered layout would fill the rest of the window.
             let size = vec2(ui.available_width(), 40.0);
             ui.allocate_ui_with_layout(size, Layout::right_to_left(Align::Center), |ui| {
-                let clicked = button.is_some_and(|b| ui.button(b).clicked());
+                let clicked = button.is_some_and(|b| ui.button(tr(b)).clicked());
                 ui.with_layout(Layout::left_to_right(Align::Center), |ui| {
                     ui.add(Label::new(RichText::new(text).size(13.0)).wrap());
                 });
@@ -762,7 +920,7 @@ pub(crate) fn elided(ui: &Ui, text: &str, font: FontId, color: Color32, width: f
 fn device_item(ui: &mut Ui, d: &Device, rate: &RateSummary, selected: bool) -> Response {
     let c = pal();
     let (rect, r) = ui.allocate_exact_size(vec2(ui.available_width(), 64.0), Sense::click());
-    r.widget_info(|| WidgetInfo::selected(Role::Button, true, selected, &d.info.name));
+    r.widget_info(|| WidgetInfo::selected(Role::Button, true, selected, tr(&d.info.name)));
     let hover = ui.ctx().animate_bool(r.id, r.hovered() || r.has_focus());
     let fill = if selected { c.selected } else { mix(c.card, c.raised, hover) };
     let line = if selected { c.accent } else { mix(c.line, c.accent_dim, hover) };
@@ -779,7 +937,7 @@ fn device_item(ui: &mut Ui, d: &Device, rate: &RateSummary, selected: bool) -> R
         InputApi::GameCubeAdapter { port } => format!("Adapter port {}", port + 1),
         _ => format!("{}, HID", d.info.link.label()),
     };
-    let how = elided(ui, &how, regular(12.5), c.muted, rect.width() - 48.0);
+    let how = elided(ui, &tr(how), regular(12.5), c.muted, rect.width() - 48.0);
     p.galley(pos2(rect.right() - 14.0 - hz.size().x, rect.top() + 15.0), hz, c.text);
     p.galley(pos2(rect.left() + 34.0, rect.top() + 12.0), name, c.text);
     p.galley(pos2(rect.left() + 34.0, rect.top() + 34.0), how, c.muted);
@@ -790,7 +948,7 @@ fn device_item(ui: &mut Ui, d: &Device, rate: &RateSummary, selected: bool) -> R
 fn small_item(ui: &mut Ui, name: &str, detail: &str, button: Option<&str>) -> bool {
     ui.horizontal(|ui| {
         ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-            let clicked = button.is_some_and(|b| ui.button(b).clicked());
+            let clicked = button.is_some_and(|b| ui.button(tr(b)).clicked());
             ui.with_layout(Layout::top_down(Align::Min), |ui| {
                 ui.spacing_mut().item_spacing.y = 1.0;
                 ui.add(Label::new(RichText::new(name).size(13.5)).truncate());
@@ -804,13 +962,21 @@ fn small_item(ui: &mut Ui, name: &str, detail: &str, button: Option<&str>) -> bo
 }
 
 impl eframe::App for App {
+    /// Space and Enter would click buttons and Tab would jump around while somebody tests keys.
+    fn raw_input_hook(&mut self, ctx: &Context, input: &mut RawInput) {
+        if self.wants_keys() && !ctx.egui_wants_keyboard_input() {
+            input.events.retain(|e| !matches!(e, Event::Key { .. } | Event::Text(_)));
+        }
+    }
+
     fn clear_color(&self, _: &Visuals) -> [f32; 4] {
         pal().bg.to_normalized_gamma_f32()
     }
 
     fn on_exit(&mut self, _: Option<&eframe::glow::Context>) {
         self.save();
-        self.cmd.close_viewer();
+        self.cmd.close_viewers();
+        self.updates.leave(self.settings.online.install);
     }
 
     fn ui(&mut self, ui: &mut Ui, frame: &mut eframe::Frame) {
@@ -819,8 +985,13 @@ impl eframe::App for App {
         if self.applied.is_none() && self.settings.function.on_top {
             set_on_top(&ctx, true);
         }
+        let names = self.page == Page::Settings && self.settings_page.section == Section::Language;
+        self.letters.follow(&ctx, self.settings.language, names);
         self.apply_looks(&ctx, frame, start);
         let before = self.settings.clone();
+        if !self.demo {
+            self.updates.tick(self.settings.online.updates, self.settings.online.install);
+        }
         let snap = self.cmd.hub.snapshot();
         let current = self.cmd.selected();
         let key = current.as_ref().map(|d| d.info.key.clone());
@@ -833,7 +1004,17 @@ impl eframe::App for App {
             self.resets = resets;
             self.trails = Default::default();
             self.latency = Default::default();
+            self.gyro = Default::default();
+            self.smash.leave();
             self.reaction.leave();
+        }
+
+        let wanted = self.wants_keys();
+        if self.keys.want(wanted, self.demo || ctx.input(|i| i.focused)) {
+            self.backend.read_keyboards(self.keys.clone());
+        }
+        if self.mice.want(self.page == Page::Mouse, self.demo || ctx.input(|i| i.focused)) {
+            self.backend.read_mice(self.mice.clone());
         }
 
         let c = pal();
@@ -861,33 +1042,91 @@ impl eframe::App for App {
             if self.page != Page::Reaction {
                 self.reaction.leave();
             }
+            if self.page != Page::Smash {
+                self.smash.leave();
+            }
             if self.page == Page::Settings {
                 ui.label(RichText::new("Settings").font(semibold(25.0)));
                 ui.add_space(4.0);
-                self.latency.leave();
-                self.settings_page.show(ui, &mut self.settings, &self.cmd, &self.listener);
-                active = self.settings_page.section == Section::Viewer;
+                self.settings_page.show(ui, &mut self.settings, &self.cmd, &self.listener, &mut self.updates);
+                active = matches!(self.settings_page.section, Section::Viewer);
                 return;
             }
             self.settings_page.leave(&self.listener);
+            if self.page == Page::Keyboard {
+                let live = current.as_ref().map(|d| d.live().last_press);
+                let pad = current.as_ref().zip(live).map(|(d, p)| (d.info.name.as_str(), p));
+                let x = keyboard_page::Context { reader: &self.keys, backend: self.backend.as_ref(), pad, notes: self.settings.parts.notes };
+                self.keyboard.show(ui, &x, &mut self.settings.keyboard);
+                active = self.keyboard.active(&self.keys, start);
+                return;
+            }
+            self.keyboard.leave();
+            if self.page == Page::Mouse {
+                let live = current.as_ref().map(|d| d.live().last_press);
+                let pad = current.as_ref().zip(live).map(|(d, p)| (d.info.name.as_str(), p));
+                let x = mouse_page::Context { reader: &self.mice, pad, notes: self.settings.parts.notes };
+                self.mouse.show(ui, &x, &mut self.settings.mouse);
+                active = self.mouse.active(&self.mice, start);
+                return;
+            }
+            self.mouse.leave();
+            if self.page == Page::Speedrun {
+                match self.speedrun.show(ui, &mut self.settings.speedrun) {
+                    Some(speedrun_page::Wish::Viewer) => self.cmd.run(Action::ToggleViewer, None),
+                    Some(to) => {
+                        self.page = Page::Controller;
+                        self.tab = match to {
+                            speedrun_page::Wish::Latency => Tab::Latency,
+                            speedrun_page::Wish::Sticks => Tab::Sticks,
+                            _ => Tab::Live,
+                        };
+                    }
+                    None => {}
+                }
+                return;
+            }
+            if self.page == Page::Speedtech {
+                let pad = current.as_ref().map(|d| Pad::of(&d.info, self.settings.pads.get(&d.info.model_key())));
+                let live = current.as_ref().map(|d| d.live());
+                let x = current.as_ref().zip(live.as_ref()).zip(pad.as_ref()).map(|((d, live), pad)| speedtech_page::Player { info: &d.info, live, pad });
+                self.speedtech.show(ui, &mut self.settings.speedtech, x.as_ref());
+                active = x.is_some();
+                return;
+            }
+            if self.page == Page::Mods {
+                use crate::mods::Check;
+                match self.mods.show(ui, current.as_deref(), &mut self.settings.mods) {
+                    Some(Check::ShieldDrop) => {
+                        self.page = Page::Smash;
+                        self.smash.view = SmashView::Practice;
+                    }
+                    Some(to) => {
+                        self.page = Page::Controller;
+                        self.tab = match to {
+                            Check::Sticks => Tab::Sticks,
+                            Check::Latency => Tab::Latency,
+                            Check::Device => Tab::Device,
+                            _ => Tab::Live,
+                        };
+                    }
+                    None => {}
+                }
+                return;
+            }
             let Some(d) = &current else {
                 empty_state(ui, &snap, self.settings.special.humor(special::Date::today()));
                 return;
             };
             if self.page == Page::Reaction {
-                self.latency.leave();
-                ui.horizontal(|ui| {
-                    ui.label(RichText::new("Reaction test").font(semibold(25.0)));
-                    ui.add_space(8.0);
-                    chip(ui, &d.info.name, false);
-                });
+                title(ui, "Reaction test", &d.info.name);
                 let pad = Pad::of(&d.info, self.settings.pads.get(&d.info.model_key()));
                 self.reaction.show(ui, &mut self.settings.reaction, &d.info, &d.live(), &pad);
                 active = self.reaction.running();
                 return;
             }
             let v = self.controller_page(ui, d, &snap);
-            active = !v.rate.idle || self.tab == Tab::Latency;
+            active = !v.rate.idle || matches!(self.tab, Tab::Latency | Tab::Gyro) || self.smash.running();
             drawn = Some(v.press);
         });
         self.confirm(&ctx);
@@ -895,6 +1134,12 @@ impl eframe::App for App {
         self.settings_changed(&ctx, &before, start);
         if self.unsaved.is_some_and(|t| t.elapsed() > Duration::from_millis(500)) {
             self.save();
+        }
+        if self.page == Page::Keyboard {
+            self.keyboard.frame_drawn(&self.keys, Instant::now());
+        }
+        if self.page == Page::Mouse {
+            self.mouse.frame_drawn(&self.mice, Instant::now());
         }
         if let Some(press) = drawn {
             self.latency.frame_drawn(press, Instant::now());
@@ -906,6 +1151,15 @@ impl eframe::App for App {
             ctx.request_repaint_after(Duration::from_millis(33));
         }
     }
+}
+
+/// The heading of a page that works with the selected controller.
+fn title(ui: &mut Ui, text: &str, controller: &str) {
+    ui.horizontal(|ui| {
+        ui.label(RichText::new(text).font(semibold(25.0)));
+        ui.add_space(8.0);
+        chip(ui, controller, false);
+    });
 }
 
 fn empty_state(ui: &mut Ui, snap: &Snapshot, humor: Option<Special>) {
@@ -965,6 +1219,8 @@ pub fn run(backend: Arc<dyn Backend>, start: Start, demo: bool) -> eframe::Resul
 mod tests {
     use super::*;
     use crate::backend::demo::demo_devices;
+    use crate::lang::Lang;
+    use crate::smash::Game;
 
     #[test]
     fn the_shown_rate_waits_for_enough_input_and_then_holds_still() {
@@ -1011,9 +1267,17 @@ mod tests {
         let listener = Listener::default();
         let mut page = settings_page::SettingsPage::default();
         let mut latency = latency_tab::LatencyTab::default();
+        let mut smash_tab = smash_tab::SmashTab::default();
         let mut device = device_tab::DeviceTab::default();
         let mut reaction = reaction_page::ReactionPage::default();
         let trails: [VecDeque<Stick>; 2] = Default::default();
+        let keys = Arc::new(Reader::default());
+        let mut keyboard = keyboard_page::KeyboardPage::default();
+        let (mice, mut mouse) = (crate::mouse::Reader::default(), mouse_page::MousePage::default());
+        let mut speedrun = speedrun_page::SpeedrunPage::default();
+        let mut speedtech = speedtech_page::SpeedtechPage::default();
+        crate::backend::demo::DemoBackend.read_keyboards(keys.clone());
+        keys.want(true, true);
         for d in &snap.devices {
             crate::backend::demo::DemoBackend.open(d.clone()).unwrap();
         }
@@ -1045,24 +1309,293 @@ mod tests {
                     let mut smash = settings.smash.clone();
                     let scene = Scene { info: &d.info, v: &v, s: &settings, lab: &lab, functions: &functions, pad: &pad, port: port.as_ref(), drops: round };
                     ui.push_id("live", |ui| live_tab::show(ui, &scene, &trails, &mut wizard));
-                    ui.push_id("smash", |ui| smash_tab::show(ui, &scene, &mut smash));
+                    for (view, name) in [(smash_tab::View::Measure, "a"), (smash_tab::View::Practice, "b"), (smash_tab::View::Frames, "c")] {
+                        smash_tab.view = view;
+                        smash.game = Game::ALL[(round + view as usize * 2) % Game::ALL.len()].0;
+                        ui.push_id(name, |ui| smash_tab.show(ui, &scene, &d.live(), &mut smash));
+                    }
                     ui.push_id("sticks", |ui| sticks_tab::show(ui, &scene, &trails));
                     ui.push_id("latency", |ui| latency.show(ui, &scene, d, &snap));
                     ui.push_id("device", |ui| device.show(ui, &scene, &cmd.hub, &online));
                     ui.push_id("reaction", |ui| reaction.show(ui, &mut settings.reaction.clone(), &d.info, &d.live(), &pad));
                     reaction.leave();
+                    for view in [KeysView::Keys, KeysView::Speed, KeysView::Hall, KeysView::Gaming, KeysView::Port, KeysView::Guide] {
+                        keyboard.view = view;
+                        // Without a keyboard, the page must work too.
+                        let nobody = Reader::default();
+                        let reader = if round == 3 { &nobody } else { keys.as_ref() };
+                        let x = keyboard_page::Context { reader, backend: &crate::backend::demo::DemoBackend, pad: Some((&d.info.name, None)), notes: true };
+                        ui.push_id(view as u8, |ui| keyboard.show(ui, &x, &mut settings.keyboard));
+                    }
+                    for (view, name) in MouseView::ALL {
+                        mouse.view = view;
+                        let x = mouse_page::Context { reader: &mice, pad: None, notes: true };
+                        ui.push_id(name, |ui| mouse.show(ui, &x, &mut settings.mouse));
+                    }
+                    for (view, name) in RunView::ALL {
+                        speedrun.view = view;
+                        ui.push_id(name, |ui| speedrun.show(ui, &mut settings.speedrun));
+                    }
+                    for (game, name) in crate::speedtech::Game::ALL {
+                        settings.speedtech.game = game;
+                        let live = d.live();
+                        let x = speedtech_page::Player { info: &d.info, live: &live, pad: &Pad::of(&d.info, None) };
+                        ui.push_id(name, |ui| speedtech.show(ui, &mut settings.speedtech, (round != 3).then_some(&x)));
+                    }
                     for (section, name) in Section::ALL {
                         page.section = section;
-                        ui.push_id(name, |ui| page.show(ui, &mut settings, &cmd, &listener));
+                        ui.push_id(name, |ui| page.show(ui, &mut settings, &cmd, &listener, &mut Updater::default()));
                     }
                 });
                 assert!(!out.shapes.is_empty());
                 out.textures_delta.clear();
             }
         }
+        keys.want(false, false);
         for d in &snap.devices {
             d.live().reset_stats();
         }
+    }
+
+    /// A stick with every fault at once, for the longest texts.
+    fn worn_out(t: &mut StickTracker) {
+        let start = Instant::now();
+        let polar = |a: f32, m: f32| Stick { x: a.to_radians().cos() * m, y: a.to_radians().sin() * m };
+        for i in 0..24u64 {
+            let at = |ms: u64| start + Duration::from_millis(i * 400 + ms);
+            let a = i as f32 * 45.0;
+            for (ms, m) in [(0, 1.0), (6, 0.1), (12, -0.42), (20, 0.2), (28, -0.1), (40, 0.0)] {
+                t.snapback.update(at(ms), polar(a, m));
+            }
+            t.snapback.tick(at(390));
+        }
+        for i in 0..2600 {
+            let a = i as f32 * if i < 1300 { 0.9 } else { -0.9 };
+            let r = a.to_radians();
+            let dip = if (190.0..205.0).contains(&a.rem_euclid(360.0)) { 0.14 } else { 0.0 };
+            t.ring_test.update(polar(a, 0.5 * (1.0 + 0.1 * r.cos() + 0.08 * (2.0 * r).cos() - 0.06 * (4.0 * r).cos() - dip + if i < 1300 { 0.0 } else { 0.06 })));
+        }
+        assert!(t.snapback.worst().is_some() && t.ring_test.report().is_some_and(|r| r.remarks().len() > 4));
+    }
+
+    /// Cards have a fixed height, so their text must fit in the narrowest window too.
+    #[test]
+    fn no_text_is_cut_off() {
+        fits_in(Lang::English);
+    }
+
+    /// One test for each language, so that they run side by side.
+    macro_rules! languages {
+        ($($name:ident $lang:ident,)*) => {$(
+            #[test]
+            fn $name() {
+                fits_in(Lang::$lang);
+            }
+        )*};
+    }
+
+    languages! {
+        norwegian_fits Norwegian,
+        spanish_fits Spanish,
+        portuguese_fits Portuguese,
+        french_fits French,
+        german_fits German,
+        italian_fits Italian,
+        polish_fits Polish,
+        turkish_fits Turkish,
+        russian_fits Russian,
+        hindi_fits Hindi,
+        chinese_fits Chinese,
+        japanese_fits Japanese,
+        korean_fits Korean,
+    }
+
+    fn fits_in(lang: Lang) {
+        // Chinese, Japanese and Korean lines may end after any letter.
+        fn letter(c: char) -> bool {
+            c.is_alphanumeric() && c < '\u{1100}'
+        }
+        fn cut(s: &Shape, clip: Rect, out: &mut Vec<String>) {
+            match s {
+                Shape::Vec(v) => v.iter().for_each(|s| cut(s, clip, out)),
+                Shape::Text(t) if t.angle == 0.0 => {
+                    let r = t.galley.rect.translate(t.pos.to_vec2());
+                    // Numbers of a time chart may leave it on the left.
+                    if r.bottom() > clip.bottom() + 1.5 || r.right() > clip.right() + 1.5 {
+                        out.push(format!("{:?} is at {r:?}, but the card ends at {:?}", t.galley.text(), clip.max));
+                    }
+                    for pair in t.galley.rows.windows(2) {
+                        let ends = (pair[0].glyphs.last(), pair[1].glyphs.first());
+                        if !pair[0].ends_with_newline && matches!(ends, (Some(a), Some(b)) if letter(a.chr) && letter(b.chr)) {
+                            out.push(format!("{:?} breaks inside a word", t.galley.text()));
+                        }
+                    }
+                }
+                _ => {}
+            }
+        }
+        let ctx = Context::default();
+        // A system without the letters shows a note instead of the language.
+        if !lang.readable() {
+            return;
+        }
+        crate::lang::set(lang);
+        theme::install_fonts(&ctx);
+        let hub = Arc::new(Hub::default());
+        crate::hub::refresh(&hub, &crate::backend::demo::DemoBackend);
+        let snap = hub.snapshot();
+        let d = &snap.devices[0];
+        let demo = crate::backend::demo::DemoBackend;
+        let cmd = Commander::new(hub.clone(), Arc::new(crate::backend::demo::DemoBackend), Shared::default(), true);
+        let listener = Listener::default();
+        demo.open(d.clone()).unwrap();
+        let keys = Arc::new(Reader::default());
+        demo.read_keyboards(keys.clone());
+        keys.want(true, true);
+        let (mice, no_mice) = (Arc::new(crate::mouse::Reader::default()), Arc::default());
+        demo.read_mice(mice.clone());
+        mice.want(true, true);
+        std::thread::sleep(Duration::from_millis(600));
+        let mut settings = Settings::default();
+        let online = OnlineData::default();
+        (settings.online.gamepadla, settings.online.gamepadcontroller) = (false, false);
+        let pad = Pad::of(&d.info, None);
+        let mut found = Vec::new();
+        crate::lang::ASKED.set(Some(Default::default()));
+        // The narrowest window leaves 780 points for a page.
+        for width in [780.0, 860.0, 980.0, 1100.0, 1300.0, 1600.0] {
+            let mut check = |name: &str, draw: &mut dyn FnMut(&mut Ui)| {
+                // The first frame only learns the sizes.
+                for frame in 0..3 {
+                    theme::TOO_FULL.take();
+                    let input = RawInput { screen_rect: Some(Rect::from_min_size(Pos2::ZERO, vec2(width, 20000.0))), ..Default::default() };
+                    let mut out = ctx.run_ui(input, |ui| {
+                        theme::apply(ui.ctx(), &settings.looks);
+                        ui.push_id(name, |ui| draw(ui));
+                    });
+                    if frame == 2 {
+                        let mut all = Vec::new();
+                        out.shapes.iter().for_each(|s| cut(&s.shape, s.clip_rect, &mut all));
+                        all.extend(theme::TOO_FULL.take());
+                        found.extend(all.into_iter().map(|t| format!("{name}, {width} wide: {t}")));
+                    }
+                    out.textures_delta.clear();
+                }
+            };
+            let mut page = settings_page::SettingsPage::default();
+            for (section, name) in Section::ALL {
+                page.section = section;
+                let mut s = settings.clone();
+                check(&format!("Settings {name}"), &mut |ui| page.show(ui, &mut s, &cmd, &listener, &mut Updater::default()));
+            }
+            page.section = Section::About;
+            for mut u in Updater::samples() {
+                let mut s = settings.clone();
+                check(&format!("Updates {:?}", u.state()), &mut |ui| page.show(ui, &mut s, &cmd, &listener, &mut u));
+            }
+            page.section = Section::Special;
+            for (i, (name, _)) in special::Theme::GROUPS.iter().enumerate() {
+                page.group = i;
+                let mut s = settings.clone();
+                check(&format!("Themes {name}"), &mut |ui| page.show(ui, &mut s, &cmd, &listener, &mut Updater::default()));
+            }
+            let mut keyboard = keyboard_page::KeyboardPage::default();
+            for view in [KeysView::Keys, KeysView::Speed, KeysView::Hall, KeysView::Gaming, KeysView::Port, KeysView::Guide] {
+                keyboard.view = view;
+                let x = keyboard_page::Context { reader: &keys, backend: &demo, pad: Some((&d.info.name, None)), notes: true };
+                let mut s = settings.keyboard.clone();
+                check(&format!("Keyboard {}", view as u8), &mut |ui| keyboard.show(ui, &x, &mut s));
+            }
+            let mut mouse = mouse_page::MousePage::default();
+            for (view, name) in MouseView::ALL {
+                mouse.view = view;
+                for reader in [&mice, &no_mice] {
+                    let x = mouse_page::Context { reader, pad: Some((&d.info.name, None)), notes: true };
+                    let mut s = settings.mouse.clone();
+                    check(&format!("Mouse {name}"), &mut |ui| mouse.show(ui, &x, &mut s));
+                }
+            }
+            for (view, name) in ModsView::ALL {
+                for d in [None, snap.devices.first()] {
+                    let mut mods = mods_page::ModsPage::new(view);
+                    let mut s = settings.mods.clone();
+                    check(name, &mut |ui| _ = mods.show(ui, d.map(|d| d.as_ref()), &mut s));
+                }
+            }
+            let mut speedrun = speedrun_page::SpeedrunPage::default();
+            for (view, name) in RunView::ALL {
+                speedrun.view = view;
+                let mut s = settings.speedrun.clone();
+                check(name, &mut |ui| _ = speedrun.show(ui, &mut s));
+            }
+            for name in ["mario64", "speedkick", "wall-kick", "side-flip", "free-run", "ocarina", "kart", "bike", "kart-world", "lego"] {
+                let mut s = settings.speedtech.clone();
+                if let Some(c) = speedtech_page::Choice::named(name) {
+                    c.apply(&mut s);
+                }
+                if name == "bike" {
+                    (s.game, s.bike) = (crate::speedtech::Game::Kart, true);
+                }
+                let live = d.live();
+                let x = speedtech_page::Player { info: &d.info, live: &live, pad: &pad };
+                let mut tech = speedtech_page::SpeedtechPage::default();
+                tech.rehearse(&mut s, &x);
+                check(&format!("Tech {name}"), &mut |ui| tech.show(ui, &mut s, Some(&x)));
+                check(&format!("Tech {name} without a controller"), &mut |ui| tech.show(ui, &mut s, None));
+            }
+            for d in &snap.devices {
+                let functions = online.functions(&ctx, &settings.online);
+                let lab = online.lab(&ctx, &d.info, &settings.online);
+                let rate = d.live().rate.summary(Instant::now());
+                let mut v = View::take(d, rate, &functions.profiles, false, true);
+                worn_out(&mut v.left);
+                worn_out(&mut v.right);
+                let port = demo.usb_port(&d.info);
+                let pad = Pad::of(&d.info, None);
+                let scene = Scene { info: &d.info, v: &v, s: &settings, lab: &lab, functions: &functions, pad: &pad, port: port.as_ref(), drops: 2 };
+                let trails: [VecDeque<Stick>; 2] = Default::default();
+                let name = &d.info.name;
+                check(&format!("Live {name}"), &mut |ui| _ = live_tab::show(ui, &scene, &trails, &mut None));
+                check(&format!("Sticks {name}"), &mut |ui| _ = sticks_tab::show(ui, &scene, &trails));
+                let (mut gyro, mut wide) = (gyro_tab::GyroTab::default(), 0.3);
+                check(&format!("Gyro {name}"), &mut |ui| _ = gyro.show(ui, &scene, &mut wide));
+                let mut latency = latency_tab::LatencyTab::default();
+                check(&format!("Latency {name}"), &mut |ui| latency.show(ui, &scene, d, &snap));
+                let mut device = device_tab::DeviceTab::default();
+                check(&format!("Device {name}"), &mut |ui| _ = device.show(ui, &scene, &hub, &online));
+                let mut reaction = reaction_page::ReactionPage::default();
+                let mut s = settings.reaction.clone();
+                check(&format!("Reaction {name}"), &mut |ui| reaction.show(ui, &mut s, &d.info, &d.live(), &pad));
+            }
+            let mut smash_tab = smash_tab::SmashTab::default();
+            for (view, name) in [(smash_tab::View::Measure, "Measurements"), (smash_tab::View::Practice, "Practice"), (smash_tab::View::Frames, "Frame data")] {
+                for (game, _) in Game::ALL {
+                    smash_tab.view = view;
+                    let mut smash = settings.smash.clone();
+                    smash.game = game;
+                    let functions = online.functions(&ctx, &settings.online);
+                    let lab = online.lab(&ctx, &d.info, &settings.online);
+                    let rate = d.live().rate.summary(Instant::now());
+                    let v = View::take(d, rate, &functions.profiles, false, true);
+                    let scene = Scene { info: &d.info, v: &v, s: &settings, lab: &lab, functions: &functions, pad: &pad, port: None, drops: 0 };
+                    check(&format!("{name} {game:?}"), &mut |ui| smash_tab.show(ui, &scene, &d.live(), &mut smash));
+                    // The instructions of a drill have to fit into the narrowest and an average window.
+                    if view == smash_tab::View::Practice && [780.0, 1100.0].contains(&width) {
+                        for drill in crate::practice::drills(game, smash.character(), smash.ucf, smash.shines) {
+                            smash.drill = drill.id.to_owned();
+                            check(&format!("{game:?} {}", drill.name), &mut |ui| smash_tab.show(ui, &scene, &d.live(), &mut smash));
+                        }
+                    }
+                }
+            }
+        }
+        keys.want(false, false);
+        mice.want(false, false);
+        if let Ok(to) = std::env::var("PADVOID_TEXTS") {
+            let all = crate::lang::ASKED.take().unwrap_or_default();
+            std::fs::write(format!("{to}-{lang:?}.txt"), all.into_iter().map(|t| t.replace('\n', "\\n") + "\n").collect::<String>()).unwrap();
+        }
+        assert!(found.is_empty(), "{} texts do not fit:\n{}", found.len(), found.join("\n"));
     }
 
     /// The mouse wheel must reach the end of every settings page, whatever lies under the mouse.
@@ -1098,7 +1631,7 @@ mod tests {
                 let screen = Rect::from_min_size(Pos2::ZERO, vec2(980.0, 260.0));
                 let input = RawInput { screen_rect: Some(screen), time: Some(time), events, ..Default::default() };
                 let mut out = ctx.run_ui(input, |ui| {
-                    CentralPanel::default().show(ui, |ui| page.show(ui, &mut settings, &cmd, &listener));
+                    CentralPanel::default().show(ui, |ui| page.show(ui, &mut settings, &cmd, &listener, &mut Updater::default()));
                 });
                 out.textures_delta.clear();
                 first_text(&out.shapes)

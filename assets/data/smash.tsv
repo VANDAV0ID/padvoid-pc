@@ -1,0 +1,200 @@
+# game, character, jump squat, initial dash, initial dash after a turn, running speed, full hop, short hop, last DACUS frame
+# From the tables of SmashWiki (Jump, Dash, Dash attack canceled up smash), read on 2026-12-27.
+64	Captain Falcon	4						
+64	Donkey Kong	6						
+64	Fox	3						
+64	Jigglypuff	6						
+64	Kirby	3						
+64	Link	7						
+64	Luigi	3						
+64	Mario	3						
+64	Ness	3						
+64	Pikachu	3						
+64	Samus	3						
+64	Yoshi	5						
+brawl	Bowser	8	14		1.527	32.9		7
+brawl	Captain Falcon	5	16		2.18	37.3		4
+brawl	Charizard	6	11		1.8	27.9		5
+brawl	Diddy Kong	4	11		1.721	41.2		3
+brawl	Donkey Kong	6	16		1.622	35.8		5
+brawl	Falco	6	12		1.432	50.5		5
+brawl	Fox	4	11		2.08	34.3		3
+brawl	Ganondorf	7	16		1.16	25.5		6
+brawl	Ice Climbers	4	14		1.388	34.7		3
+brawl	Ike	6	11		1.371	29.4		5
+brawl	Ivysaur	5	11		1.5	32.3		4
+brawl	Jigglypuff	6	14		1.1	19.8		5
+brawl	King Dedede	6	11		1.22	33.2		5
+brawl	Kirby	4	13		1.371	25.4		3
+brawl	Link	7	13		1.328	27.6		6
+brawl	Lucario	5	11		1.414	37.6		4
+brawl	Lucas	5	11		1.5	29.5		4
+brawl	Luigi	5	11		1.34	41.3		4
+brawl	Mario	5	11		1.5	31.8		4
+brawl	Marth	5	17		1.7	33.7		4
+brawl	Meta Knight	4	13		1.847	28.9		3
+brawl	Mr. Game & Watch	5	9		1.553	27.5		4
+brawl	Ness	5	14		1.393	34.5		4
+brawl	Olimar	5	11		1.4	33.7		4
+brawl	Peach	5	16		1.35	30.0		4
+brawl	Pikachu	4	14		1.765	34.1		3
+brawl	Pit	5	13		1.583	30.3		4
+brawl	R.O.B.	5	11		1.5	37.8		4
+brawl	Samus	4	9		1.445	35.2		3
+brawl	Sheik	4	8		1.92	38.6		3
+brawl	Snake	9	13		1.35	21.6		8
+brawl	Sonic	5	11		3.5	34.1		4
+brawl	Squirtle	4	11		1.37	35.4		3
+brawl	Toon Link	5	13		1.65	33.5		4
+brawl	Wario	6	13		1.35	30.3		5
+brawl	Wolf	5	11		1.4	32.0		4
+brawl	Yoshi	6	15		1.68	36.1		5
+brawl	Zelda	6	16		1.224	31.6		5
+brawl	Zero Suit Samus	4	13		1.93	44.2		3
+4	Bayonetta	4	11		1.6	39.0	21.4	
+4	Bowser	8	14		1.792	33.0	15.7	
+4	Bowser Jr.	6	11		1.424	34.4	16.6	
+4	Captain Falcon	5	16		2.32	37.3	18.0	
+4	Charizard	7	11		2	32.0	15.4	
+4	Cloud	4	11		1.97	32.5	17.0	
+4	Corrin	6	8		1.45	33.0	16.0	
+4	Dark Pit	5	13		1.66215	31.0	15.0	
+4	Diddy Kong	4	11		1.824	41.2	19.9	
+4	Donkey Kong	6	16		1.7031	34.0	17.3	
+4	Dr. Mario	5	11		1.3312	29.4	14.2	
+4	Duck Hunt	4	11		1.63	34.0	16.5	
+4	Falco	6	12		1.472	50.5	17.3	
+4	Fox	4	11		2.184	35.0	16.4	
+4	Ganondorf	7	16		1.218	25.5	12.2	
+4	Greninja	4	11		2.08	46.0	22.1	
+4	Ike	7	11		1.5	29.9	16.0	
+4	Jigglypuff	6	14		1.155	19.8	11.3	
+4	King Dedede	6	11		1.36	32.8	16.0	
+4	Kirby	4	13		1.57	25.4	12.2	
+4	Link	7	11		1.3944	27.8	13.4	
+4	Little Mac	5	16		2.24	26.0	12.5	
+4	Lucario	5	11		1.55	37.6	18.2	
+4	Lucas	5	11		1.5	29.4	13.0	
+4	Lucina	5	17		1.785	33.7	16.3	
+4	Luigi	5	11		1.5	44.0	20.0	
+4	Mario	5	11		1.6	36.3	17.5	
+4	Marth	5	17		1.785	33.7	16.3	
+4	Mega Man	4	11		1.456	32.8	11.5	
+4	Meta Knight	4	13		1.9	32.0	13.9	
+4	Mewtwo	5	11		2.05	31.1	17.5	
+4	Mii Brawler	5	11		1.72	35.0	17.0	
+4	Mii Gunner	6	9		1.3	32.0	17.5	
+4	Mii Swordfighter	7	13		1.5	28.3	15.0	
+4	Mr. Game & Watch	5	9		1.5264	27.5	13.3	
+4	Ness	5	14		1.46265	34.5	16.7	
+4	Olimar	5	11		1.47	33.5	16.2	
+4	Pac-Man	5	11		1.52	34.1	16.5	
+4	Palutena	5	14		1.888	35.9	17.3	
+4	Peach	5	16		1.4175	30.0	14.5	
+4	Pikachu	4	14		1.85325	35.5	17.1	
+4	Pit	5	13		1.66215	31.0	15.0	
+4	R.O.B.	5	11		1.568	38.0	18.4	
+4	Robin	7	17		1.15	33.2	16.0	
+4	Rosalina & Luma	5	16		1.632	40.0	19.4	
+4	Roy	5	17		1.95	31.0	13.0	
+4	Ryu	5	11		1.6	26.0	15.0	
+4	Samus	4	9		1.504	37.0	18.0	
+4	Sheik	4	8		2.016	39.0	18.8	
+4	Shulk	5	11		1.52	34.8	16.9	
+4	Sonic	5	11		3.5	35.0	16.9	
+4	Toon Link	5	13		1.7325	33.8	16.3	
+4	Villager	5	14		1.27	32.5	15.7	
+4	Wario	6	13		1.5	30.5	14.7	
+4	Wii Fit Trainer	5	16		1.696	35.6	17.2	
+4	Yoshi	6	15		1.86	36.1	17.4	
+4	Zelda	6	16		1.3	31.6	15.2	
+4	Zero Suit Samus	4	13		2.1	44.5	21.4	
+ultimate	Banjo & Kazooie	3	10	12	2.18	29.8	17.8	
+ultimate	Bayonetta	3	10	12	1.76	39.0	21.4	
+ultimate	Bowser	3	13	15	1.971	33.0	15.7	
+ultimate	Bowser Jr.	3	10	12	1.566	34.4	16.6	
+ultimate	Byleth	3	10	12	1.43	26.5	14.0	
+ultimate	Captain Falcon	3	15	17	2.552	37.3	18.0	
+ultimate	Charizard	3	10	12	2.2	32.0	15.4	
+ultimate	Chrom	3	10	12	2.145	31.0	13.0	
+ultimate	Cloud	3	10	12	2.167	32.5	17.0	
+ultimate	Corrin	3	7	9	1.595	33.0	16.0	
+ultimate	Daisy	3	15	17	1.595	30.0	14.5	
+ultimate	Dark Pit	3	12	14	1.828	31.0	15.0	
+ultimate	Dark Samus	3	10	15	1.654	37.0	18.0	
+ultimate	Diddy Kong	3	10	12	2.006	41.2	19.9	
+ultimate	Donkey Kong	3	15	17	1.873	34.0	17.3	
+ultimate	Dr. Mario	3	10	12	1.397792	30.9	13.4	
+ultimate	Duck Hunt	3	10	12	1.793	34.0	16.5	
+ultimate	Falco	3	11	13	1.619	50.5	17.3	
+ultimate	Fox	3	10	12	2.402	35.0	16.4	
+ultimate	Ganondorf	3	15	17	1.34	25.5	12.2	
+ultimate	Greninja	3	10	12	2.288	46.0	22.1	
+ultimate	Hero	3	10	12	1.84	29.0	15.5	
+ultimate	Ice Climbers	3	13	10	1.53	34.7	16.8	
+ultimate	Ike	3	10	12	1.507	29.9	16.0	
+ultimate	Incineroar	3	10	12	1.18	31.6	14.4	
+ultimate	Inkling	3	10	12	1.925	33.0	17.5	
+ultimate	Isabelle	3	10	12	1.48	32.5	15.7	
+ultimate	Ivysaur	3	10	12	1.595	32.2	15.6	
+ultimate	Jigglypuff	3	13	15	1.271	19.8	11.3	
+ultimate	Joker	3	10	12	2.06	32.5	14.2	
+ultimate	Kazuya	7	10	12	1.55	18.0	12.0	
+ultimate	Ken	3	10	12	1.76	26.0	15.0	
+ultimate	King Dedede	3	10	12	1.496	32.9	16.0	
+ultimate	King K. Rool	3	10	12	1.485	33.0	13.5	
+ultimate	Kirby	3	12	14	1.727	25.4	12.2	
+ultimate	Link	3	12	14	1.534	27.8	13.4	
+ultimate	Little Mac	3	15	17	2.464	26.0	12.5	
+ultimate	Lucario	3	10	12	1.705	37.6	18.2	
+ultimate	Lucas	3	10	12	1.65	29.4	13.0	
+ultimate	Lucina	3	10	12	1.964	33.7	16.3	
+ultimate	Luigi	3	10	12	1.65	44.0	20.0	
+ultimate	Mario	3	10	12	1.76	36.3	17.5	
+ultimate	Marth	3	10	12	1.964	33.7	16.3	
+ultimate	Mega Man	3	10	12	1.602	32.8	11.5	
+ultimate	Meta Knight	3	12	14	2.09	32.0	13.9	
+ultimate	Mewtwo	3	10	12	2.255	31.1	17.5	
+ultimate	Mii Brawler	3	10	12	1.92	35.0	17.0	
+ultimate	Mii Gunner	3	8	10	1.37	30.9	14.6	
+ultimate	Mii Swordfighter	3	12	14	1.58	28.3	12.3	
+ultimate	Min Min	3	10	12	1.55	30.7	16.0	
+ultimate	Mr. Game & Watch	3	8	10	1.679	27.5	13.3	
+ultimate	Mythra	3	10	12	2.41	30.8	15.6	
+ultimate	Ness	3	13	15	1.609	34.5	16.6	
+ultimate	Olimar	3	10	12	1.617	33.5	16.2	
+ultimate	Pac-Man	3	10	12	1.672	34.1	16.5	
+ultimate	Palutena	3	10	12	2.077	35.9	17.3	
+ultimate	Peach	3	15	17	1.595	30.0	14.5	
+ultimate	Pichu	3	10	12	1.892	36.8	17.4	
+ultimate	Pikachu	3	13	15	2.039	35.5	17.1	
+ultimate	Piranha Plant	3	10	12	1.72	37.4	17.5	
+ultimate	Pit	3	12	14	1.828	31.0	15.0	
+ultimate	Pyra	3	10	12	1.38	26.3	15.2	
+ultimate	R.O.B.	3	10	12	1.725	38.0	18.4	
+ultimate	Richter	3	10	12	1.52	30.0	18.0	
+ultimate	Ridley	3	10	12	2.2	34.0	14.2	
+ultimate	Robin	3	16	18	1.265	33.2	16.0	
+ultimate	Rosalina & Luma	3	15	17	1.795	40.0	19.4	
+ultimate	Roy	3	10	12	2.145	31.0	13.0	
+ultimate	Ryu	3	10	12	1.6	26.0	15.0	
+ultimate	Samus	3	10	12	1.654	37.0	18.0	
+ultimate	Sephiroth	3	10	12	1.86	30.5	10.0	
+ultimate	Sheik	3	7	9	2.42	39.0	18.8	
+ultimate	Shulk	3	10	12	1.672	33.5	16.8	
+ultimate	Simon	3	10	12	1.52	30.0	18.0	
+ultimate	Snake	3	10	12	1.595	21.6	13.7	
+ultimate	Sonic	3	10	12	3.85	35.0	16.9	
+ultimate	Sora	3	10	12	1.58	30.0	17.2	
+ultimate	Squirtle	3	10	12	1.76	35.4	17.0	
+ultimate	Steve	3	10	12	1.45	16.5	10.0	
+ultimate	Terry	3	10	12	1.72	27.0	15.2	
+ultimate	Toon Link	3	12	14	1.906	33.8	16.3	
+ultimate	Villager	3	13	15	1.397	32.5	15.7	
+ultimate	Wario	3	12	14	1.65	30.5	14.7	
+ultimate	Wii Fit Trainer	3	15	17	1.866	35.6	17.2	
+ultimate	Wolf	3	10	12	1.54	32.0	15.4	
+ultimate	Yoshi	3	14	16	2.046	36.1	14.4	
+ultimate	Young Link	3	12	14	1.749	33.7	16.3	
+ultimate	Zelda	3	15	17	1.43	31.6	15.2	
+ultimate	Zero Suit Samus	3	12	14	2.31	44.5	21.4	

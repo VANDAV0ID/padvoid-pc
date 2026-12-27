@@ -107,7 +107,7 @@ fn article_title(f: Family) -> Option<&'static str> {
         Family::JoyCon => Some("Joy-Con"),
         Family::SteamDeck => Some("Steam_Deck"),
         Family::SteamController | Family::Stadia => None,
-        Family::GameCube => Some("GameCube_controller"),
+        Family::GameCube | Family::GcUltimate => Some("GameCube_controller"),
         Family::BoxController | Family::AnalogKeyboard | Family::XInputCompatible | Family::Generic => None,
     }
 }

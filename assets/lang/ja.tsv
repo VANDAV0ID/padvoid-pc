@@ -1,0 +1,798 @@
+# Japanese. English, a tab, then the translation. {} stands for a number or a name.
+Settings	設定
+Input viewer	入力ビューアー
+Keyboard	キーボード
+Mouse	マウス
+Reaction test	反応テスト
+Speedrunning	スピードラン
+Mods	改造
+Live	ライブ
+Sticks	スティック
+Latency	遅延
+Device	デバイス
+Looks	外観
+Special themes	特別テーマ
+Parts	パーツ
+Function	機能
+Hotkeys	ホットキー
+Online data	オンラインデータ
+Feedback	フィードバック
+About	このアプリについて
+Language	言語
+Looking for controllers	コントローラーを検索中
+1 controller connected	コントローラー 1 台接続中
+{} controllers connected	コントローラー {} 台接続中
+Paired, not connected	ペアリング済み、未接続
+Paired controllers that are off	電源オフのペアリング済みコントローラー
+Disabled	無効
+Enable	有効にする
+Disable {}?	{} を無効にしますか？
+Cancel	キャンセル
+Finish	完了
+Start	開始
+Stop	停止
+Reset	リセット
+Default	標準
+None	なし
+Unknown	不明
+Automatic	自動
+Automatic ({})	自動（{}）
+Disconnect {} wireless	無線 {} 台を切断
+Copy details	詳細をコピー
+Details copied.	詳細をコピーしました。
+No controller is connected.	コントローラーが接続されていません。
+No wireless controller is connected.	無線コントローラーが接続されていません。
+Battery {}	バッテリー {}
+Connection	接続
+Connected at	接続先
+Driver	ドライバー
+Version	バージョン
+Type	種類
+Input method	入力方式
+Kind	種別
+Identity	識別情報
+Manufacturer	メーカー
+Serial number	シリアル番号
+Bluetooth address	Bluetooth アドレス
+Vendor ID	ベンダー ID
+Product ID	製品 ID
+Device ID	デバイス ID
+Not reported	情報なし
+Not found	見つかりません
+Not measured	未測定
+Not tested	未テスト
+Nothing yet	まだありません
+No data	データなし
+Left	左
+Right	右
+Up	上
+Down	下
+Up left	左上
+Up right	右上
+Down left	左下
+Down right	右下
+Left stick	左スティック
+Right stick	右スティック
+Left trigger	左トリガー
+Right trigger	右トリガー
+Right button	右ボタン
+Middle	中央
+Back	戻る
+Forward	進む
+Wheel	ホイール
+Buttons	ボタン
+Triggers	トリガー
+Gate	枠
+Gate: {}	枠：{}
+Deadzone	デッドゾーン
+Deadzone: {}	デッドゾーン：{}
+Angle	角度
+Tilt	傾き
+Average tilt	平均の傾き
+Pressed	押下中
+Presses	押した回数
+{} presses	{} 回
+1 press	1 回
+held	保持
+Last held for	最後の保持時間
+Last held for {}	最後の保持時間 {}
+best {}	最高 {}
+best {}/s	最高 {}/秒
+{} per minute	毎分 {}
+{} per second	毎秒 {}
+Per minute	毎分
+Per second	毎秒
+Clicks per second	毎秒クリック数
+Inputs per minute	毎分入力数
+inputs per minute	毎分入力数
+Press a button	ボタンを押す
+Last button	最後のボタン
+Set buttons	ボタンを設定
+Usual buttons	通常のボタン
+Press {} on your controller ({} of {})	コントローラーの {} を押す（{}/{}）
+Controller picture	コントローラー図
+Layout: {}	レイアウト：{}
+Vibration	振動
+Vibrate	振動させる
+Strong motor, left	強モーター、左
+Weak motor, right	弱モーター、右
+Brightness	明るさ
+Lights	ライト
+Gyroscope	ジャイロ
+Pitch	ピッチ
+Yaw	ヨー
+Roll	ロール
+Recenter	中央に戻す
+Correct drift	ドリフトを補正
+Drift at rest	静止時のドリフト
+Noise at rest	静止時のノイズ
+Polling rate	ポーリングレート
+Average	平均
+Average over	平均する時間
+Fastest	最速
+Slowest	最遅
+Shortest	最短
+Longest	最長
+Jitter	ジッター
+Since reset	リセット以降
+Resolution	分解能
+Resolution in bits	分解能（ビット）
+Data rate	データ量
+Interval	間隔
+Time between reports	レポートの間隔
+Average of {} s of input	入力 {} 秒の平均
+Move a stick to measure	スティックを動かして測定
+Move slowly	ゆっくり動かす
+{}% done	{}% 完了
+Supply voltage	電源電圧
+Signal voltages	信号電圧
+Stick values	スティックの値
+Movement at rest	静止時の動き
+Estimate	推定
+1 thing to look at	確認点 1 件
+{} things to look at	確認点 {} 件
+Ring test	リングテスト
+Snapback viewer	スナップバック表示
+Drift	ドリフト
+Center error	中心のずれ
+Circle error	円の誤差
+Average reach	平均の到達量
+Longest reach	最大の到達量
+Shortest reach	最小の到達量
+Furthest tilt by direction	方向ごとの最大の傾き
+Furthest left	左の最大
+Furthest right	右の最大
+Furthest up	上の最大
+Furthest down	下の最大
+Edge rolled	回した縁
+Center skip	中心の飛び
+Snapping	軸への吸着
+Asymmetry	非対称
+Even in all directions	全方向で均一
+Uneven by	不均一さ
+Middle of the ring, X and Y	リングの中心、X と Y
+Left-right against up-down	左右と上下
+Diagonals against straight	斜めと直線
+Turning left against right	左回りと右回り
+Rounds differ by	周ごとの差
+Deepest dip	最も深いくぼみ
+Roll along the ring, {}% done	リングに沿って回す、{}% 完了
+Waiting for a release	離すのを待っています
+Push the stick to its edge and let it snap back.	縁まで倒して、弾くように戻してください。
+Largest swing after	最大の揺れまで
+Still after	静止まで
+Not turned yet	まだ回していません
+Not finished	未完了
+Roll it first	先に回してください
+Roll it, {}	回す、{}
+{} rounds	{} 周
+{} times	{} 回
+Measured now	今回の測定
+Measured in the lab	研究所での測定
+Camera test	カメラテスト
+Compare two controllers	2 台を比較
+PadVoid display delay	PadVoid の表示遅延
+Wait for the next report	次のレポートまでの待ち
+Flick a stick	スティックを弾く
+Press both	両方を押す
+Start over	最初から
+No clear difference	はっきりした差なし
+Usual time	通常の時間
+Clean. No game notices this.	きれいです。気づくゲームはありません。
+Strong. Games see a short tilt to the other side.	強めです。ゲームには反対側への短い傾きが見えます。
+USB port	USB ポート
+Compare ports	ポートを比較
+Port	ポート
+Plugged into	接続場所
+On the same hub	同じハブ
+Hubs in between	途中のハブ
+Power it may use	使える電流
+Connected through a hub	ハブ経由で接続
+None found	見つかりません
+This port is a good choice	このポートで問題ありません
+Look up online	オンラインで調べる
+What is sent	送信される内容
+Low polling rate	ポーリングレートが低い
+Uneven gaps	間隔が不均一
+The connection was lost several times	接続が何度も切れました
+Highest polling rate	最大ポーリングレート
+Asks for {} Hz	{} Hz を要求
+Port {}	ポート {}
+{} on the PC	PC の {}
+{} (no own power)	{}（自己電源なし）
+Keys	キー
+Speed & latency	速度と遅延
+Hall effect	ホール効果
+Gaming	ゲーミング
+Guide	ガイド
+Keys tested	テスト済みキー
+Down now	現在押下中
+Most at once	同時押し最大
+Latest keys	最近のキー
+Press a key	キーを押す
+Press every key once. Each one that arrives gets a color.	各キーを 1 回ずつ押してください。届いたキーに色が付きます。
+Press some keys. PadVoid reads them only while this page is open and the window is in front. Nothing is saved.	キーをいくつか押してください。PadVoid はこのページが開いていてウィンドウが最前面のときだけ読み取ります。何も保存しません。
+Key travel	キーストローク
+Actuation point	作動点
+Rapid trigger	ラピッドトリガー
+Deepest	最も深い
+Travel and calibration	ストロークと調整
+Press a key slowly	キーをゆっくり押す
+Double presses	二重入力
+Opposite directions (SOCD)	反対方向（SOCD）
+Counter-strafing	カウンターストレイフ
+Buttons & wheel	ボタンとホイール
+Movement	動き
+Click & aim	クリックとエイム
+DPI & sensitivity	DPI と感度
+Move the mouse	マウスを動かす
+Double clicks	ダブルクリック
+Clicks	クリック
+Click speed	クリック速度
+Click to start	クリックして開始
+Click here	ここをクリック
+Click here as fast as you can	できるだけ速くクリック
+Click to try again	クリックでもう一度
+Your best	自己ベスト
+Best	ベスト
+Best: {}	ベスト：{}
+Best round	最高ラウンド
+Best average	最高平均
+Best second	最高の 1 秒
+Target {} of {}, {} missed	的 {}/{}、ミス {}
+Hold the left button here	ここで左ボタンを押し続ける
+Distance	距離
+Distance for a full turn	1 回転の距離
+Your game	ゲーム
+Sensitivity	感度
+Sizes	サイズ
+Pointer jumps	ポインターの飛び
+Angle snapping	角度補正
+Smoothing	スムージング
+Path of the last seconds	直近数秒の軌跡
+Movement of the last 3 seconds	直近 3 秒の動き
+Hands off	手を離す
+Watching	監視中
+Perfectly still	完全に静止
+Probably on	おそらくオン
+Measure the real DPI	実際の DPI を測る
+DPI in your software	ソフトの DPI
+Lift-off distance	リフトオフ距離
+Any button	どのボタンでも
+Average {}	平均 {}
+Your last runs: {}	直近の結果：{}
+Too early	早すぎ
+Get ready	準備
+Your turn	あなたの番
+Press any button as soon as the light comes on.	光ったらすぐにどれかのボタンを押してください。
+Press the button that is shown as soon as it appears. A wrong one does not count.	表示されたボタンをすぐに押してください。間違いは数えません。
+Practice	練習
+Measurements	測定
+Frame data	フレームデータ
+Character	キャラクター
+Success	成功
+Perfect	完璧
+Good	良い
+{} early	{} 早い
+{} late	{} 遅い
+Missed	ミス
+Wrong button	違うボタン
+Wrong direction	違う方向
+Search all characters	全キャラクターを検索
+Getting started	はじめに
+Exact times	正確な時間
+Glossary	用語集
+Tools	ツール
+Before a run: {} of {}	走る前に：{}/{}
+How PadVoid helps	PadVoid でできること
+Clear the list	リストを消去
+{} words	{} 語
+Frames and time	フレームと時間
+Frames per second	毎秒フレーム数
+Milliseconds	ミリ秒
+Frames	フレーム
+Measure a run from its video	動画からタイムを測る
+Controllers and rules	コントローラーとルール
+Check the sticks	スティックを確認
+Measure the delay	遅延を測る
+Count your mashing	連打を数える
+Sources:	出典：
+Controller mods	コントローラー改造
+All mods	すべての改造
+Where to get them	入手先
+Before you start	始める前に
+Before and after	改造前と改造後
+Every controller	すべてのコントローラー
+Everything	すべて
+Shell and grip	外装とグリップ
+Boards and power	基板と電源
+Weight and vibration	重さと振動
+Arcade and box	アーケードとボックス
+No tools	工具なし
+Screwdriver	ドライバー工具
+Steady hands	慎重な作業
+Soldering	はんだ付け
+Test the sticks	スティックをテスト
+Test shield drops	Shield Drop をテスト
+Test it live	ライブでテスト
+Test the delay	遅延をテスト
+Look at the device	デバイスを見る
+Good questions for a seller	販売者への良い質問
+In tournaments	大会では
+Save as before	改造前として保存
+Forget	記録を消す
+Nothing saved yet	まだ保存なし
+Saved on {}	保存日 {}
+Before	前
+Now	今
+Difference	差
+The same	同じ
+Better by {}	{} 改善
+Worse by {}	{} 悪化
+{}: off center after release	{}：離した後のずれ
+{}: way to the edge	{}：縁までの距離
+{}: uneven circle	{}：円のゆがみ
+{}: snapback	{}：スナップバック
+{}: furthest value	{}：最大値
+Search, for example drift or soldering	検索（例：drift、soldering）
+Nothing found. Try another word or another controller.	見つかりません。別の言葉やコントローラーを試してください。
+Hall effect sticks	ホール効果スティック
+TMR sticks	TMR スティック
+Stick calibration	スティックの調整
+Notches	ノッチ
+Snapback module	スナップバック用モジュール
+New stick box	新しいスティックボックス
+Other stick caps	別のスティックキャップ
+Tension rings	テンションリング
+Smooth gate	なめらかな枠
+Eight-sided gate	八角形の枠
+New N64 stick	新しい N64 スティック
+Mouse click buttons	マウスクリック式ボタン
+Tactile Z button	クリック感のある Z ボタン
+Recessed buttons	低くしたボタン
+Clicky button kits	クリックボタンキット
+Back buttons	背面ボタン
+D-pad tape	十字キーのテープ
+Another D-pad	別の十字キー
+Fresh rubber pads	新しいラバーパッド
+Other key switches	別のキースイッチ
+Trigger plugs	トリガープラグ
+Trigger springs	トリガースプリング
+Clicky triggers	クリック式トリガー
+Trigger stops	トリガーストップ
+Trigger extenders	トリガー延長パーツ
+New shell	新しい外装
+Paint and dye	塗装と染色
+Grips	グリップ
+Accessibility parts	アクセシビリティ部品
+PhobGCC board	PhobGCC 基板
+Wireless kits	無線化キット
+Open arcade board	オープンなアーケード基板
+USB-C port	USB-C ポート
+Another cable	別のケーブル
+Larger battery	大きなバッテリー
+Vibration motors out	振動モーターを外す
+Main color	メインカラー
+Accent color	アクセントカラー
+Colors	色
+Color themes	カラーテーマ
+My own colors	自分の色
+RGB color cycle	RGB サイクル
+Shape and effects	形と効果
+Corner radius	角の丸み
+Size of everything	全体の大きさ
+Stick circle size	スティック円の大きさ
+Line width	線の太さ
+Stick trail	スティックの軌跡
+Stick outline	スティックの外周
+Glow around stick lines	スティック線の光
+Drawn controller	コントローラーの絵
+Own controller color	コントローラー専用の色
+Original button colors	ボタン本来の色
+Decorations	飾り
+Show decorations	飾りを表示
+Follow the calendar	カレンダーに合わせる
+Amount	量
+Seasons	季節
+Holidays	祝日
+Games	ゲーム
+Movies	映画
+Countries	国
+Memes	ミーム
+Humor	ユーモア
+Remarks and odd units	ひとことと変な単位
+Norwegian humor	ノルウェー流ユーモア
+Today: {}	今日：{}
+Notifications and updates are off	通知と更新はオフです
+Remarks about odd results	異常な結果の注意
+Keep above other windows	他のウィンドウの上に表示
+Keep PadVoid above other windows	PadVoid を他のウィンドウの上に表示
+Use hotkeys	ホットキーを使う
+Combinations	組み合わせ
+Controller combinations	コントローラーの組み合わせ
+Show or hide PadVoid	PadVoid を表示または隠す
+Open or close the input viewer	入力ビューアーを開閉
+Open input viewer	入力ビューアーを開く
+Select the next controller	次のコントローラーを選ぶ
+Disconnect all wireless controllers	すべての無線コントローラーを切断
+Disconnect the selected controller	選択中のコントローラーを切断
+Reset readings	測定をリセット
+Window for OBS	OBS 用ウィンドウ
+Background	背景
+Green	緑
+Blue	青
+Magenta	マゼンタ
+Red	赤
+Hue	色相
+Saturation	彩度
+Window	ウィンドウ
+Title bar	タイトルバー
+Settings file	設定ファイル
+Downloaded data	ダウンロード済みデータ
+Smash page	Smash ページ
+Live tab	ライブタブ
+Sticks tab	スティックタブ
+Latency tab	遅延タブ
+Device tab	デバイスタブ
+Other tabs and lists	その他のタブとリスト
+Good to include	添えると助かる情報
+Made by VANDAV0ID and Claude	制作：VANDAV0ID と Claude
+Copy Discord name	Discord 名をコピー
+Open gamepadla.com	gamepadla.com を開く
+Open gamepadcontroller.com	gamepadcontroller.com を開く
+Update number every	数字の更新間隔
+Hold for	保持時間
+Inner deadzone	内側のデッドゾーン
+last 1	直近 1
+Move	技
+Force	力
+Travel	ストローク
+How it works	仕組み
+How a switch feels	スイッチの感触
+Layout	レイアウト
+Movement tech	移動テクニック
+Grabs	つかみ
+Aerials	空中攻撃
+Dodges	回避
+Specials	必殺技
+Ground attacks	地上攻撃
+Your choice	自分で選ぶ
+Safe	安全
+Total	合計
+Spread	ばらつき
+Controller	コントローラー
+Circle	円
+Square	四角
+Stick	スティック
+Comparison	比較
+Stick zones	スティックの範囲
+Steps	手順
+Global hotkeys	グローバルホットキー
+Good to know	豆知識
+If something is wrong	問題があるとき
+What it shows	表示内容
+Connector	コネクター
+Wireless receiver	無線レシーバー
+Debounce time	デバウンス時間
+Scan rate	スキャンレート
+Fastest repeat	最速の連続入力
+Held for	保持時間
+Lets go after	離すまで
+English is the default. Choose another language here, and everything changes at once.	標準は英語です。ここで別の言語を選ぶと、すぐに切り替わります。
+Longer explanations, game terms and jokes can stay in English.	長い説明、ゲーム用語、冗談は英語のままの場合があります。
+Disconnect	切断
+Disable	無効にする
+Switch off	電源を切る
+Read	読み取る
+Signal X	信号 X
+Signal Y	信号 Y
+furthest {}	最大 {}
+Adapter port {}	アダプターのポート {}
+Not reached yet	未到達
+Functions to test on this controller	このコントローラーで試す機能
+Centered	中央
+Press it	押す
+Both pressed	両方押下
+No motors	モーターなし
+Movement detected	動きを検出
+Turn the controller	コントローラーを回す
+Skip	スキップ
+Reset all settings	すべての設定をリセット
+Restore default looks	外観を標準に戻す
+Restore default hotkeys	ホットキーを標準に戻す
+Press the keys	キーを押す
+Hold two or more buttons	2 つ以上のボタンを押し続ける
+Use my own colors	自分の色を使う
+A special theme is on	特別テーマが有効です
+{} covers the colors below.	{} が下の色を覆っています。
+Slower than it could be	本来より遅い
+Reports arrive unevenly	レポートの間隔が不均一
+The connection was lost once	接続が 1 回切れました
+The battery is nearly empty	バッテリー残量がわずかです
+{} pressed twice by itself, {} times	{} が勝手に二度押し、{} 回
+{} has been down for a long time	{} が長く押されたままです
+If nobody holds it, the button is stuck.	誰も押していなければ、ボタンが引っかかっています。
+No ring noticed	リングが見つかりません
+The ring is very tight	リングがとてもきつい
+Roll both ways	両方向に回す
+Roll 3 rounds	3 周回す
+Press every button	すべてのボタンを押す
+Press and let go	押して離す
+No key depth yet	キーの深さはまだありません
+Move a stick	スティックを動かす
+Stick delay	スティックの遅延
+Button delay	ボタンの遅延
+Push both	両方を倒す
+Press now	今押す
+Wait for the flash	光を待つ
+Click Start.	「開始」をクリック。
+This round starts again.	このラウンドをやり直します。
+Too late	遅すぎ
+Wrong way	逆方向
+Your average	あなたの平均
+New best average	新しい最高平均
+You win	勝ち
+You lose	負け
+{} in a row	{} 回連続
+Your curve	あなたの曲線
+No button	ボタンなし
+No direction	方向なし
+Too much	大きすぎ
+Good timing	良いタイミング
+Left and right	左と右
+Up and down	上と下
+Draw fast circles	速く円を描く
+Buttons and wells	ボタンとくぼみ
+Filled body	塗りつぶした本体
+Lines and symbols	線と記号
+Layout and window	レイアウトとウィンドウ
+Measure first	まず測る
+Words worth knowing	知っておきたい言葉
+World record	世界記録
+Look up again	もう一度調べる
+Read on Wikipedia	Wikipedia で読む
+Works with {}.	{} で動作します。
+Tested with {}	{} でテスト済み
+Held for {} ms	{} ms 保持
+{} ms later	{} ms 後
+{} of the last {}	{} 回（直近 {} 回中）
+{} units	{} 単位
+{} steps	{} 段階
+Shield, stick left or right	シールド、スティックを左か右へ
+Curve down the gate	枠に沿って下へ回す
+left	左
+right	右
+Slippi mode	Slippi モード
+The {} stick rests at {}	スティック（{}）：静止時に {}
+The {} stick only reaches {}	スティック（{}）：{} までしか届かない
+The {} trigger rests at {}	トリガー（{}）：静止時に {}
+The {} trigger stops at {}	トリガー（{}）：{} で止まる
+The {} stick swings back by {}	スティック（{}）：{} 振り戻る
+The circle sits {} too far {}	円が {} ずれています：{}
+A dip of {} near {}°	{} のくぼみ、{}° 付近
+A bump of {} near {}°	{} のふくらみ、{}° 付近
+Diagonals read {} further	斜めが {} 長い
+Diagonals read {} shorter	斜めが {} 短い
+The wheel jumped back {} times	ホイールが {} 回逆戻り
+The mouse seems to straighten lines	マウスが線をまっすぐにしているようです
+up	上
+down	下
+{} at {}°	{}, {}°
+{} and {}	{} / {}
+{} to {} ms over {}	{}〜{} ms、{}
+You	あなた
+points	点
+Speedrunning Tech	スピードランの技
+KBM viewer	KBMビューアー
+Open KBM viewer	KBMビューアーを開く
+Open or close the KBM viewer	KBMビューアーを開く／閉じる
+Keyboard and mouse for OBS	OBS用のキーボードとマウス
+Keys, mouse and window	キー、マウス、ウィンドウ
+Keys and buttons	キーとボタン
+Mouse to the left of the keys	マウスをキーの左に置く
+Movement of the mouse	マウスの動き
+Off leaves only the values, which then fill the window.	オフにすると数値だけが残り、ウィンドウいっぱいに表示されます。
+Turning controller	回るコントローラー
+For controllers that send motion data.	モーションデータを送るコントローラー用です。
+Gyro tab	ジャイロのタブ
+No motion data	モーションデータなし
+Position	位置
+Speed of turning	回転の速さ
+Quality	品質
+Spirit level	水準器
+Full turn test	一回転テスト
+Aiming with the gyro	ジャイロで狙う
+Center the pointer	ポインターを中央へ
+Fastest turn	最速の回転
+Strongest shake	最も強い揺れ
+By topic	テーマ別
+Easiest first	簡単な順
+Hardest first	難しい順
+Quickest first	早く終わる順
+Very easy	とても簡単
+Easy	簡単
+Medium	ふつう
+Hard	難しい
+For experts	上級者向け
+Without soldering	はんだ付けなし
+A day	1日
+What makes Brawl special	Brawlならではの点
+What makes Smash 4 special	Smash 4ならではの点
+What makes Ultimate special	Ultimateならではの点
+No controller	コントローラーなし
+Two walls	2枚の壁
+Full tilt counts as	最大に倒した値
+Speed	速さ
+Height	高さ
+Highest speed	最高速度
+Presses of A per second	1秒あたりのA
+Jumps in a row	連続ジャンプ
+Last chain	前回の連続
+The first frame that works	最初の有効フレーム
+Later frames that work	その後の有効フレーム
+Center	中央
+Full speed	全速
+Full tilt	最大の傾き
+Your last tries	最近の挑戦
+{} of {}, {} perfect, best streak {}	{} / {}、完璧 {}、最高連続 {}
+Long jump	はばとび
+Slide kick	スライディングキック
+Wall kick	かべキック
+Double jump	2段ジャンプ
+Triple jump	3段ジャンプ
+Running	走っている
+Standing	立っている
+Landing	着地
+On the ground	地上
+1 frame	1フレーム
+{} frames	{}フレーム
+{} after landing.	着地後 {}。
+{} after the jump.	ジャンプ後 {}。
+{} too late.	{} 遅い。
+ESS position	ESSの位置
+Link walks	リンクが歩く
+Held now	今の保持
+The last four seconds	直近の4秒
+Soft drift	ソフトドリフト
+Soft	ソフト
+Kart	カート
+Bike	バイク
+Blue sparks	青い火花
+Orange sparks	オレンジの火花
+Until the next sparks	次の火花まで
+Let go now	今離す
+Length of the drift	ドリフトの長さ
+In the soft range	ソフトの範囲内
+At full charge	最大チャージ中
+The line of your drift	ドリフトのライン
+This drift	今回のドリフト
+Charge	チャージ
+What is known	わかっていること
+Decompiled source code	デコンパイルされたソースコード
+{} ±{} frames	{} ±{}フレーム
+Just play. Every trick that PadVoid recognizes appears here by itself.	そのまま遊ぶだけ。PadVoidが見分けた技は、ここに自動で並びます。
+Nobody has published this value. Change it to what works for you in the game.	この値は公開されていません。ゲームでうまくいく値に変えてください。
+exactly 1 frame	ちょうど1フレーム
+now	今
+{} of {}	{} / {}
+Run away from the stairs	階段から離れて走る
+A one frame later	1フレーム後にA
+Pull the stick back	スティックを後ろへ倒す
+Keep Z down and mash A	Zを押したままAを連打
+Through the door	ドアを通り抜ける
+Run at full speed	全速力で走る
+Jump and keep A down	ジャンプしてAを押したまま
+Land and keep running	着地して走り続ける
+Ease the stick	スティックをゆるめる
+Run at the wall	壁に向かって走る
+Fly into the wall	壁に飛び込む
+A on the next frame	次のフレームでA
+Run away from the ledge	足場から離れて走る
+Flick the stick back	スティックを素早く後ろへ
+Land on the ledge	足場に着地
+BLJ on stairs	階段でBLJ
+First-frame wall kick	1フレーム目のかべキック
+Free run	自由に走る
+Side flip	よこちゅうがえり
+Every landing	着地ごと
+Your last attempt in frames	前回の結果（フレーム）
+Last time at the door	前回ドアに着いたとき
+Highest climb	最高の高さ
+Ledges reached	届いた足場
+First frames in a row	1フレーム目の連続
+{}, best {}	{}、最高{}
+Your stick, as the game reads it	ゲームが読み取るスティック
+What each step of the stick does	スティックの各段階の効果
+Step	段階
+Charge per frame	毎フレームのチャージ
+Turn	曲がり
+What the series does	シリーズの他の作品
+Game	ゲーム
+Mini-turbos at	ミニターボの条件
+Holding the soft drift	ソフトドリフトを保つ
+Tilt to the side	横への傾き
+Angle from straight up, at the edge	縁での真上からの角度
+Fastest blue sparks	最速の青い火花
+Fastest orange sparks	最速のオレンジの火花
+Is it measured?	測定値？
+No, an estimate	いいえ、推定値
+by vehicle	マシンによる
+not published	非公開
+same for all	すべて同じ
+{} to {}, by the tilt	{}～{}、傾きによる
+Harder than needed	必要以上に強い
+Charges slowly	チャージが遅い
+Drift to the right	右へのドリフト
+Drift to the left	左へのドリフト
+No drift	ドリフトなし
+Angle from up or down	上下からの角度
+Compact: outline pad	コンパクト：輪郭パッド
+Compact: solid pad	コンパクト：塗りつぶしパッド
+Compact: arrows and letters	コンパクト：矢印と文字
+Compact: GameCube, one row	コンパクト：GameCube、1列
+Compact: GameCube, block	コンパクト：GameCube、ブロック
+Compact: N64, wide	コンパクト：N64、横長
+Compact: N64, block	コンパクト：N64、ブロック
+Compact: N64, one row	コンパクト：N64、1列
+Compact: NES in lines	コンパクト：線画のNES
+Compact: SNES in lines	コンパクト：線画のSNES
+Compact: N64 in lines	コンパクト：線画のN64
+Compact: GameCube in lines	コンパクト：線画のGameCube
+Compact: Classic Controller in lines	コンパクト：線画のClassic Controller
+Dark buttons in compact layouts	コンパクトでは暗いボタン
+Easier to see on a bright game. Off lets the game show through.	明るいゲームでも見やすくなります。オフにするとゲームが透けて見えます。
+Always on in compact layouts. Colors that OBS would remove become paler.	コンパクトでは常にオン。OBSが消してしまう色は薄くなります。
+Updates	アップデート
+No check yet	まだ確認していません
+Looking for a new version	新しいバージョンを探しています
+PadVoid was updated to {}	PadVoidを{}に更新しました
+PadVoid is up to date	PadVoidは最新です
+PadVoid {} is available	PadVoid {}があります
+PadVoid {} is ready	PadVoid {}の準備ができました
+PadVoid {} is here	PadVoid {}が出ました
+Downloading PadVoid {}: {}%	PadVoid {}をダウンロード中：{}%
+It was downloaded and checked, and starts the next time you open PadVoid.	ダウンロードと確認が済みました。次にPadVoidを開くと使われます。
+The update did not work this time	今回は更新できませんでした
+Restart and update	再起動して更新
+Update now	今すぐ更新
+Check now	今すぐ確認
+What is new	新機能
+Look for new versions	新しいバージョンを探す
+PadVoid asks GitHub when it starts, at most every six hours.	PadVoidは起動時にGitHubへ問い合わせます。多くても6時間に1回です。
+Install them automatically	自動でインストール
+PadVoid downloads a new version, checks it and uses it from the next start on. Your settings stay as they are.	PadVoidは新しいバージョンをダウンロードして確認し、次の起動から使います。設定はそのままです。
+On this system, PadVoid only tells you about a new version.	このシステムでは、新しいバージョンをお知らせするだけです。
+GitHub sees the same two things when PadVoid looks for a new version. You can turn that off under About.	PadVoidが新しいバージョンを探すとき、GitHubにも同じ2つが見えます。「このアプリについて」でオフにできます。
+no internet connection	インターネットに接続していません
+the server refused the request	サーバーが要求を拒否しました
+the server took too long to answer	サーバーの応答に時間がかかりすぎました
+GitHub sent something unexpected	GitHubから予期しない応答がありました
+the newest release has no usable version number	最新リリースに使えるバージョン番号がありません
+there is no program file for this PC	このPC用のプログラムファイルがありません
+there is no folder for it	保存するフォルダーがありません
+Windows does not let PadVoid change its own folder	WindowsがPadVoidのフォルダーの変更を許可していません
+the download is not complete	ダウンロードが完了していません
+the download does not match its checksum	ダウンロードがチェックサムと一致しません
+the new version does not start on this PC	新しいバージョンがこのPCで起動しません
+the old versions could not be removed	古いバージョンを削除できませんでした
+{} or {}	{}または{}

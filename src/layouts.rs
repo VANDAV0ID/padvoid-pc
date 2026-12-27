@@ -35,6 +35,7 @@ pub enum Shape {
     Sn30Pro,
     Wheel,
     GameCube,
+    GcUltimate,
     Fightstick,
     Leverless,
     FlightStick,
@@ -45,6 +46,24 @@ pub enum Shape {
     Frame1,
     Plateau,
     Cubstraption,
+    /// Small designs of thick lines. The first one also stands for those of earlier versions.
+    #[serde(
+        alias = "Tiles", alias = "Line", alias = "Rings", alias = "Piano", alias = "Honeycomb", alias = "Hands", alias = "Tower",
+        alias = "Diamonds", alias = "Radar", alias = "Wings", alias = "Pressed"
+    )]
+    OutlinePad,
+    SolidPad,
+    Letters,
+    CubeRow,
+    CubeBlock,
+    Wide64,
+    Block64,
+    Row64,
+    NesIcon,
+    SnesIcon,
+    Icon64,
+    CubeIcon,
+    ClassicIcon,
     /// No picture, only the axes.
     Axes,
 }
@@ -53,7 +72,7 @@ impl Shape {
     /// Everything that can be drawn. Xbox comes first, then the others by the number of people who
     /// use them on a PC. The order follows Valve's figures for Steam as far as they go, which are
     /// Xbox 59%, PlayStation 26% and Steam Deck 10%. The rest is an estimate.
-    pub const ALL: [Shape; 28] = [
+    pub const ALL: [Shape; 42] = [
         Shape::Xbox,
         Shape::Xbox360,
         Shape::DualSense,
@@ -72,6 +91,7 @@ impl Shape {
         Shape::Sn30Pro,
         Shape::Wheel,
         Shape::GameCube,
+        Shape::GcUltimate,
         Shape::Fightstick,
         Shape::Leverless,
         Shape::FlightStick,
@@ -82,6 +102,19 @@ impl Shape {
         Shape::Frame1,
         Shape::Plateau,
         Shape::Cubstraption,
+        Shape::OutlinePad,
+        Shape::SolidPad,
+        Shape::Letters,
+        Shape::CubeRow,
+        Shape::CubeBlock,
+        Shape::Wide64,
+        Shape::Block64,
+        Shape::Row64,
+        Shape::NesIcon,
+        Shape::SnesIcon,
+        Shape::Icon64,
+        Shape::CubeIcon,
+        Shape::ClassicIcon,
     ];
 
     pub fn label(self) -> &'static str {
@@ -105,6 +138,7 @@ impl Shape {
             Shape::Sn30Pro => "8BitDo SN30 Pro",
             Shape::Wheel => "Racing wheel",
             Shape::GameCube => "Nintendo GameCube",
+            Shape::GcUltimate => "GC Ultimate",
             Shape::Fightstick => "Fightstick",
             Shape::Leverless => "Leverless (Snack Box Micro)",
             Shape::FlightStick => "Flight stick",
@@ -115,6 +149,19 @@ impl Shape {
             Shape::Frame1 => "B0XX / Frame1",
             Shape::Plateau => "Granola Plateau",
             Shape::Cubstraption => "Cubstraption",
+            Shape::OutlinePad => "Compact: outline pad",
+            Shape::SolidPad => "Compact: solid pad",
+            Shape::Letters => "Compact: arrows and letters",
+            Shape::CubeRow => "Compact: GameCube, one row",
+            Shape::CubeBlock => "Compact: GameCube, block",
+            Shape::Wide64 => "Compact: N64, wide",
+            Shape::Block64 => "Compact: N64, block",
+            Shape::Row64 => "Compact: N64, one row",
+            Shape::NesIcon => "Compact: NES in lines",
+            Shape::SnesIcon => "Compact: SNES in lines",
+            Shape::Icon64 => "Compact: N64 in lines",
+            Shape::CubeIcon => "Compact: GameCube in lines",
+            Shape::ClassicIcon => "Compact: Classic Controller in lines",
             Shape::Axes => "No picture, list of axes",
         }
     }
@@ -126,7 +173,24 @@ impl Shape {
 
     /// Buttons that carry the names of a GameCube controller.
     pub fn has_gamecube_names(self) -> bool {
-        self.is_box() || self == Shape::GameCube
+        self.is_box() || matches!(self.model(), Shape::GameCube | Shape::GcUltimate)
+    }
+
+    /// A small design for a corner of the screen.
+    pub fn is_compact(self) -> bool {
+        use Shape::*;
+        self.model() != self || matches!(self, OutlinePad | SolidPad | Letters | ClassicIcon)
+    }
+
+    /// The large picture whose buttons a compact design shows.
+    pub fn model(self) -> Self {
+        match self {
+            Shape::CubeRow | Shape::CubeBlock | Shape::CubeIcon => Shape::GameCube,
+            Shape::Wide64 | Shape::Block64 | Shape::Row64 | Shape::Icon64 => Shape::N64,
+            Shape::NesIcon => Shape::Nes,
+            Shape::SnesIcon => Shape::Snes,
+            s => s,
+        }
     }
 
     fn is_playstation(self) -> bool {
@@ -217,6 +281,8 @@ pub fn guess(i: &DeviceInfo) -> Shape {
         Shape::Sn30Pro
     } else if has(&["ultimate 2"]) || has(&["8bitdo"]) && has(&["ultimate"]) {
         Shape::Ultimate2C
+    } else if has(&["gc ultimate"]) || word(&["gcu"]) || i.family == Family::GcUltimate {
+        Shape::GcUltimate
     } else if has(&["gamecube"]) || i.family == Family::GameCube {
         Shape::GameCube
     } else if has(&["n64", "nintendo 64"]) {
@@ -358,8 +424,10 @@ impl Pad {
             };
         }
         let usual = |f: Family| if self.family.is_playstation() || self.family.is_nintendo() { f } else { self.family };
-        let names = match self.shape {
+        let names = match self.shape.model() {
             Shape::Auto | Shape::Axes | Shape::FlightStick => self.family,
+            s if s.is_compact() => self.family,
+            Shape::GcUltimate => Family::GcUltimate,
             Shape::DualShock3 => Family::DualShock3,
             Shape::DualShock4 | Shape::Wheel => Family::DualShock4,
             Shape::DualSense | Shape::DualSenseEdge => Family::DualSense,
@@ -409,7 +477,7 @@ impl Pad {
             _ => usual(Family::XboxSeries),
         };
         // These have the letters of a GameCube controller, wherever the buttons sit.
-        if names == Family::GameCube
+        if matches!(names, Family::GameCube | Family::GcUltimate)
             && let Some(n) = ['A', 'B', 'X', 'Y'].into_iter().find(|n| gamecube_button(*n, self.family) == spot)
         {
             return n.into();
@@ -700,6 +768,18 @@ pub fn gamecube_button(name: char, family: Family) -> u8 {
 const PAD: [(u8, &str); 4] = [(btn::UP, "Up"), (btn::DOWN, "Down"), (btn::LEFT, "Left"), (btn::RIGHT, "Right")];
 
 fn spots(shape: Shape, family: Family) -> Vec<(u8, &'static str)> {
+    let missing: &[u8] = match shape {
+        Shape::OutlinePad | Shape::Letters => &[btn::GUIDE],
+        Shape::Block64 => &[btn::UP, btn::DOWN, btn::LEFT, btn::RIGHT],
+        Shape::Row64 => &[btn::UP, btn::DOWN, btn::LEFT, btn::RIGHT, btn::L1],
+        _ => &[],
+    };
+    let mut v = all_spots(shape.model(), family);
+    v.retain(|s| !missing.contains(&s.0));
+    v
+}
+
+fn all_spots(shape: Shape, family: Family) -> Vec<(u8, &'static str)> {
     let mut v: Vec<(u8, &'static str)> = Vec::new();
     let named = |list: &[(u8, &'static str)]| list.to_vec();
     match shape {
@@ -714,6 +794,14 @@ fn spots(shape: Shape, family: Family) -> Vec<(u8, &'static str)> {
         Shape::GameCube => {
             v.extend(["A", "B", "X", "Y"].map(|n| (gamecube_button(n.chars().next().unwrap_or('A'), family), n)));
             v.extend(named(&[(btn::R1, "Z"), (btn::L2, "L"), (btn::R2, "R"), (btn::START, "Start")]));
+            v.extend(PAD);
+        }
+        Shape::GcUltimate => {
+            v.extend(["A", "B", "X", "Y"].map(|n| (gamecube_button(n.chars().next().unwrap_or('A'), family), n)));
+            v.extend(named(&[
+                (btn::R1, "Z"), (btn::L1, "ZL"), (btn::L2, "L"), (btn::R2, "R"), (btn::START, "Plus or Start"), (btn::SELECT, "Minus"),
+                (btn::GUIDE, "Home"), (btn::CAPTURE, "Capture"), (btn::L3, "the left stick click"), (btn::R3, "the C-stick click"),
+            ]));
             v.extend(PAD);
         }
         Shape::N64 => {
@@ -898,6 +986,13 @@ mod tests {
             assert!(serde_json::from_str::<Shape>(&format!("\"{s}\"")).is_ok(), "{s}");
         }
         assert_eq!(Shape::ALL[0], Shape::Xbox);
+    }
+
+    /// The name that a real one reports in SInput and in XInput mode.
+    #[test]
+    fn a_gc_ultimate_is_known_by_its_short_name() {
+        assert_eq!(guess(&info("GCU 1", 0x2E8A, 0x10C6, Family::Generic)), Shape::GcUltimate);
+        assert_eq!(guess(&info("GCU 1", 0x045E, 0x028E, Family::Xbox360)), Shape::GcUltimate);
     }
 
     #[test]

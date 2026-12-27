@@ -4,9 +4,11 @@
 use super::{Backend, Scan};
 use crate::gyro::rotate;
 use crate::hub::Device;
+use crate::keys::{Key, KeyboardInfo, Reader};
 use crate::model::*;
 use crate::reaction::Target;
 use crate::usb::{Endpoint, Hub, Speed, UsbPort};
+use std::sync::atomic::Ordering;
 use std::sync::{Arc, Mutex, OnceLock, PoisonError};
 use std::time::{Duration, Instant};
 
@@ -18,6 +20,19 @@ static LIGHT: Mutex<Option<Option<(Instant, Target)>>> = Mutex::new(None);
 
 pub fn watch(light: Option<Option<(Instant, Target)>>) {
     *LIGHT.lock().unwrap_or_else(PoisonError::into_inner) = light;
+}
+
+/// What the simulated players do in a practice game: moments with everything that is held then.
+static SCRIPT: Mutex<Vec<(Instant, PadState)>> = Mutex::new(Vec::new());
+
+/// Lets the simulated controllers act out these moments. The routine goes on when it is empty.
+pub fn perform(script: Vec<(Instant, PadState)>) {
+    *SCRIPT.lock().unwrap_or_else(PoisonError::into_inner) = script;
+}
+
+fn scripted(now: Instant) -> Option<PadState> {
+    let script = SCRIPT.lock().unwrap_or_else(PoisonError::into_inner);
+    (!script.is_empty()).then(|| script.iter().rev().find(|m| m.0 <= now).map_or(PadState::default(), |m| m.1.clone()))
 }
 
 /// Presses or flicks a little later than the light, like a real player.
@@ -106,10 +121,10 @@ fn thumb(t: f32, side: f32) -> Stick {
     match phase {
         p if p < 9.0 => to(polar(p * 2.8, reach(p * 2.8)), (p * 6.0).min(1.0)),
         p if p < 14.0 => {
-            // One flick per second: 30 ms out, a short hold and back.
+            // One flick per second: 30 ms out, a short hold, then the spring takes over.
             let q = (p - 9.0).fract();
             let a = (p - 9.0).floor() * 1.3;
-            to(polar(a, reach(a)), (q / 0.030).min(1.0).min(((0.45 - q) / 0.06).clamp(0.0, 1.0)))
+            to(polar(a, reach(a)), if q < 0.40 { (q / 0.030).min(1.0) } else { spring((q - 0.40) * 1000.0, 0.45) })
         }
         p if p < 21.0 => {
             let k = (p - 14.0) / 7.0;
@@ -117,6 +132,12 @@ fn thumb(t: f32, side: f32) -> Stick {
         }
         _ => release,
     }
+}
+
+/// Where a stick is so many milliseconds after it was let go: back within 8 ms, then a few smaller
+/// and smaller swings around the center.
+fn spring(ms: f32, size: f32) -> f32 {
+    if ms < 8.0 { 1.0 - ms / 8.0 } else { -size * (-(ms - 8.0) / 14.0).exp() * ((ms - 8.0) * std::f32::consts::PI / 9.0).sin() }
 }
 
 /// Rounds to the steps of a real sensor.
@@ -164,6 +185,40 @@ fn routine(t: f32, info: &DeviceInfo) -> PadState {
     s.set(btn::R1, after(136.0, 3.0));
     s.set(btn::START, after(146.0, 3.0));
     s
+}
+
+/// How deep the keys of the simulated keyboard are.
+fn typing(t: f32) -> Vec<(Key, f32)> {
+    let bump = |from: f32, length: f32| {
+        let x = (t - from) / length;
+        if (0.0..1.0).contains(&x) { ((x * std::f32::consts::PI).sin() * 1.35).min(1.0) } else { 0.0 }
+    };
+    let mut out: Vec<(Key, f32)> = Vec::new();
+    let mut add = |key: Key, d: f32| {
+        if d > 0.0 {
+            match out.iter_mut().find(|o| o.0 == key) {
+                Some(o) => o.1 = o.1.max(d),
+                None => out.push((key, d)),
+            }
+        }
+    };
+    // About eight keys per second, with a few places that repeat.
+    const TEXT: [Key; 24] = [
+        0x19, 0x1E, 0x20, 0x2F, 0x18, 0x17, 0x20, 0x39, 0x2E, 0x23, 0x12, 0x2E, 0x25, 0x1F, 0x39, 0x12, 0x2F, 0x12, 0x13, 0x15, 0x39, 0x25, 0x12, 0x15,
+    ];
+    let i = (t / 0.12).floor();
+    for j in 0..3 {
+        let n = i - j as f32;
+        let slip = (n * 12.9898).sin() * 0.018;
+        add(TEXT[(n.max(0.0) as usize) % TEXT.len()], bump(n * 0.12 + slip, 0.17));
+    }
+    // From side to side, every second.
+    let round = t.floor();
+    let gap = 0.03 * (round * 1.7).sin();
+    add(0x1E, bump(round, 0.45));
+    add(0x20, bump(round + 0.42 + gap, 0.45));
+    add(0x11, (0.5 - 0.5 * (t * 1.3).cos()) * 0.98);
+    out
 }
 
 fn simulate(t: f32, info: &DeviceInfo) -> PadState {
@@ -216,7 +271,7 @@ impl Backend for DemoBackend {
             devices: demo_devices(),
             offline: vec![OfflineDevice { name: "Demo offline controller".into(), address: 0x1122_3344_5566 }],
             disabled: vec![DisabledDevice { name: "Demo disabled controller".into(), instance_id: "DEMO\\2".into() }],
-            adapters: vec![AdapterDevice { id: "demo".into(), name: "Demo GameCube adapter".into(), in_use: true }],
+            adapters: vec![AdapterDevice { id: "demo".into(), name: "Demo GameCube adapter".into(), in_use: true, waiting: false }],
         }
     }
 
@@ -226,15 +281,101 @@ impl Backend for DemoBackend {
             while !device.stopping() {
                 let now = Instant::now();
                 let light = *LIGHT.lock().unwrap_or_else(PoisonError::into_inner);
-                let s = match light {
-                    Some(light) => react(now, light),
-                    None => simulate(now.duration_since(start).as_secs_f32(), &device.info),
+                let s = match (light, scripted(now)) {
+                    (Some(light), _) => react(now, light),
+                    (None, Some(s)) => s,
+                    (None, None) => simulate(now.duration_since(start).as_secs_f32(), &device.info),
                 };
                 device.live().apply(now, 1, s, &[0x31, 0x10, 0x80, 0x7F, 0x81, 0x80]);
                 std::thread::sleep(Duration::from_millis(4));
             }
         });
         Ok(())
+    }
+
+    /// Somebody types, runs from side to side and presses one key slowly.
+    fn read_keyboards(&self, reader: Arc<Reader>) {
+        reader.analog.store(true, Ordering::Relaxed);
+        let info = KeyboardInfo {
+            key: "demo:keyboard".into(),
+            name: "Demo Hall effect keyboard".into(),
+            vid: Some(0x31E3),
+            pid: Some(0x1400),
+            link: Some(Link::Usb),
+            port: Some(UsbPort { speed: Some(Speed::High), inputs: vec![Endpoint { address: 0x81, kind: 3, interval: 1 }], port: Some(2), ..Default::default() }),
+        };
+        let k = reader.keyboard("demo:keyboard", || info);
+        std::thread::spawn(move || {
+            let start = Instant::now();
+            let mut down: Vec<Key> = Vec::new();
+            loop {
+                std::thread::sleep(Duration::from_millis(if reader.is_wanted() { 1 } else { 100 }));
+                let now = Instant::now();
+                let depths = typing(now.duration_since(start).as_secs_f32());
+                reader.feed_depths(now, &depths);
+                for (key, d) in &depths {
+                    // Works at 30 %, and lets go a little higher.
+                    if *d >= 0.30 && !down.contains(key) {
+                        down.push(*key);
+                        reader.feed(&k, now, *key, true);
+                    }
+                }
+                down.retain(|key| {
+                    let held = depths.iter().any(|(k, d)| k == key && *d >= 0.22);
+                    if !held {
+                        reader.feed(&k, now, *key, false);
+                    }
+                    held
+                });
+            }
+        });
+    }
+
+    fn read_mice(&self, reader: Arc<crate::mouse::Reader>) {
+        let info = KeyboardInfo {
+            key: "demo:mouse".into(),
+            name: "Demo gaming mouse".into(),
+            vid: Some(0x046D),
+            pid: Some(0xC54D),
+            link: Some(Link::Receiver),
+            port: Some(UsbPort { speed: Some(Speed::Full), inputs: vec![Endpoint { address: 0x81, kind: 3, interval: 1 }], port: Some(3), ..Default::default() }),
+        };
+        let m = reader.mouse("demo:mouse", || info);
+        std::thread::spawn(move || {
+            let start = Instant::now();
+            let (mut before, mut wheel, mut done) = ((1500i32, 0i32), 0i32, 0u64);
+            loop {
+                std::thread::sleep(Duration::from_millis(if reader.is_wanted() { 1 } else { 100 }));
+                let elapsed = start.elapsed();
+                let mut live = m.live();
+                // The timer of the PC is late sometimes, so every millisecond gets its own report.
+                let last = elapsed.as_millis() as u64;
+                for ms in done.max(last.saturating_sub(100))..last {
+                    let (at, t) = (start + Duration::from_millis(ms), ms as f32 / 1000.0);
+                    // Wide loops that slowly turn, with a short rest now and then.
+                    let to = if t % 12.0 > 10.5 {
+                        before
+                    } else {
+                        let a = t * 5.2;
+                        ((1500.0 * a.cos() + 420.0 * (a * 0.37).sin()) as i32, (820.0 * (a * 1.31).sin()) as i32)
+                    };
+                    live.moved(at, to.0 - before.0, before.1 - to.1);
+                    before = to;
+                    let step = (t * 1.7).floor();
+                    let phase = (t * 1.7).fract();
+                    for b in 0..5 {
+                        let mine = [0, 0, 1, 0, 2, 0, 3, 4][step as usize % 8] == b;
+                        live.button(at, b, mine && phase < 0.18);
+                    }
+                    let notch = ((t * 0.8).sin() * 9.0).round() as i32;
+                    if notch != wheel {
+                        live.scrolled(at, (notch - wheel).signum() * crate::mouse::NOTCH, false);
+                        wheel = notch;
+                    }
+                }
+                done = last;
+            }
+        });
     }
 
     fn set_motors(&self, _: &Device, _: [f32; 2]) -> Result<(), String> {
@@ -245,6 +386,7 @@ impl Backend for DemoBackend {
         let hub = Hub { name: "Demo USB hub".into(), bus_powered: true };
         let hubs = if info.family == Family::XboxSeries { vec![hub] } else { Vec::new() };
         (info.link == Link::Usb).then(|| UsbPort {
+            location: Some(info.key.clone()),
             port: Some(3),
             neighbours: if hubs.is_empty() { Vec::new() } else { vec!["Demo webcam".into(), "Demo headset".into()] },
             hubs,

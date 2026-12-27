@@ -3,7 +3,7 @@
 use super::node::{Node, bluetooth_address, interface_instance, interfaces, wide};
 use crate::hub::Device;
 use crate::model::*;
-use crate::{catalog, sony};
+use crate::{catalog, sinput, sony};
 use std::ptr::{null, null_mut};
 use std::sync::Arc;
 use std::time::Instant;
@@ -334,8 +334,9 @@ impl GenericParser {
     }
 }
 
-fn protocol_for(vid: u16, family: Family) -> Option<Protocol> {
+fn protocol_for(vid: u16, pid: u16, family: Family) -> Option<Protocol> {
     match family {
+        _ if sinput::is_known(vid, pid) => Some(Protocol::SInput),
         _ if vid != 0x054C => None,
         Family::DualSense | Family::DualSenseEdge => Some(Protocol::DualSense),
         Family::DualShock4 => Some(Protocol::DualShock4),
@@ -373,9 +374,9 @@ fn probe(path: &str) -> Option<DeviceInfo> {
     let link = super::link_of(node, false);
     let bt_address = std::iter::once(node).chain(node.ancestors()).find_map(|n| bluetooth_address(&n.id()));
     let product_name = string(&h, product);
-    let protocol = protocol_for(vid, family);
+    let protocol = protocol_for(vid, pid, family);
     let (layout, buttons) = if protocol.is_some() {
-        let mut b = SONY_BUTTONS.to_vec();
+        let mut b = if protocol == Some(Protocol::SInput) { sinput::BUTTONS.to_vec() } else { SONY_BUTTONS.to_vec() };
         if protocol == Some(Protocol::DualSense) {
             b.push(btn::MIC);
         }
@@ -452,13 +453,18 @@ pub fn spawn_reader(device: Arc<Device>) -> Result<(), String> {
     let edge = info.family == Family::DualSenseEdge;
     let size = usize::from(caps.InputReportByteLength).max(1);
     let mut generic = GenericParser::new(data, &caps);
+    let mut features = sinput::Features::new(info.family == Family::GcUltimate);
     std::thread::Builder::new()
         .name("hid-reader".into())
         .spawn(move || {
             super::raise_thread_priority();
+            if protocol == Some(Protocol::SInput) {
+                // Without an answer, the usual ranges of the sensors stay.
+                _ = write(&device.info.path, &sinput::ASK);
+            }
             let mut buf = vec![0u8; size];
             while !device.stopping() {
-                let n = match read(&h, &mut buf, &device) {
+                let n = match read(&h, &mut buf, || device.stopping()) {
                     Read::Report(n) => n,
                     Read::Stopped => return,
                     Read::Gone => break,
@@ -466,6 +472,8 @@ pub fn spawn_reader(device: Arc<Device>) -> Result<(), String> {
                 let now = Instant::now();
                 let r = &mut buf[..n];
                 let state = match protocol {
+                    Some(Protocol::SInput) if features.read(r) => None,
+                    Some(Protocol::SInput) => sinput::parse(r, &features),
                     Some(p) => sony::parse(p, edge, r),
                     None => generic.parse(r),
                 };
@@ -486,7 +494,7 @@ enum Read {
 }
 
 /// Waits for one report. Checks for a stop request a few times per second.
-fn read(h: &Handle, buf: &mut [u8], device: &Device) -> Read {
+fn read(h: &Handle, buf: &mut [u8], stop: impl Fn() -> bool) -> Read {
     thread_local! {
         // SAFETY: a manual-reset event without a name.
         static EVENT: Handle = Handle(unsafe { CreateEventW(null(), 1, 0, null()) });
@@ -503,7 +511,7 @@ fn read(h: &Handle, buf: &mut [u8], device: &Device) -> Read {
                     return Read::Gone;
                 }
                 while WaitForSingleObject(event.0, 200) == WAIT_TIMEOUT {
-                    if device.stopping() {
+                    if stop() {
                         CancelIoEx(h.0, &ov);
                         GetOverlappedResult(h.0, &ov, &mut n, 1);
                         return Read::Stopped;
@@ -513,6 +521,26 @@ fn read(h: &Handle, buf: &mut [u8], device: &Device) -> Read {
             if GetOverlappedResult(h.0, &ov, &mut n, 1) == 0 || n == 0 { Read::Gone } else { Read::Report(n as usize) }
         }
     })
+}
+
+/// Vendor and usage page of a device, without opening it for reading.
+pub fn vendor_and_page(path: &str) -> Option<(u16, u16)> {
+    let h = open(path, 0).ok()?;
+    let mut a = HIDD_ATTRIBUTES { Size: size_of::<HIDD_ATTRIBUTES>() as u32, ..Default::default() };
+    // SAFETY: `a` has the size that it names.
+    let ok = unsafe { HidD_GetAttributes(h.0, &mut a) };
+    ok.then_some((a.VendorID, preparsed(&h)?.1.UsagePage))
+}
+
+/// Hands every report of a device to `each`, without the report ID, until `stop` says so or the
+/// device is gone.
+pub fn listen(path: &str, stop: impl Fn() -> bool, mut each: impl FnMut(Instant, &[u8])) -> Result<(), String> {
+    let h = open(path, GENERIC_READ).map_err(|e| format!("The device could not be opened (error {e})."))?;
+    let mut buf = [0u8; 256];
+    while let Read::Report(n) = read(&h, &mut buf, &stop) {
+        each(Instant::now(), &buf[1..n.max(1)]);
+    }
+    Ok(())
 }
 
 /// Sends an output report.

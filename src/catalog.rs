@@ -44,6 +44,8 @@ const ENTRIES: &[Entry] = &[
     e(0x057E, 0x2006, JoyCon, "Joy-Con (L)"),
     e(0x057E, 0x2007, JoyCon, "Joy-Con (R)"),
     e(0x057E, 0x2009, SwitchPro, "Switch Pro Controller"),
+    e(0x2E8A, 0x10DD, GcUltimate, "GC Ultimate"),
+    e(0x2E8A, 0x10DF, Generic, "ProGCC"),
     e(0x28DE, 0x1102, SteamController, "Steam Controller"),
     e(0x28DE, 0x1142, SteamController, "Steam Controller (wireless)"),
     e(0x28DE, 0x1205, SteamDeck, "Steam Deck"),

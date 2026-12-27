@@ -1,5 +1,6 @@
 //! Loads published information in the background and shows it.
 
+use super::words::{tr};
 use super::theme::*;
 use crate::features::{self, Item, Profile, Status};
 use crate::gamepadla::{self, LabReport};
@@ -236,8 +237,8 @@ pub fn model_picker(ui: &mut Ui, data: &OnlineData, i: &DeviceInfo, s: &Online, 
     // By default, a click anywhere closes the list, also one into the search field.
     let list = ComboBox::from_id_salt("gamepadla-model").close_behavior(PopupCloseBehavior::CloseOnClickOutside);
     let opened = ui.unique_id().with("model list opened");
-    let shown = list.width(ui.available_width()).selected_text(shown).height(360.0).show_ui(ui, |ui| {
-        let field = ui.add(TextEdit::singleline(search).hint_text("Search models").desired_width(f32::INFINITY));
+    let shown = list.width(ui.available_width()).selected_text(tr(shown)).height(360.0).show_ui(ui, |ui| {
+        let field = ui.add(TextEdit::singleline(search).hint_text(tr("Search models")).desired_width(f32::INFINITY));
         // Typing works at once, without a click into the field.
         if !ui.data_mut(|d| std::mem::replace(d.get_temp_mut_or_default::<bool>(opened), true)) {
             field.request_focus();
@@ -250,15 +251,15 @@ pub fn model_picker(ui: &mut Ui, data: &OnlineData, i: &DeviceInfo, s: &Online, 
         }
         ScrollArea::vertical().id_salt("models").max_height(300.0).show(ui, |ui| {
             if want.is_empty() {
-                if ui.selectable_label(now.is_none(), "Find automatically").clicked() {
+                if ui.selectable_label(now.is_none(), tr("Find automatically")).clicked() {
                     picked = Some(None);
                 }
-                if ui.selectable_label(now.is_some_and(String::is_empty), "None").clicked() {
+                if ui.selectable_label(now.is_some_and(String::is_empty), tr("None")).clicked() {
                     picked = Some(Some(String::new()));
                 }
             }
             for m in &found {
-                if ui.selectable_label(now == Some(*m), gamepadla::pretty(m)).clicked() {
+                if ui.selectable_label(now == Some(*m), tr(gamepadla::pretty(m))).clicked() {
                     picked = Some(Some((*m).clone()));
                 }
             }

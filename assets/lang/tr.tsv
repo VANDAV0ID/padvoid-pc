@@ -1,0 +1,798 @@
+# Turkish. English, a tab, then the translation. {} stands for a number or a name.
+Settings	Ayarlar
+Input viewer	Girdi görüntüleyici
+Keyboard	Klavye
+Mouse	Fare
+Reaction test	Tepki testi
+Speedrunning	Speedrun
+Mods	Modlar
+Live	Canlı
+Sticks	Çubuklar
+Latency	Gecikme
+Device	Cihaz
+Looks	Görünüm
+Special themes	Özel temalar
+Parts	Bölümler
+Function	İşlev
+Hotkeys	Kısayollar
+Online data	Çevrimiçi veriler
+Feedback	Geri bildirim
+About	Hakkında
+Language	Dil
+Looking for controllers	Kontrolcüler aranıyor
+1 controller connected	1 kontrolcü bağlı
+{} controllers connected	{} kontrolcü bağlı
+Paired, not connected	Eşleşmiş, bağlı değil
+Paired controllers that are off	Kapalı olan eşleşmiş kontrolcüler
+Disabled	Devre dışı
+Enable	Etkinleştir
+Disable {}?	{} devre dışı bırakılsın mı?
+Cancel	İptal
+Finish	Bitir
+Start	Başlat
+Stop	Durdur
+Reset	Sıfırla
+Default	Varsayılan
+None	Yok
+Unknown	Bilinmiyor
+Automatic	Otomatik
+Automatic ({})	Otomatik ({})
+Disconnect {} wireless	{} kablosuzu ayır
+Copy details	Ayrıntıları kopyala
+Details copied.	Ayrıntılar kopyalandı.
+No controller is connected.	Bağlı kontrolcü yok.
+No wireless controller is connected.	Bağlı kablosuz kontrolcü yok.
+Battery {}	Pil {}
+Connection	Bağlantı
+Connected at	Bağlandığı yer
+Driver	Sürücü
+Version	Sürüm
+Type	Tür
+Input method	Girdi yöntemi
+Kind	Çeşit
+Identity	Kimlik
+Manufacturer	Üretici
+Serial number	Seri numarası
+Bluetooth address	Bluetooth adresi
+Vendor ID	Üretici kimliği
+Product ID	Ürün kimliği
+Device ID	Cihaz kimliği
+Not reported	Bildirilmedi
+Not found	Bulunamadı
+Not measured	Ölçülmedi
+Not tested	Test edilmedi
+Nothing yet	Henüz bir şey yok
+No data	Veri yok
+Left	Sol
+Right	Sağ
+Up	Yukarı
+Down	Aşağı
+Up left	Sol yukarı
+Up right	Sağ yukarı
+Down left	Sol aşağı
+Down right	Sağ aşağı
+Left stick	Sol çubuk
+Right stick	Sağ çubuk
+Left trigger	Sol tetik
+Right trigger	Sağ tetik
+Right button	Sağ düğme
+Middle	Orta
+Back	Geri
+Forward	İleri
+Wheel	Tekerlek
+Buttons	Düğmeler
+Triggers	Tetikler
+Gate	Çerçeve
+Gate: {}	Çerçeve: {}
+Deadzone	Ölü bölge
+Deadzone: {}	Ölü bölge: {}
+Angle	Açı
+Tilt	Eğim
+Average tilt	Ortalama eğim
+Pressed	Basılı
+Presses	Basışlar
+{} presses	{} basış
+1 press	1 basış
+held	tutuldu
+Last held for	Son tutuş
+Last held for {}	Son tutuş {}
+best {}	en iyi {}
+best {}/s	en iyi {}/sn
+{} per minute	dakikada {}
+{} per second	saniyede {}
+Per minute	Dakikada
+Per second	Saniyede
+Clicks per second	Saniyedeki tıklama
+Inputs per minute	Dakikadaki girdi
+inputs per minute	dakikadaki girdi
+Press a button	Bir düğmeye bas
+Last button	Son düğme
+Set buttons	Düğmeleri ayarla
+Usual buttons	Olağan düğmeler
+Press {} on your controller ({} of {})	Kontrolcünde {} düğmesine bas ({} / {})
+Controller picture	Kontrolcü resmi
+Layout: {}	Düzen: {}
+Vibration	Titreşim
+Vibrate	Titret
+Strong motor, left	Güçlü motor, sol
+Weak motor, right	Zayıf motor, sağ
+Brightness	Parlaklık
+Lights	Işıklar
+Gyroscope	Jiroskop
+Pitch	Yunuslama
+Yaw	Sapma
+Roll	Yuvarlanma
+Recenter	Ortala
+Correct drift	Kaymayı düzelt
+Drift at rest	Dururken kayma
+Noise at rest	Dururken gürültü
+Polling rate	Yoklama hızı
+Average	Ortalama
+Average over	Ortalama süresi
+Fastest	En hızlı
+Slowest	En yavaş
+Shortest	En kısa
+Longest	En uzun
+Jitter	Jitter
+Since reset	Sıfırlamadan beri
+Resolution	Çözünürlük
+Resolution in bits	Bit olarak çözünürlük
+Data rate	Veri hızı
+Interval	Aralık
+Time between reports	Raporlar arası süre
+Average of {} s of input	{} sn girdinin ortalaması
+Move a stick to measure	Ölçmek için bir çubuğu oynat
+Move slowly	Yavaş oynat
+{}% done	%{} bitti
+Supply voltage	Besleme gerilimi
+Signal voltages	Sinyal gerilimleri
+Stick values	Çubuk değerleri
+Movement at rest	Dururken hareket
+Estimate	Tahmin
+1 thing to look at	Bakılacak 1 şey
+{} things to look at	Bakılacak {} şey
+Ring test	Halka testi
+Snapback viewer	Snapback görüntüleyici
+Drift	Kayma
+Center error	Merkez hatası
+Circle error	Daire hatası
+Average reach	Ortalama erişim
+Longest reach	En uzun erişim
+Shortest reach	En kısa erişim
+Furthest tilt by direction	Yönlere göre en büyük eğim
+Furthest left	En sol
+Furthest right	En sağ
+Furthest up	En yukarı
+Furthest down	En aşağı
+Edge rolled	Dönülen kenar
+Center skip	Merkezde atlama
+Snapping	Eksene yapışma
+Asymmetry	Asimetri
+Even in all directions	Her yönde eşit
+Uneven by	Eşitsizlik
+Middle of the ring, X and Y	Halkanın ortası, X ve Y
+Left-right against up-down	Sol-sağ ile yukarı-aşağı
+Diagonals against straight	Çaprazlar ile düzler
+Turning left against right	Sola dönüş ile sağa dönüş
+Rounds differ by	Turlar arası fark
+Deepest dip	En derin çukur
+Roll along the ring, {}% done	Halka boyunca çevir, %{} bitti
+Waiting for a release	Bırakman bekleniyor
+Push the stick to its edge and let it snap back.	Çubuğu kenara it ve geri sıçramasına izin ver.
+Largest swing after	En büyük salınım
+Still after	Durulma
+Not turned yet	Henüz çevrilmedi
+Not finished	Bitmedi
+Roll it first	Önce çevir
+Roll it, {}	Çevir, {}
+{} rounds	{} tur
+{} times	{} kez
+Measured now	Şimdi ölçüldü
+Measured in the lab	Laboratuvarda ölçüldü
+Camera test	Kamera testi
+Compare two controllers	İki kontrolcüyü karşılaştır
+PadVoid display delay	PadVoid görüntü gecikmesi
+Wait for the next report	Sonraki raporu bekleme
+Flick a stick	Çubuğu hızla it
+Press both	İkisine de bas
+Start over	Baştan başla
+No clear difference	Belirgin fark yok
+Usual time	Olağan süre
+Clean. No game notices this.	Temiz. Hiçbir oyun bunu fark etmez.
+Strong. Games see a short tilt to the other side.	Güçlü. Oyunlar diğer yöne kısa bir eğim görür.
+USB port	USB bağlantı noktası
+Compare ports	Bağlantı noktalarını karşılaştır
+Port	Bağlantı noktası
+Plugged into	Takılı olduğu yer
+On the same hub	Aynı hub üzerinde
+Hubs in between	Aradaki hub sayısı
+Power it may use	Kullanabileceği akım
+Connected through a hub	Bir hub üzerinden bağlı
+None found	Bulunamadı
+This port is a good choice	Bu bağlantı noktası iyi bir seçim
+Look up online	İnternette ara
+What is sent	Gönderilenler
+Low polling rate	Düşük yoklama hızı
+Uneven gaps	Düzensiz aralıklar
+The connection was lost several times	Bağlantı birkaç kez koptu
+Highest polling rate	En yüksek yoklama hızı
+Asks for {} Hz	{} Hz istiyor
+Port {}	Bağlantı noktası {}
+{} on the PC	Bilgisayarda {}
+{} (no own power)	{} (kendi beslemesi yok)
+Keys	Tuşlar
+Speed & latency	Hız ve gecikme
+Hall effect	Hall etkisi
+Gaming	Oyun
+Guide	Rehber
+Keys tested	Test edilen tuşlar
+Down now	Şu an basılı
+Most at once	Aynı anda en çok
+Latest keys	Son tuşlar
+Press a key	Bir tuşa bas
+Press every key once. Each one that arrives gets a color.	Her tuşa bir kez bas. Ulaşan her tuş renklenir.
+Press some keys. PadVoid reads them only while this page is open and the window is in front. Nothing is saved.	Birkaç tuşa bas. PadVoid onları yalnızca bu sayfa açıkken ve pencere öndeyken okur. Hiçbir şey kaydedilmez.
+Key travel	Tuş yolu
+Actuation point	Tetikleme noktası
+Rapid trigger	Rapid trigger
+Deepest	En derin
+Travel and calibration	Yol ve kalibrasyon
+Press a key slowly	Bir tuşa yavaşça bas
+Double presses	Çift basışlar
+Opposite directions (SOCD)	Zıt yönler (SOCD)
+Counter-strafing	Counter-strafing
+Buttons & wheel	Düğmeler ve tekerlek
+Movement	Hareket
+Click & aim	Tıklama ve nişan
+DPI & sensitivity	DPI ve hassasiyet
+Move the mouse	Fareyi oynat
+Double clicks	Çift tıklamalar
+Clicks	Tıklamalar
+Click speed	Tıklama hızı
+Click to start	Başlamak için tıkla
+Click here	Buraya tıkla
+Click here as fast as you can	Buraya olabildiğince hızlı tıkla
+Click to try again	Yeniden denemek için tıkla
+Your best	En iyi derecen
+Best	En iyi
+Best: {}	En iyi: {}
+Best round	En iyi tur
+Best average	En iyi ortalama
+Best second	En iyi saniye
+Target {} of {}, {} missed	Hedef {} / {}, {} ıska
+Hold the left button here	Sol düğmeyi burada basılı tut
+Distance	Mesafe
+Distance for a full turn	Tam dönüş mesafesi
+Your game	Oyunun
+Sensitivity	Hassasiyet
+Sizes	Boyutlar
+Pointer jumps	İmleç sıçramaları
+Angle snapping	Açı düzeltme
+Smoothing	Yumuşatma
+Path of the last seconds	Son saniyelerin izi
+Movement of the last 3 seconds	Son 3 saniyedeki hareket
+Hands off	Elini çek
+Watching	İzleniyor
+Perfectly still	Tamamen hareketsiz
+Probably on	Muhtemelen açık
+Measure the real DPI	Gerçek DPI değerini ölç
+DPI in your software	Yazılımındaki DPI
+Lift-off distance	Kaldırma mesafesi
+Any button	Herhangi bir düğme
+Average {}	Ortalama {}
+Your last runs: {}	Son serilerin: {}
+Too early	Çok erken
+Get ready	Hazırlan
+Your turn	Sıra sende
+Press any button as soon as the light comes on.	Işık yanar yanmaz herhangi bir düğmeye bas.
+Press the button that is shown as soon as it appears. A wrong one does not count.	Gösterilen düğmeye görünür görünmez bas. Yanlış düğme sayılmaz.
+Practice	Alıştırma
+Measurements	Ölçümler
+Frame data	Kare verileri
+Character	Karakter
+Success	Başarılı
+Perfect	Mükemmel
+Good	İyi
+{} early	{} erken
+{} late	{} geç
+Missed	Iska
+Wrong button	Yanlış düğme
+Wrong direction	Yanlış yön
+Search all characters	Tüm karakterlerde ara
+Getting started	Başlarken
+Exact times	Kesin süreler
+Glossary	Sözlük
+Tools	Araçlar
+Before a run: {} of {}	Koşudan önce: {} / {}
+How PadVoid helps	PadVoid nasıl yardım eder
+Clear the list	Listeyi temizle
+{} words	{} kelime
+Frames and time	Kareler ve süre
+Frames per second	Saniyedeki kare
+Milliseconds	Milisaniye
+Frames	Kareler
+Measure a run from its video	Bir koşuyu videosundan ölç
+Controllers and rules	Kontrolcüler ve kurallar
+Check the sticks	Çubukları denetle
+Measure the delay	Gecikmeyi ölç
+Count your mashing	Mashing sayını ölç
+Sources:	Kaynaklar:
+Controller mods	Kontrolcü modları
+All mods	Tüm modlar
+Where to get them	Nereden alınır
+Before you start	Başlamadan önce
+Before and after	Önce ve sonra
+Every controller	Her kontrolcü
+Everything	Hepsi
+Shell and grip	Kasa ve tutuş
+Boards and power	Kartlar ve güç
+Weight and vibration	Ağırlık ve titreşim
+Arcade and box	Arcade ve box
+No tools	Aletsiz
+Screwdriver	Tornavida
+Steady hands	Titremeyen el
+Soldering	Lehim
+Test the sticks	Çubukları test et
+Test shield drops	Shield drop test et
+Test it live	Canlı test et
+Test the delay	Gecikmeyi test et
+Look at the device	Cihaza bak
+Good questions for a seller	Satıcıya sorulacak iyi sorular
+In tournaments	Turnuvalarda
+Save as before	Önceki olarak kaydet
+Forget	Unut
+Nothing saved yet	Henüz kayıt yok
+Saved on {}	{} tarihinde kaydedildi
+Before	Önce
+Now	Şimdi
+Difference	Fark
+The same	Aynı
+Better by {}	{} daha iyi
+Worse by {}	{} daha kötü
+{}: off center after release	{}: bırakınca merkezden sapma
+{}: way to the edge	{}: kenara kadar yol
+{}: uneven circle	{}: düzensiz daire
+{}: snapback	{}: snapback
+{}: furthest value	{}: en büyük değer
+Search, for example drift or soldering	Ara, örneğin drift veya soldering
+Nothing found. Try another word or another controller.	Bir şey bulunamadı. Başka bir kelime veya kontrolcü dene.
+Hall effect sticks	Hall etkili çubuklar
+TMR sticks	TMR çubuklar
+Stick calibration	Çubuk kalibrasyonu
+Notches	Çentikler
+Snapback module	Snapback modülü
+New stick box	Yeni çubuk kutusu
+Other stick caps	Başka çubuk başlıkları
+Tension rings	Gerginlik halkaları
+Smooth gate	Pürüzsüz çerçeve
+Eight-sided gate	Sekizgen çerçeve
+New N64 stick	Yeni N64 çubuğu
+Mouse click buttons	Fare tıklamalı düğmeler
+Tactile Z button	Dokunsal Z düğmesi
+Recessed buttons	Alçaltılmış düğmeler
+Clicky button kits	Tıklamalı düğme kitleri
+Back buttons	Arka düğmeler
+D-pad tape	Yön tuşuna bant
+Another D-pad	Başka bir yön tuşu
+Fresh rubber pads	Yeni kauçuk pedler
+Other key switches	Başka anahtarlar
+Trigger plugs	Tetik tapaları
+Trigger springs	Tetik yayları
+Clicky triggers	Tıklamalı tetikler
+Trigger stops	Tetik durdurucular
+Trigger extenders	Tetik uzatmaları
+New shell	Yeni kasa
+Paint and dye	Boya
+Grips	Tutacaklar
+Accessibility parts	Erişilebilirlik parçaları
+PhobGCC board	PhobGCC kartı
+Wireless kits	Kablosuz kitler
+Open arcade board	Açık arcade kartı
+USB-C port	USB-C bağlantı noktası
+Another cable	Başka bir kablo
+Larger battery	Daha büyük pil
+Vibration motors out	Titreşim motorlarını çıkarma
+Main color	Ana renk
+Accent color	Vurgu rengi
+Colors	Renkler
+Color themes	Renk temaları
+My own colors	Kendi renklerim
+RGB color cycle	RGB renk döngüsü
+Shape and effects	Şekil ve efektler
+Corner radius	Köşe yarıçapı
+Size of everything	Her şeyin boyutu
+Stick circle size	Çubuk dairesinin boyutu
+Line width	Çizgi kalınlığı
+Stick trail	Çubuk izi
+Stick outline	Çubuk dış çizgisi
+Glow around stick lines	Çubuk çizgilerinde parıltı
+Drawn controller	Çizilen kontrolcü
+Own controller color	Kontrolcüye özel renk
+Original button colors	Özgün düğme renkleri
+Decorations	Süslemeler
+Show decorations	Süslemeleri göster
+Follow the calendar	Takvimi izle
+Amount	Miktar
+Seasons	Mevsimler
+Holidays	Bayramlar
+Games	Oyunlar
+Movies	Filmler
+Countries	Ülkeler
+Memes	Memeler
+Humor	Mizah
+Remarks and odd units	Yorumlar ve tuhaf birimler
+Norwegian humor	Norveç mizahı
+Today: {}	Bugün: {}
+Notifications and updates are off	Bildirimler ve güncellemeler kapalı
+Remarks about odd results	Sıra dışı sonuç notları
+Keep above other windows	Diğer pencerelerin üstünde tut
+Keep PadVoid above other windows	PadVoid'i diğer pencerelerin üstünde tut
+Use hotkeys	Kısayolları kullan
+Combinations	Kombinasyonlar
+Controller combinations	Kontrolcü kombinasyonları
+Show or hide PadVoid	PadVoid'i göster veya gizle
+Open or close the input viewer	Girdi görüntüleyiciyi aç veya kapat
+Open input viewer	Girdi görüntüleyiciyi aç
+Select the next controller	Sonraki kontrolcüyü seç
+Disconnect all wireless controllers	Tüm kablosuz kontrolcüleri ayır
+Disconnect the selected controller	Seçili kontrolcüyü ayır
+Reset readings	Ölçümleri sıfırla
+Window for OBS	OBS penceresi
+Background	Arka plan
+Green	Yeşil
+Blue	Mavi
+Magenta	Macenta
+Red	Kırmızı
+Hue	Ton
+Saturation	Doygunluk
+Window	Pencere
+Title bar	Başlık çubuğu
+Settings file	Ayar dosyası
+Downloaded data	İndirilen veriler
+Smash page	Smash sayfası
+Live tab	Canlı sekmesi
+Sticks tab	Çubuklar sekmesi
+Latency tab	Gecikme sekmesi
+Device tab	Cihaz sekmesi
+Other tabs and lists	Diğer sekmeler ve listeler
+Good to include	Eklemesi iyi olur
+Made by VANDAV0ID and Claude	Yapanlar: VANDAV0ID ve Claude
+Copy Discord name	Discord adını kopyala
+Open gamepadla.com	gamepadla.com aç
+Open gamepadcontroller.com	gamepadcontroller.com aç
+Update number every	Sayıyı güncelleme sıklığı
+Hold for	Tutma süresi
+Inner deadzone	İç ölü bölge
+last 1	son 1
+Move	Hamle
+Force	Kuvvet
+Travel	Yol
+How it works	Nasıl çalışır
+How a switch feels	Bir anahtar nasıl hissettirir
+Layout	Düzen
+Movement tech	Hareket teknikleri
+Grabs	Tutuşlar
+Aerials	Hava saldırıları
+Dodges	Kaçışlar
+Specials	Özel hamleler
+Ground attacks	Yer saldırıları
+Your choice	Senin seçimin
+Safe	Güvenli
+Total	Toplam
+Spread	Yayılma
+Controller	Kontrolcü
+Circle	Daire
+Square	Kare
+Stick	Çubuk
+Comparison	Karşılaştırma
+Stick zones	Çubuk bölgeleri
+Steps	Adımlar
+Global hotkeys	Genel kısayollar
+Good to know	Bilmekte fayda var
+If something is wrong	Bir sorun varsa
+What it shows	Ne gösterir
+Connector	Konektör
+Wireless receiver	Kablosuz alıcı
+Debounce time	Debounce süresi
+Scan rate	Tarama hızı
+Fastest repeat	En hızlı tekrar
+Held for	Tutulma
+Lets go after	Bırakma
+English is the default. Choose another language here, and everything changes at once.	Varsayılan dil İngilizcedir. Buradan başka bir dil seçersen her şey hemen değişir.
+Longer explanations, game terms and jokes can stay in English.	Uzun açıklamalar, oyun terimleri ve şakalar İngilizce kalabilir.
+Disconnect	Bağlantıyı kes
+Disable	Devre dışı bırak
+Switch off	Kapat
+Read	Oku
+Signal X	Sinyal X
+Signal Y	Sinyal Y
+furthest {}	en fazla {}
+Adapter port {}	Adaptör girişi {}
+Not reached yet	Henüz ulaşılmadı
+Functions to test on this controller	Bu kontrolcüde test edilecek işlevler
+Centered	Ortalı
+Press it	Bas
+Both pressed	İkisi de basılı
+No motors	Motor yok
+Movement detected	Hareket algılandı
+Turn the controller	Kontrolcüyü çevir
+Skip	Atla
+Reset all settings	Tüm ayarları sıfırla
+Restore default looks	Varsayılan görünümü geri yükle
+Restore default hotkeys	Varsayılan kısayolları geri yükle
+Press the keys	Tuşlara bas
+Hold two or more buttons	İki veya daha fazla düğmeyi tut
+Use my own colors	Kendi renklerimi kullan
+A special theme is on	Özel bir tema açık
+{} covers the colors below.	{} aşağıdaki renkleri örtüyor.
+Slower than it could be	Olabileceğinden yavaş
+Reports arrive unevenly	Raporlar düzensiz geliyor
+The connection was lost once	Bağlantı bir kez koptu
+The battery is nearly empty	Pil neredeyse boş
+{} pressed twice by itself, {} times	{} kendiliğinden iki kez bastı, {} kez
+{} has been down for a long time	{} uzun süredir basılı
+If nobody holds it, the button is stuck.	Kimse tutmuyorsa düğme takılmıştır.
+No ring noticed	Halka fark edilmedi
+The ring is very tight	Halka çok dar
+Roll both ways	İki yöne de çevir
+Roll 3 rounds	3 tur çevir
+Press every button	Her düğmeye bas
+Press and let go	Bas ve bırak
+No key depth yet	Henüz tuş derinliği yok
+Move a stick	Bir çubuğu oynat
+Stick delay	Çubuk gecikmesi
+Button delay	Düğme gecikmesi
+Push both	İkisini de it
+Press now	Şimdi bas
+Wait for the flash	Parlamayı bekle
+Click Start.	Başlat'a tıkla.
+This round starts again.	Bu tur yeniden başlıyor.
+Too late	Çok geç
+Wrong way	Yanlış yön
+Your average	Ortalaman
+New best average	Yeni en iyi ortalama
+You win	Kazandın
+You lose	Kaybettin
+{} in a row	Üst üste {}
+Your curve	Eğrin
+No button	Düğme yok
+No direction	Yön yok
+Too much	Çok fazla
+Good timing	İyi zamanlama
+Left and right	Sol ve sağ
+Up and down	Yukarı ve aşağı
+Draw fast circles	Hızlı daireler çiz
+Buttons and wells	Düğmeler ve yuvalar
+Filled body	Dolu gövde
+Lines and symbols	Çizgiler ve simgeler
+Layout and window	Düzen ve pencere
+Measure first	Önce ölç
+Words worth knowing	Bilinmesi gereken kelimeler
+World record	Dünya rekoru
+Look up again	Yeniden ara
+Read on Wikipedia	Vikipedi'de oku
+Works with {}.	{} ile çalışır.
+Tested with {}	{} ile test edildi
+Held for {} ms	{} ms tutuldu
+{} ms later	{} ms sonra
+{} of the last {}	{} / son {}
+{} units	{} birim
+{} steps	{} adım
+Shield, stick left or right	Kalkan, çubuk sola veya sağa
+Curve down the gate	Çerçeve boyunca aşağı kıvır
+left	sol
+right	sağ
+Slippi mode	Slippi modu
+The {} stick rests at {}	Çubuk ({}): dururken {} gösteriyor
+The {} stick only reaches {}	Çubuk ({}): yalnızca {} erişiyor
+The {} trigger rests at {}	Tetik ({}): dururken {} gösteriyor
+The {} trigger stops at {}	Tetik ({}): {} değerinde duruyor
+The {} stick swings back by {}	Çubuk ({}): {} geri sekiyor
+The circle sits {} too far {}	Daire {} kaymış, yön: {}
+A dip of {} near {}°	{} çukur, yaklaşık {}°
+A bump of {} near {}°	{} çıkıntı, yaklaşık {}°
+Diagonals read {} further	Çaprazlar {} fazla gösteriyor
+Diagonals read {} shorter	Çaprazlar {} az gösteriyor
+The wheel jumped back {} times	Tekerlek {} kez geri sıçradı
+The mouse seems to straighten lines	Fare çizgileri düzeltiyor gibi
+up	yukarı
+down	aşağı
+{} at {}°	{}, {}°
+{} and {}	{} / {}
+{} to {} ms over {}	{} ile {} ms arası, {}
+You	Sen
+points	puan
+Speedrunning Tech	Speedrun teknikleri
+KBM viewer	KBM görüntüleyici
+Open KBM viewer	KBM görüntüleyiciyi aç
+Open or close the KBM viewer	KBM görüntüleyiciyi aç veya kapat
+Keyboard and mouse for OBS	OBS için klavye ve fare
+Keys, mouse and window	Tuşlar, fare ve pencere
+Keys and buttons	Tuşlar ve düğmeler
+Mouse to the left of the keys	Fare tuşların solunda
+Movement of the mouse	Farenin hareketi
+Off leaves only the values, which then fill the window.	Kapalıyken yalnızca değerler kalır ve pencereyi doldurur.
+Turning controller	Dönen kontrolcü
+For controllers that send motion data.	Hareket verisi gönderen kontrolcüler için.
+Gyro tab	Jiroskop sekmesi
+No motion data	Hareket verisi yok
+Position	Konum
+Speed of turning	Dönme hızı
+Quality	Kalite
+Spirit level	Su terazisi
+Full turn test	Tam tur testi
+Aiming with the gyro	Jiroskopla nişan alma
+Center the pointer	İşaretçiyi ortala
+Fastest turn	En hızlı dönüş
+Strongest shake	En güçlü sarsıntı
+By topic	Konuya göre
+Easiest first	Önce en kolaylar
+Hardest first	Önce en zorlar
+Quickest first	Önce en hızlılar
+Very easy	Çok kolay
+Easy	Kolay
+Medium	Orta
+Hard	Zor
+For experts	Uzmanlar için
+Without soldering	Lehimsiz
+A day	Bir gün
+What makes Brawl special	Brawl'ı özel yapan
+What makes Smash 4 special	Smash 4'ü özel yapan
+What makes Ultimate special	Ultimate'ı özel yapan
+No controller	Kontrolcü yok
+Two walls	İki duvar
+Full tilt counts as	Tam eğim şu sayılır
+Speed	Hız
+Height	Yükseklik
+Highest speed	En yüksek hız
+Presses of A per second	Saniyede A basışı
+Jumps in a row	Art arda zıplama
+Last chain	Son zincir
+The first frame that works	İşe yarayan ilk kare
+Later frames that work	Sonraki uygun kareler
+Center	Merkez
+Full speed	Tam hız
+Full tilt	Tam eğim
+Your last tries	Son denemelerin
+{} of {}, {} perfect, best streak {}	{}/{}, {} kusursuz, en iyi seri {}
+Long jump	Uzun atlama
+Slide kick	Kayarak tekme
+Wall kick	Duvar zıplaması
+Double jump	Çift zıplama
+Triple jump	Üçlü zıplama
+Running	Koşuyor
+Standing	Duruyor
+Landing	İniş
+On the ground	Yerde
+1 frame	1 kare
+{} frames	{} kare
+{} after landing.	İnişten {} sonra.
+{} after the jump.	Zıplamadan {} sonra.
+{} too late.	{} geç.
+ESS position	ESS konumu
+Link walks	Link yürüyor
+Held now	Şu an tutulan
+The last four seconds	Son dört saniye
+Soft drift	Yumuşak drift
+Soft	Yumuşak
+Kart	Kart
+Bike	Motosiklet
+Blue sparks	Mavi kıvılcımlar
+Orange sparks	Turuncu kıvılcımlar
+Until the next sparks	Sonraki kıvılcımlara
+Let go now	Şimdi bırak
+Length of the drift	Driftin uzunluğu
+In the soft range	Yumuşak aralıkta
+At full charge	Tam şarjda
+The line of your drift	Driftinin çizgisi
+This drift	Bu drift
+Charge	Şarj
+What is known	Bilinenler
+Decompiled source code	Geri derlenmiş kaynak kodu
+{} ±{} frames	{} ±{} kare
+Just play. Every trick that PadVoid recognizes appears here by itself.	Sadece oyna. PadVoid'in tanıdığı her numara burada kendiliğinden belirir.
+Nobody has published this value. Change it to what works for you in the game.	Bu değeri kimse yayımlamadı. Oyunda sende işe yarayana ayarla.
+exactly 1 frame	tam 1 kare
+now	şimdi
+{} of {}	{}/{}
+Run away from the stairs	Merdivenden uzağa koş
+A one frame later	A bir kare sonra
+Pull the stick back	Çubuğu geri çek
+Keep Z down and mash A	Z basılı kalsın, A'ya hızla bas
+Through the door	Kapıdan geç
+Run at full speed	Tam hızda koş
+Jump and keep A down	Zıpla ve A'yı basılı tut
+Land and keep running	İn ve koşmaya devam et
+Ease the stick	Çubuğu gevşet
+Run at the wall	Duvara doğru koş
+Fly into the wall	Duvara uç
+A on the next frame	Sonraki karede A
+Run away from the ledge	Kenardan uzağa koş
+Flick the stick back	Çubuğu hızla geriye it
+Land on the ledge	Kenara in
+BLJ on stairs	Merdivende BLJ
+First-frame wall kick	İlk karede duvar zıplaması
+Free run	Serbest koşu
+Side flip	Yan takla
+Every landing	Her iniş
+Your last attempt in frames	Son denemen, kare kare
+Last time at the door	Kapıda son sefer
+Highest climb	En yüksek tırmanış
+Ledges reached	Ulaşılan kenar
+First frames in a row	Art arda ilk kare
+{}, best {}	{}, en iyi {}
+Your stick, as the game reads it	Çubuğun, oyunun okuduğu gibi
+What each step of the stick does	Çubuğun her adımı ne yapar
+Step	Adım
+Charge per frame	Kare başına şarj
+Turn	Dönüş
+What the series does	Serinin diğer oyunları
+Game	Oyun
+Mini-turbos at	Mini-turbo sınırı
+Holding the soft drift	Yumuşak drifti tutmak
+Tilt to the side	Yana eğim
+Angle from straight up, at the edge	Yukarıdan açı, kenarda
+Fastest blue sparks	En hızlı mavi kıvılcım
+Fastest orange sparks	En hızlı turuncu kıvılcım
+Is it measured?	Ölçüldü mü?
+No, an estimate	Hayır, bir tahmin
+by vehicle	araca göre
+not published	yayımlanmadı
+same for all	herkes için aynı
+{} to {}, by the tilt	{} - {}, eğime göre
+Harder than needed	Gerekenden fazla
+Charges slowly	Yavaş dolar
+Drift to the right	Sağa drift
+Drift to the left	Sola drift
+No drift	Drift yok
+Angle from up or down	Yukarı veya aşağıdan açı
+Compact: outline pad	Kompakt: kontur kontrolcü
+Compact: solid pad	Kompakt: dolu kontrolcü
+Compact: arrows and letters	Kompakt: oklar ve harfler
+Compact: GameCube, one row	Kompakt: GameCube, tek sıra
+Compact: GameCube, block	Kompakt: GameCube, blok
+Compact: N64, wide	Kompakt: N64, geniş
+Compact: N64, block	Kompakt: N64, blok
+Compact: N64, one row	Kompakt: N64, tek sıra
+Compact: NES in lines	Kompakt: çizgilerle NES
+Compact: SNES in lines	Kompakt: çizgilerle SNES
+Compact: N64 in lines	Kompakt: çizgilerle N64
+Compact: GameCube in lines	Kompakt: çizgilerle GameCube
+Compact: Classic Controller in lines	Kompakt: çizgilerle Classic Controller
+Dark buttons in compact layouts	Kompakt düzenlerde koyu düğmeler
+Easier to see on a bright game. Off lets the game show through.	Parlak bir oyunda daha iyi görünür. Kapalıyken oyun arkadan görünür.
+Always on in compact layouts. Colors that OBS would remove become paler.	Kompakt düzenlerde her zaman açık. OBS'in sileceği renkler soluklaşır.
+Updates	Güncellemeler
+No check yet	Henüz denetlenmedi
+Looking for a new version	Yeni sürüm aranıyor
+PadVoid was updated to {}	PadVoid {} sürümüne güncellendi
+PadVoid is up to date	PadVoid güncel
+PadVoid {} is available	PadVoid {} çıktı
+PadVoid {} is ready	PadVoid {} hazır
+PadVoid {} is here	PadVoid {} geldi
+Downloading PadVoid {}: {}%	PadVoid {} indiriliyor: %{}
+It was downloaded and checked, and starts the next time you open PadVoid.	İndirildi ve denetlendi. PadVoid'i bir sonraki açışında başlar.
+The update did not work this time	Güncelleme bu kez olmadı
+Restart and update	Yeniden başlat ve güncelle
+Update now	Şimdi güncelle
+Check now	Şimdi denetle
+What is new	Yenilikler
+Look for new versions	Yeni sürümleri ara
+PadVoid asks GitHub when it starts, at most every six hours.	PadVoid açılışta GitHub'a sorar, en fazla altı saatte bir.
+Install them automatically	Otomatik olarak yükle
+PadVoid downloads a new version, checks it and uses it from the next start on. Your settings stay as they are.	PadVoid yeni sürümü indirir, denetler ve bir sonraki açılıştan itibaren kullanır. Ayarların olduğu gibi kalır.
+On this system, PadVoid only tells you about a new version.	Bu sistemde PadVoid yeni sürümü yalnızca haber verir.
+GitHub sees the same two things when PadVoid looks for a new version. You can turn that off under About.	PadVoid yeni sürüm ararken GitHub da aynı iki şeyi görür. Bunu Hakkında bölümünde kapatabilirsin.
+no internet connection	internet bağlantısı yok
+the server refused the request	sunucu isteği reddetti
+the server took too long to answer	sunucunun yanıtı çok uzun sürdü
+GitHub sent something unexpected	GitHub beklenmedik bir şey gönderdi
+the newest release has no usable version number	en yeni sürümün kullanılabilir bir numarası yok
+there is no program file for this PC	bu bilgisayar için program dosyası yok
+there is no folder for it	bunun için klasör yok
+Windows does not let PadVoid change its own folder	Windows, PadVoid'in kendi klasörünü değiştirmesine izin vermiyor
+the download is not complete	indirme tamamlanmadı
+the download does not match its checksum	indirilen dosya sağlama toplamıyla uyuşmuyor
+the new version does not start on this PC	yeni sürüm bu bilgisayarda başlamıyor
+the old versions could not be removed	eski sürümler kaldırılamadı
+{} or {}	{} veya {}

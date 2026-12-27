@@ -41,6 +41,22 @@ pub struct Skin {
     pub on_line: Color32,
     pub on_ink: Color32,
     pub real_colors: bool,
+    /// Lines of the compact designs, their width compared to the usual one, and what is behind them.
+    pub bright: Color32,
+    pub bold: f32,
+    pub backing: Option<Color32>,
+    /// The background that OBS removes.
+    pub key: Option<Color32>,
+}
+
+/// How far apart two colors are for OBS's chroma key filter, which ignores brightness. With its own
+/// settings, it removes everything below 0.40 and fades what is below 0.48.
+pub fn key_distance(a: Color32, b: Color32) -> f32 {
+    let plane = |c: Color32| {
+        let [r, g, b] = [c.r(), c.g(), c.b()].map(|v| f32::from(v) / 255.0);
+        vec2(-0.100644 * r - 0.338572 * g + 0.439216 * b, 0.439216 * r - 0.398942 * g - 0.040274 * b)
+    };
+    (plane(a) - plane(b)).length()
 }
 
 impl Skin {
@@ -58,7 +74,23 @@ impl Skin {
             on_line: c.accent_hi,
             on_ink: c.on_button,
             real_colors,
+            bright: c.text,
+            bold: 1.0,
+            backing: None,
+            key: None,
         }
+    }
+
+    /// The color itself, or a paler one if OBS would remove it together with the background.
+    pub fn keep(&self, c: Color32) -> Color32 {
+        let Some(key) = self.key else { return c };
+        // White is the farthest that a pale color gets. Next to a grey background, there is nothing to do.
+        let white = key_distance(Color32::WHITE, key);
+        let enough = (white - 0.02).min(0.50);
+        if white < 0.35 || key_distance(c, key) >= enough {
+            return c;
+        }
+        (1..=20).map(|i| mix(c, Color32::WHITE, i as f32 / 20.0)).find(|c| key_distance(*c, key) >= enough).unwrap_or(Color32::WHITE)
     }
 }
 
@@ -136,7 +168,7 @@ fn stick_radius(rect: Rect, around: &Surround) -> f32 {
     rect.width().min(rect.height()) * 0.5 / (around.gate.longest() * around.scale * 1.07).max(1.10)
 }
 
-fn gate_points(c: Pos2, r: f32, gate: Gate) -> Vec<Pos2> {
+pub fn gate_points(c: Pos2, r: f32, gate: Gate) -> Vec<Pos2> {
     gate.path().into_iter().map(|(a, m)| c + vec2(a.to_radians().cos(), -a.to_radians().sin()) * m * r).collect()
 }
 
@@ -271,12 +303,12 @@ pub fn center_bar(p: &Painter, rect: Rect, value: f32) {
 }
 
 /// The controller lying in space, turned by `q`. Seen from the player's side, from above.
-pub fn tilted(p: &Painter, rect: Rect, q: [f32; 4], shape: Form) {
+pub fn tilted(p: &Painter, rect: Rect, q: [f32; 4], shape: Form, k: &Skin) {
     let t = twin(shape);
     let body = sheet(t.body, true, 1.0);
     let middle = body.bounds.center().y;
     let scale = (rect.width() / 2.2).min(rect.height() / 1.75);
-    let k = pal();
+    let colors = k.body.unwrap_or([k.part; 2]);
     // The camera looks down at 40 degrees.
     let (sin, cos) = 40f32.to_radians().sin_cos();
     let turn = |x: f32, y: f32, z: f32| rotate(q, [x, y, z]);
@@ -304,15 +336,15 @@ pub fn tilted(p: &Painter, rect: Rect, q: [f32; 4], shape: Form) {
     let top_visible = facing(turn(0.0, 1.0, 0.0)) > 0.0;
     let (near, far) = if top_visible { (h, -h) } else { (-h, h) };
     let shade = |c: Color32, t: f32| mix(c, Color32::BLACK, t);
-    let side = mix(k.body[1], k.body_line, 0.30);
+    let side = mix(colors[1], k.line, 0.30);
     face(far, [side; 2]);
     let (near_line, far_line) = (line(near), line(far));
     let n = near_line.len();
     let walls = (0..=n).map(|i| [near_line[i % n], far_line[i % n]]);
     p.add(Shape::mesh(strip(walls, [side; 2])));
-    p.add(Shape::closed_line(far_line, Stroke::new(1.2, shade(k.body_line, 0.25))));
-    face(near, if top_visible { k.body } else { [shade(k.body[0], 0.45), shade(k.body[1], 0.45)] });
-    p.add(Shape::closed_line(near_line, Stroke::new(1.8, k.body_line)));
+    p.add(Shape::closed_line(far_line, Stroke::new(1.2, shade(k.line, 0.25))));
+    face(near, if top_visible { colors } else { [shade(colors[0], 0.45), shade(colors[1], 0.45)] });
+    p.add(Shape::closed_line(near_line, Stroke::new(1.8, k.line)));
     if !top_visible {
         return;
     }
@@ -331,10 +363,10 @@ pub fn tilted(p: &Painter, rect: Rect, q: [f32; 4], shape: Form) {
     }
     disc(t.dpad, t.well * 0.95, 0.0, k.part, k.part_line);
     for (dx, dy) in [(0.0, 1.0), (1.0, 0.0), (-1.0, 0.0), (0.0, -1.0)] {
-        disc((t.face.0 + dx * t.gap.0, t.face.1 + dy * t.gap.1), t.button * 0.92, 0.02, k.part, k.accent);
+        disc((t.face.0 + dx * t.gap.0, t.face.1 + dy * t.gap.1), t.button * 0.92, 0.02, k.part, k.on);
     }
     for at in t.sticks {
         disc(at, t.well, 0.0, k.part, k.part_line);
-        disc(at, t.cap, 0.14, k.cap, k.accent_hi);
+        disc(at, t.cap, 0.14, k.cap, k.on_line);
     }
 }

@@ -109,10 +109,13 @@ fn connection(h: &HubHandle, port: u32, out: &mut UsbPort) {
 /// The current that a device asks for. This question goes to the device itself, so it is asked
 /// only once per device.
 fn current(h: &HubHandle, port: u32, device: &str, super_speed: bool) -> Option<u32> {
-    static KNOWN: Mutex<Option<HashMap<String, Option<u32>>>> = Mutex::new(None);
+    type Known = HashMap<(String, bool), Option<u32>>;
+    static KNOWN: Mutex<Option<Known>> = Mutex::new(None);
+    // The same device can ask for more in a USB 3 port.
+    let device = (device.to_owned(), super_speed);
     let mut known = KNOWN.lock().unwrap_or_else(PoisonError::into_inner);
     let known = known.get_or_insert_default();
-    if let Some(v) = known.get(device) {
+    if let Some(v) = known.get(&device) {
         return *v;
     }
     let mut b = vec![0u8; 12 + 1024];
@@ -121,7 +124,7 @@ fn current(h: &HubHandle, port: u32, device: &str, super_speed: bool) -> Option<
     b[10..12].copy_from_slice(&1024u16.to_le_bytes());
     let n = h.ask(IOCTL_USB_GET_DESCRIPTOR_FROM_NODE_CONNECTION, &mut b).unwrap_or(0);
     let ma = (n > 12).then(|| parse_configuration(&b[12..n], super_speed).1).flatten();
-    known.insert(device.to_owned(), ma);
+    known.insert(device, ma);
     ma
 }
 
@@ -156,6 +159,7 @@ pub fn of(instance_id: &str) -> Option<UsbPort> {
         }
     }
     let hub = device.parent()?;
+    out.location = out.port.map(|p| format!("{}#{p}", hub.id()));
     if !out.hubs.is_empty() {
         out.neighbours = hub.children().into_iter().filter(|n| *n != device).filter_map(name).collect();
     }

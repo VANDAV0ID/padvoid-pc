@@ -1,0 +1,798 @@
+# Korean. English, a tab, then the translation. {} stands for a number or a name.
+Settings	설정
+Input viewer	입력 뷰어
+Keyboard	키보드
+Mouse	마우스
+Reaction test	반응 테스트
+Speedrunning	스피드런
+Mods	개조
+Live	실시간
+Sticks	스틱
+Latency	지연
+Device	장치
+Looks	모양
+Special themes	특별 테마
+Parts	구성 요소
+Function	기능
+Hotkeys	단축키
+Online data	온라인 데이터
+Feedback	피드백
+About	정보
+Language	언어
+Looking for controllers	컨트롤러 찾는 중
+1 controller connected	컨트롤러 1개 연결됨
+{} controllers connected	컨트롤러 {}개 연결됨
+Paired, not connected	페어링됨, 연결 안 됨
+Paired controllers that are off	꺼져 있는 페어링된 컨트롤러
+Disabled	사용 안 함
+Enable	사용
+Disable {}?	{} 사용을 중지할까요?
+Cancel	취소
+Finish	완료
+Start	시작
+Stop	중지
+Reset	초기화
+Default	기본값
+None	없음
+Unknown	알 수 없음
+Automatic	자동
+Automatic ({})	자동({})
+Disconnect {} wireless	무선 {}개 연결 해제
+Copy details	세부 정보 복사
+Details copied.	세부 정보를 복사했습니다.
+No controller is connected.	연결된 컨트롤러가 없습니다.
+No wireless controller is connected.	연결된 무선 컨트롤러가 없습니다.
+Battery {}	배터리 {}
+Connection	연결
+Connected at	연결 위치
+Driver	드라이버
+Version	버전
+Type	유형
+Input method	입력 방식
+Kind	종류
+Identity	식별 정보
+Manufacturer	제조사
+Serial number	일련번호
+Bluetooth address	Bluetooth 주소
+Vendor ID	공급업체 ID
+Product ID	제품 ID
+Device ID	장치 ID
+Not reported	정보 없음
+Not found	찾을 수 없음
+Not measured	측정 안 됨
+Not tested	테스트 안 됨
+Nothing yet	아직 없음
+No data	데이터 없음
+Left	왼쪽
+Right	오른쪽
+Up	위
+Down	아래
+Up left	왼쪽 위
+Up right	오른쪽 위
+Down left	왼쪽 아래
+Down right	오른쪽 아래
+Left stick	왼쪽 스틱
+Right stick	오른쪽 스틱
+Left trigger	왼쪽 트리거
+Right trigger	오른쪽 트리거
+Right button	오른쪽 버튼
+Middle	가운데
+Back	뒤로
+Forward	앞으로
+Wheel	휠
+Buttons	버튼
+Triggers	트리거
+Gate	테두리
+Gate: {}	테두리: {}
+Deadzone	데드존
+Deadzone: {}	데드존: {}
+Angle	각도
+Tilt	기울기
+Average tilt	평균 기울기
+Pressed	눌림
+Presses	누른 횟수
+{} presses	{}회 누름
+1 press	1회 누름
+held	유지
+Last held for	마지막 유지 시간
+Last held for {}	마지막 유지 시간 {}
+best {}	최고 {}
+best {}/s	최고 {}/초
+{} per minute	분당 {}
+{} per second	초당 {}
+Per minute	분당
+Per second	초당
+Clicks per second	초당 클릭
+Inputs per minute	분당 입력
+inputs per minute	분당 입력
+Press a button	버튼을 누르세요
+Last button	마지막 버튼
+Set buttons	버튼 설정
+Usual buttons	일반 버튼
+Press {} on your controller ({} of {})	컨트롤러에서 {} 누르기({}/{})
+Controller picture	컨트롤러 그림
+Layout: {}	레이아웃: {}
+Vibration	진동
+Vibrate	진동시키기
+Strong motor, left	강한 모터, 왼쪽
+Weak motor, right	약한 모터, 오른쪽
+Brightness	밝기
+Lights	조명
+Gyroscope	자이로스코프
+Pitch	피치
+Yaw	요
+Roll	롤
+Recenter	중앙 맞춤
+Correct drift	드리프트 보정
+Drift at rest	정지 시 드리프트
+Noise at rest	정지 시 노이즈
+Polling rate	폴링 레이트
+Average	평균
+Average over	평균 시간
+Fastest	가장 빠름
+Slowest	가장 느림
+Shortest	가장 짧음
+Longest	가장 긺
+Jitter	지터
+Since reset	초기화 이후
+Resolution	해상도
+Resolution in bits	해상도(비트)
+Data rate	데이터 속도
+Interval	간격
+Time between reports	보고 간 시간
+Average of {} s of input	입력 {}초의 평균
+Move a stick to measure	스틱을 움직여 측정
+Move slowly	천천히 움직이기
+{}% done	{}% 완료
+Supply voltage	공급 전압
+Signal voltages	신호 전압
+Stick values	스틱 값
+Movement at rest	정지 시 움직임
+Estimate	추정치
+1 thing to look at	살펴볼 점 1개
+{} things to look at	살펴볼 점 {}개
+Ring test	링 테스트
+Snapback viewer	스냅백 뷰어
+Drift	드리프트
+Center error	중심 오차
+Circle error	원 오차
+Average reach	평균 도달 거리
+Longest reach	최대 도달 거리
+Shortest reach	최소 도달 거리
+Furthest tilt by direction	방향별 최대 기울기
+Furthest left	왼쪽 최대
+Furthest right	오른쪽 최대
+Furthest up	위쪽 최대
+Furthest down	아래쪽 최대
+Edge rolled	돌린 가장자리
+Center skip	중심 건너뜀
+Snapping	축 붙음
+Asymmetry	비대칭
+Even in all directions	모든 방향 균일
+Uneven by	불균일 정도
+Middle of the ring, X and Y	링의 중심, X와 Y
+Left-right against up-down	좌우와 상하 비교
+Diagonals against straight	대각선과 직선 비교
+Turning left against right	왼쪽과 오른쪽 회전 비교
+Rounds differ by	회전별 차이
+Deepest dip	가장 깊은 홈
+Roll along the ring, {}% done	링을 따라 돌리기, {}% 완료
+Waiting for a release	놓기를 기다리는 중
+Push the stick to its edge and let it snap back.	스틱을 끝까지 밀고 튕겨 돌아오게 하세요.
+Largest swing after	가장 큰 흔들림까지
+Still after	멈출 때까지
+Not turned yet	아직 돌리지 않음
+Not finished	끝나지 않음
+Roll it first	먼저 돌리세요
+Roll it, {}	돌리기, {}
+{} rounds	{}바퀴
+{} times	{}회
+Measured now	방금 측정
+Measured in the lab	실험실 측정
+Camera test	카메라 테스트
+Compare two controllers	컨트롤러 두 개 비교
+PadVoid display delay	PadVoid 표시 지연
+Wait for the next report	다음 보고 대기
+Flick a stick	스틱을 빠르게 튕기기
+Press both	둘 다 누르기
+Start over	처음부터
+No clear difference	뚜렷한 차이 없음
+Usual time	일반적인 시간
+Clean. No game notices this.	깨끗합니다. 어떤 게임도 알아채지 못합니다.
+Strong. Games see a short tilt to the other side.	강합니다. 게임이 반대쪽으로 짧은 기울임을 봅니다.
+USB port	USB 포트
+Compare ports	포트 비교
+Port	포트
+Plugged into	꽂은 위치
+On the same hub	같은 허브
+Hubs in between	중간 허브
+Power it may use	사용 가능 전류
+Connected through a hub	허브를 통해 연결됨
+None found	찾은 것 없음
+This port is a good choice	이 포트는 좋은 선택입니다
+Look up online	온라인에서 찾기
+What is sent	전송되는 내용
+Low polling rate	낮은 폴링 레이트
+Uneven gaps	고르지 않은 간격
+The connection was lost several times	연결이 여러 번 끊겼습니다
+Highest polling rate	최고 폴링 레이트
+Asks for {} Hz	{} Hz 요청
+Port {}	포트 {}
+{} on the PC	PC의 {}
+{} (no own power)	{}(자체 전원 없음)
+Keys	키
+Speed & latency	속도와 지연
+Hall effect	홀 효과
+Gaming	게이밍
+Guide	안내
+Keys tested	테스트한 키
+Down now	지금 눌림
+Most at once	동시 최대
+Latest keys	최근 키
+Press a key	키를 누르세요
+Press every key once. Each one that arrives gets a color.	모든 키를 한 번씩 누르세요. 도착한 키는 색이 바뀝니다.
+Press some keys. PadVoid reads them only while this page is open and the window is in front. Nothing is saved.	키를 몇 개 누르세요. PadVoid는 이 페이지가 열려 있고 창이 맨 앞에 있을 때만 읽습니다. 아무것도 저장하지 않습니다.
+Key travel	키 이동 거리
+Actuation point	작동 지점
+Rapid trigger	래피드 트리거
+Deepest	가장 깊이
+Travel and calibration	이동 거리와 보정
+Press a key slowly	키를 천천히 누르기
+Double presses	이중 입력
+Opposite directions (SOCD)	반대 방향(SOCD)
+Counter-strafing	카운터 스트레이핑
+Buttons & wheel	버튼과 휠
+Movement	움직임
+Click & aim	클릭과 조준
+DPI & sensitivity	DPI와 감도
+Move the mouse	마우스를 움직이세요
+Double clicks	더블 클릭
+Clicks	클릭
+Click speed	클릭 속도
+Click to start	클릭하여 시작
+Click here	여기를 클릭
+Click here as fast as you can	최대한 빠르게 클릭하세요
+Click to try again	클릭하여 다시 시도
+Your best	내 최고 기록
+Best	최고
+Best: {}	최고: {}
+Best round	최고 라운드
+Best average	최고 평균
+Best second	최고 1초
+Target {} of {}, {} missed	목표 {}/{}, 빗나감 {}
+Hold the left button here	여기서 왼쪽 버튼을 누르고 있기
+Distance	거리
+Distance for a full turn	한 바퀴 거리
+Your game	내 게임
+Sensitivity	감도
+Sizes	크기
+Pointer jumps	포인터 튐
+Angle snapping	각도 보정
+Smoothing	스무딩
+Path of the last seconds	최근 몇 초의 경로
+Movement of the last 3 seconds	최근 3초의 움직임
+Hands off	손 떼기
+Watching	관찰 중
+Perfectly still	완전히 정지
+Probably on	켜져 있을 가능성 높음
+Measure the real DPI	실제 DPI 측정
+DPI in your software	소프트웨어의 DPI
+Lift-off distance	리프트오프 거리
+Any button	아무 버튼
+Average {}	평균 {}
+Your last runs: {}	최근 기록: {}
+Too early	너무 빠름
+Get ready	준비
+Your turn	당신 차례
+Press any button as soon as the light comes on.	불이 켜지면 바로 아무 버튼이나 누르세요.
+Press the button that is shown as soon as it appears. A wrong one does not count.	표시된 버튼이 나타나면 바로 누르세요. 틀리면 세지 않습니다.
+Practice	연습
+Measurements	측정
+Frame data	프레임 데이터
+Character	캐릭터
+Success	성공
+Perfect	완벽
+Good	좋음
+{} early	{} 빠름
+{} late	{} 늦음
+Missed	빗나감
+Wrong button	잘못된 버튼
+Wrong direction	잘못된 방향
+Search all characters	모든 캐릭터에서 찾기
+Getting started	시작하기
+Exact times	정확한 시간
+Glossary	용어집
+Tools	도구
+Before a run: {} of {}	런 전에: {}/{}
+How PadVoid helps	PadVoid가 돕는 방법
+Clear the list	목록 지우기
+{} words	단어 {}개
+Frames and time	프레임과 시간
+Frames per second	초당 프레임
+Milliseconds	밀리초
+Frames	프레임
+Measure a run from its video	영상으로 런 측정
+Controllers and rules	컨트롤러와 규칙
+Check the sticks	스틱 점검
+Measure the delay	지연 측정
+Count your mashing	연타 세기
+Sources:	출처:
+Controller mods	컨트롤러 개조
+All mods	모든 개조
+Where to get them	구할 수 있는 곳
+Before you start	시작하기 전에
+Before and after	개조 전후
+Every controller	모든 컨트롤러
+Everything	전체
+Shell and grip	외장과 그립
+Boards and power	기판과 전원
+Weight and vibration	무게와 진동
+Arcade and box	아케이드와 박스
+No tools	도구 불필요
+Screwdriver	드라이버 공구
+Steady hands	안정된 손
+Soldering	납땜
+Test the sticks	스틱 테스트
+Test shield drops	Shield Drop 테스트
+Test it live	실시간 테스트
+Test the delay	지연 테스트
+Look at the device	장치 보기
+Good questions for a seller	판매자에게 물어볼 좋은 질문
+In tournaments	대회에서
+Save as before	개조 전으로 저장
+Forget	기록 지우기
+Nothing saved yet	아직 저장 없음
+Saved on {}	{}에 저장됨
+Before	전
+Now	지금
+Difference	차이
+The same	같음
+Better by {}	{} 나아짐
+Worse by {}	{} 나빠짐
+{}: off center after release	{}: 놓은 뒤 중심 이탈
+{}: way to the edge	{}: 끝까지 거리
+{}: uneven circle	{}: 고르지 않은 원
+{}: snapback	{}: 스냅백
+{}: furthest value	{}: 최댓값
+Search, for example drift or soldering	검색(예: drift, soldering)
+Nothing found. Try another word or another controller.	결과가 없습니다. 다른 단어나 컨트롤러로 찾아보세요.
+Hall effect sticks	홀 효과 스틱
+TMR sticks	TMR 스틱
+Stick calibration	스틱 보정
+Notches	노치
+Snapback module	스냅백 모듈
+New stick box	새 스틱 박스
+Other stick caps	다른 스틱 캡
+Tension rings	텐션 링
+Smooth gate	매끄러운 테두리
+Eight-sided gate	팔각 테두리
+New N64 stick	새 N64 스틱
+Mouse click buttons	마우스 클릭 버튼
+Tactile Z button	촉각 Z 버튼
+Recessed buttons	낮춘 버튼
+Clicky button kits	클릭 버튼 키트
+Back buttons	후면 버튼
+D-pad tape	십자키 테이프
+Another D-pad	다른 십자키
+Fresh rubber pads	새 고무 패드
+Other key switches	다른 키 스위치
+Trigger plugs	트리거 플러그
+Trigger springs	트리거 스프링
+Clicky triggers	클릭 트리거
+Trigger stops	트리거 스톱
+Trigger extenders	트리거 연장 부품
+New shell	새 외장
+Paint and dye	도색과 염색
+Grips	그립
+Accessibility parts	접근성 부품
+PhobGCC board	PhobGCC 기판
+Wireless kits	무선 키트
+Open arcade board	오픈 아케이드 기판
+USB-C port	USB-C 포트
+Another cable	다른 케이블
+Larger battery	더 큰 배터리
+Vibration motors out	진동 모터 제거
+Main color	주 색상
+Accent color	강조 색상
+Colors	색상
+Color themes	색상 테마
+My own colors	나만의 색상
+RGB color cycle	RGB 색상 순환
+Shape and effects	모양과 효과
+Corner radius	모서리 반경
+Size of everything	전체 크기
+Stick circle size	스틱 원 크기
+Line width	선 두께
+Stick trail	스틱 흔적
+Stick outline	스틱 윤곽
+Glow around stick lines	스틱 선 주위 빛
+Drawn controller	컨트롤러 그림 표시
+Own controller color	컨트롤러 전용 색상
+Original button colors	원래 버튼 색상
+Decorations	장식
+Show decorations	장식 표시
+Follow the calendar	달력 따르기
+Amount	양
+Seasons	계절
+Holidays	명절
+Games	게임
+Movies	영화
+Countries	국가
+Memes	밈
+Humor	유머
+Remarks and odd units	한마디와 이상한 단위
+Norwegian humor	노르웨이식 유머
+Today: {}	오늘: {}
+Notifications and updates are off	알림과 업데이트가 꺼져 있습니다
+Remarks about odd results	특이한 결과 알림
+Keep above other windows	다른 창 위에 유지
+Keep PadVoid above other windows	PadVoid를 다른 창 위에 유지
+Use hotkeys	단축키 사용
+Combinations	조합
+Controller combinations	컨트롤러 조합
+Show or hide PadVoid	PadVoid 표시 또는 숨기기
+Open or close the input viewer	입력 뷰어 열기 또는 닫기
+Open input viewer	입력 뷰어 열기
+Select the next controller	다음 컨트롤러 선택
+Disconnect all wireless controllers	모든 무선 컨트롤러 연결 해제
+Disconnect the selected controller	선택한 컨트롤러 연결 해제
+Reset readings	측정값 초기화
+Window for OBS	OBS용 창
+Background	배경
+Green	초록
+Blue	파랑
+Magenta	마젠타
+Red	빨강
+Hue	색조
+Saturation	채도
+Window	창
+Title bar	제목 표시줄
+Settings file	설정 파일
+Downloaded data	내려받은 데이터
+Smash page	Smash 페이지
+Live tab	실시간 탭
+Sticks tab	스틱 탭
+Latency tab	지연 탭
+Device tab	장치 탭
+Other tabs and lists	다른 탭과 목록
+Good to include	함께 보내면 좋은 정보
+Made by VANDAV0ID and Claude	제작: VANDAV0ID와 Claude
+Copy Discord name	Discord 이름 복사
+Open gamepadla.com	gamepadla.com 열기
+Open gamepadcontroller.com	gamepadcontroller.com 열기
+Update number every	숫자 갱신 간격
+Hold for	유지 시간
+Inner deadzone	안쪽 데드존
+last 1	최근 1
+Move	기술
+Force	힘
+Travel	이동 거리
+How it works	작동 원리
+How a switch feels	스위치의 느낌
+Layout	레이아웃
+Movement tech	이동 기술
+Grabs	잡기
+Aerials	공중 공격
+Dodges	회피
+Specials	필살기
+Ground attacks	지상 공격
+Your choice	직접 선택
+Safe	안전
+Total	합계
+Spread	분산
+Controller	컨트롤러
+Circle	원
+Square	사각형
+Stick	스틱
+Comparison	비교
+Stick zones	스틱 구역
+Steps	단계
+Global hotkeys	전역 단축키
+Good to know	알아두면 좋은 점
+If something is wrong	문제가 있을 때
+What it shows	표시 내용
+Connector	커넥터
+Wireless receiver	무선 수신기
+Debounce time	디바운스 시간
+Scan rate	스캔 속도
+Fastest repeat	가장 빠른 반복
+Held for	유지 시간
+Lets go after	떼는 시간
+English is the default. Choose another language here, and everything changes at once.	기본 언어는 영어입니다. 여기서 다른 언어를 고르면 바로 모두 바뀝니다.
+Longer explanations, game terms and jokes can stay in English.	긴 설명, 게임 용어, 농담은 영어로 남을 수 있습니다.
+Disconnect	연결 끊기
+Disable	사용 중지
+Switch off	전원 끄기
+Read	읽기
+Signal X	신호 X
+Signal Y	신호 Y
+furthest {}	최대 {}
+Adapter port {}	어댑터 포트 {}
+Not reached yet	아직 도달 안 함
+Functions to test on this controller	이 컨트롤러에서 테스트할 기능
+Centered	중앙
+Press it	누르세요
+Both pressed	둘 다 눌림
+No motors	모터 없음
+Movement detected	움직임 감지됨
+Turn the controller	컨트롤러를 돌리세요
+Skip	건너뛰기
+Reset all settings	모든 설정 초기화
+Restore default looks	기본 모양 복원
+Restore default hotkeys	기본 단축키 복원
+Press the keys	키를 누르세요
+Hold two or more buttons	버튼 두 개 이상 누르고 있기
+Use my own colors	내 색상 사용
+A special theme is on	특별 테마가 켜져 있음
+{} covers the colors below.	{} 테마가 아래 색상을 덮습니다.
+Slower than it could be	가능한 속도보다 느림
+Reports arrive unevenly	보고가 고르지 않게 도착함
+The connection was lost once	연결이 한 번 끊겼습니다
+The battery is nearly empty	배터리가 거의 없습니다
+{} pressed twice by itself, {} times	{} 버튼이 저절로 두 번 눌림, {}회
+{} has been down for a long time	{} 버튼이 오래 눌려 있음
+If nobody holds it, the button is stuck.	아무도 누르고 있지 않다면 버튼이 걸린 것입니다.
+No ring noticed	링을 찾지 못함
+The ring is very tight	링이 너무 좁습니다
+Roll both ways	양쪽으로 돌리기
+Roll 3 rounds	3바퀴 돌리기
+Press every button	모든 버튼 누르기
+Press and let go	눌렀다 떼기
+No key depth yet	아직 키 깊이 없음
+Move a stick	스틱을 움직이세요
+Stick delay	스틱 지연
+Button delay	버튼 지연
+Push both	둘 다 밀기
+Press now	지금 누르세요
+Wait for the flash	번쩍임을 기다리세요
+Click Start.	시작을 클릭하세요.
+This round starts again.	이 라운드를 다시 시작합니다.
+Too late	너무 늦음
+Wrong way	반대 방향
+Your average	내 평균
+New best average	새 최고 평균
+You win	승리
+You lose	패배
+{} in a row	{}회 연속
+Your curve	내 곡선
+No button	버튼 없음
+No direction	방향 없음
+Too much	너무 많음
+Good timing	좋은 타이밍
+Left and right	왼쪽과 오른쪽
+Up and down	위와 아래
+Draw fast circles	빠르게 원 그리기
+Buttons and wells	버튼과 홈
+Filled body	채워진 몸체
+Lines and symbols	선과 기호
+Layout and window	레이아웃과 창
+Measure first	먼저 측정
+Words worth knowing	알아둘 단어
+World record	세계 기록
+Look up again	다시 찾기
+Read on Wikipedia	Wikipedia에서 읽기
+Works with {}.	{}에서 작동합니다.
+Tested with {}	{}로 테스트함
+Held for {} ms	{} ms 유지
+{} ms later	{} ms 뒤
+{} of the last {}	{}회(최근 {}회 중)
+{} units	{} 단위
+{} steps	{}단계
+Shield, stick left or right	방패, 스틱을 왼쪽이나 오른쪽으로
+Curve down the gate	테두리를 따라 아래로 돌리기
+left	왼쪽
+right	오른쪽
+Slippi mode	Slippi 모드
+The {} stick rests at {}	스틱({}): 정지 시 {}
+The {} stick only reaches {}	스틱({}): {}까지만 도달
+The {} trigger rests at {}	트리거({}): 정지 시 {}
+The {} trigger stops at {}	트리거({}): {}에서 멈춤
+The {} stick swings back by {}	스틱({}): {} 되튐
+The circle sits {} too far {}	원이 {} 치우침, 방향: {}
+A dip of {} near {}°	{} 움푹함, {}° 근처
+A bump of {} near {}°	{} 볼록함, {}° 근처
+Diagonals read {} further	대각선이 {} 더 큼
+Diagonals read {} shorter	대각선이 {} 더 작음
+The wheel jumped back {} times	휠이 {}회 뒤로 튐
+The mouse seems to straighten lines	마우스가 선을 곧게 펴는 것 같습니다
+up	위
+down	아래
+{} at {}°	{}, {}°
+{} and {}	{} / {}
+{} to {} ms over {}	{}~{} ms, {}
+You	나
+points	점
+Speedrunning Tech	스피드런 기술
+KBM viewer	KBM 뷰어
+Open KBM viewer	KBM 뷰어 열기
+Open or close the KBM viewer	KBM 뷰어 열기 또는 닫기
+Keyboard and mouse for OBS	OBS용 키보드와 마우스
+Keys, mouse and window	키, 마우스, 창
+Keys and buttons	키와 버튼
+Mouse to the left of the keys	마우스를 키 왼쪽에
+Movement of the mouse	마우스 움직임
+Off leaves only the values, which then fill the window.	끄면 수치만 남아 창을 채웁니다.
+Turning controller	회전하는 컨트롤러
+For controllers that send motion data.	동작 데이터를 보내는 컨트롤러용입니다.
+Gyro tab	자이로 탭
+No motion data	동작 데이터 없음
+Position	위치
+Speed of turning	회전 속도
+Quality	품질
+Spirit level	수평계
+Full turn test	한 바퀴 테스트
+Aiming with the gyro	자이로 조준
+Center the pointer	포인터 가운데로
+Fastest turn	가장 빠른 회전
+Strongest shake	가장 강한 흔들림
+By topic	주제별
+Easiest first	쉬운 순
+Hardest first	어려운 순
+Quickest first	빨리 끝나는 순
+Very easy	아주 쉬움
+Easy	쉬움
+Medium	보통
+Hard	어려움
+For experts	전문가용
+Without soldering	납땜 없음
+A day	하루
+What makes Brawl special	Brawl만의 특징
+What makes Smash 4 special	Smash 4만의 특징
+What makes Ultimate special	Ultimate만의 특징
+No controller	컨트롤러 없음
+Two walls	두 벽
+Full tilt counts as	최대 기울기 값
+Speed	속도
+Height	높이
+Highest speed	최고 속도
+Presses of A per second	초당 A 입력
+Jumps in a row	연속 점프
+Last chain	마지막 연속
+The first frame that works	처음 통하는 프레임
+Later frames that work	이후 통하는 프레임
+Center	중앙
+Full speed	전속력
+Full tilt	최대 기울기
+Your last tries	최근 시도
+{} of {}, {} perfect, best streak {}	{} / {}, 완벽 {}, 최고 연속 {}
+Long jump	멀리뛰기
+Slide kick	슬라이드 킥
+Wall kick	벽 차기
+Double jump	2단 점프
+Triple jump	3단 점프
+Running	달리는 중
+Standing	서 있음
+Landing	착지
+On the ground	땅 위
+1 frame	1프레임
+{} frames	{}프레임
+{} after landing.	착지 후 {}.
+{} after the jump.	점프 후 {}.
+{} too late.	{} 늦음.
+ESS position	ESS 위치
+Link walks	링크가 걷는 중
+Held now	지금 유지
+The last four seconds	지난 4초
+Soft drift	소프트 드리프트
+Soft	소프트
+Kart	카트
+Bike	바이크
+Blue sparks	파란 불꽃
+Orange sparks	주황 불꽃
+Until the next sparks	다음 불꽃까지
+Let go now	지금 놓기
+Length of the drift	드리프트 길이
+In the soft range	소프트 범위 안
+At full charge	최대 충전 중
+The line of your drift	드리프트 라인
+This drift	이번 드리프트
+Charge	충전
+What is known	알려진 사실
+Decompiled source code	디컴파일된 소스 코드
+{} ±{} frames	{} ±{}프레임
+Just play. Every trick that PadVoid recognizes appears here by itself.	그냥 플레이하세요. PadVoid가 알아본 기술은 여기에 저절로 나타납니다.
+Nobody has published this value. Change it to what works for you in the game.	이 값은 공개된 적이 없습니다. 게임에서 잘 되는 값으로 바꾸세요.
+exactly 1 frame	정확히 1프레임
+now	지금
+{} of {}	{} / {}
+Run away from the stairs	계단에서 멀리 달리기
+A one frame later	한 프레임 뒤에 A
+Pull the stick back	스틱을 뒤로 당기기
+Keep Z down and mash A	Z를 누른 채 A 연타
+Through the door	문을 통과하기
+Run at full speed	전속력으로 달리기
+Jump and keep A down	점프하고 A 누르고 있기
+Land and keep running	착지하고 계속 달리기
+Ease the stick	스틱을 살짝 풀기
+Run at the wall	벽으로 달리기
+Fly into the wall	벽으로 날아가기
+A on the next frame	다음 프레임에 A
+Run away from the ledge	가장자리에서 멀리 달리기
+Flick the stick back	스틱을 뒤로 튕기기
+Land on the ledge	가장자리에 착지
+BLJ on stairs	계단 BLJ
+First-frame wall kick	첫 프레임 벽 차기
+Free run	자유 달리기
+Side flip	옆 공중제비
+Every landing	모든 착지
+Your last attempt in frames	마지막 시도(프레임)
+Last time at the door	지난번 문 도착
+Highest climb	최고 높이
+Ledges reached	도달한 가장자리
+First frames in a row	연속 첫 프레임
+{}, best {}	{}, 최고 {}
+Your stick, as the game reads it	게임이 읽는 스틱
+What each step of the stick does	스틱 단계별 효과
+Step	단계
+Charge per frame	프레임당 충전
+Turn	회전
+What the series does	시리즈의 다른 게임
+Game	게임
+Mini-turbos at	미니 터보 기준
+Holding the soft drift	소프트 드리프트 유지
+Tilt to the side	옆으로 기울기
+Angle from straight up, at the edge	가장자리에서 위쪽과의 각도
+Fastest blue sparks	가장 빠른 파란 불꽃
+Fastest orange sparks	가장 빠른 주황 불꽃
+Is it measured?	측정된 값인가요?
+No, an estimate	아니요, 추정치
+by vehicle	차량에 따라
+not published	공개되지 않음
+same for all	모두 같음
+{} to {}, by the tilt	{}~{}, 기울기에 따라
+Harder than needed	필요 이상
+Charges slowly	느리게 충전
+Drift to the right	오른쪽 드리프트
+Drift to the left	왼쪽 드리프트
+No drift	드리프트 없음
+Angle from up or down	위나 아래와의 각도
+Compact: outline pad	컴팩트: 윤곽 패드
+Compact: solid pad	컴팩트: 채워진 패드
+Compact: arrows and letters	컴팩트: 화살표와 글자
+Compact: GameCube, one row	컴팩트: GameCube, 한 줄
+Compact: GameCube, block	컴팩트: GameCube, 블록
+Compact: N64, wide	컴팩트: N64, 넓게
+Compact: N64, block	컴팩트: N64, 블록
+Compact: N64, one row	컴팩트: N64, 한 줄
+Compact: NES in lines	컴팩트: 선으로 그린 NES
+Compact: SNES in lines	컴팩트: 선으로 그린 SNES
+Compact: N64 in lines	컴팩트: 선으로 그린 N64
+Compact: GameCube in lines	컴팩트: 선으로 그린 GameCube
+Compact: Classic Controller in lines	컴팩트: 선으로 그린 Classic Controller
+Dark buttons in compact layouts	컴팩트 레이아웃의 어두운 버튼
+Easier to see on a bright game. Off lets the game show through.	밝은 게임 위에서 더 잘 보입니다. 끄면 게임이 비쳐 보입니다.
+Always on in compact layouts. Colors that OBS would remove become paler.	컴팩트 레이아웃에서는 항상 켜집니다. OBS가 지울 색은 옅어집니다.
+Updates	업데이트
+No check yet	아직 확인하지 않음
+Looking for a new version	새 버전을 찾는 중
+PadVoid was updated to {}	PadVoid가 {}(으)로 업데이트됨
+PadVoid is up to date	PadVoid가 최신 버전입니다
+PadVoid {} is available	PadVoid {} 사용 가능
+PadVoid {} is ready	PadVoid {} 준비됨
+PadVoid {} is here	PadVoid {} 출시
+Downloading PadVoid {}: {}%	PadVoid {} 다운로드 중: {}%
+It was downloaded and checked, and starts the next time you open PadVoid.	다운로드와 확인을 마쳤으며, 다음에 PadVoid를 열 때 시작됩니다.
+The update did not work this time	이번에는 업데이트하지 못했습니다
+Restart and update	다시 시작하고 업데이트
+Update now	지금 업데이트
+Check now	지금 확인
+What is new	새로운 기능
+Look for new versions	새 버전 찾기
+PadVoid asks GitHub when it starts, at most every six hours.	PadVoid는 시작할 때 GitHub에 묻습니다. 많아도 여섯 시간에 한 번입니다.
+Install them automatically	자동으로 설치
+PadVoid downloads a new version, checks it and uses it from the next start on. Your settings stay as they are.	PadVoid가 새 버전을 다운로드하고 확인한 뒤 다음 시작부터 사용합니다. 설정은 그대로입니다.
+On this system, PadVoid only tells you about a new version.	이 시스템에서는 PadVoid가 새 버전을 알리기만 합니다.
+GitHub sees the same two things when PadVoid looks for a new version. You can turn that off under About.	PadVoid가 새 버전을 찾을 때 GitHub도 같은 두 가지를 봅니다. 정보에서 끌 수 있습니다.
+no internet connection	인터넷 연결 없음
+the server refused the request	서버가 요청을 거부함
+the server took too long to answer	서버 응답이 너무 오래 걸림
+GitHub sent something unexpected	GitHub에서 예상치 못한 응답을 보냄
+the newest release has no usable version number	최신 릴리스에 쓸 수 있는 버전 번호가 없음
+there is no program file for this PC	이 PC용 프로그램 파일이 없음
+there is no folder for it	저장할 폴더가 없음
+Windows does not let PadVoid change its own folder	Windows가 PadVoid의 자체 폴더 변경을 허용하지 않음
+the download is not complete	다운로드가 완료되지 않음
+the download does not match its checksum	다운로드한 파일이 체크섬과 맞지 않음
+the new version does not start on this PC	새 버전이 이 PC에서 시작되지 않음
+the old versions could not be removed	이전 버전을 제거할 수 없음
+{} or {}	{} 또는 {}

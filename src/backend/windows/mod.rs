@@ -4,6 +4,8 @@ mod bluetooth;
 mod elevate;
 mod gcadapter;
 mod hid;
+mod keyboard;
+mod mouse;
 mod node;
 mod usbport;
 mod xinput;
@@ -12,6 +14,7 @@ use super::{Backend, Scan};
 use crate::catalog;
 use crate::hub::Device;
 use crate::layouts::is_box_firmware;
+use crate::keys::{Key, Reader};
 use crate::model::*;
 use crate::usb::UsbPort;
 use node::Node;
@@ -189,6 +192,10 @@ impl Backend for WindowsBackend {
         Scan { devices, offline, disabled, adapters: gcadapter::list() }
     }
 
+    fn watch(&self, changed: Box<dyn Fn() + Send + Sync>) {
+        node::watch(changed);
+    }
+
     fn open(&self, device: Arc<Device>) -> Result<(), String> {
         match device.info.api {
             InputApi::XInput { slot } => xinput::spawn_reader(device, slot),
@@ -251,6 +258,18 @@ impl Backend for WindowsBackend {
             InputApi::GameCubeAdapter { .. } => gcadapter::motor(&device.info, strong.max(weak) > 0.0),
             _ => Err("PadVoid cannot reach the motors of this controller.".into()),
         }
+    }
+
+    fn read_keyboards(&self, reader: Arc<Reader>) {
+        keyboard::spawn(reader);
+    }
+
+    fn read_mice(&self, reader: Arc<crate::mouse::Reader>) {
+        mouse::spawn(reader);
+    }
+
+    fn key_name(&self, key: Key) -> Option<String> {
+        keyboard::key_name(key)
     }
 
     fn usb_port(&self, info: &DeviceInfo) -> Option<UsbPort> {

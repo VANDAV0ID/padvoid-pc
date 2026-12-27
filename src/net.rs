@@ -1,15 +1,27 @@
 //! Downloads with a local cache, and just enough HTML reading to find labelled values.
 
 use crate::paths;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::process::Command;
 use std::time::Duration;
 
 /// Names the app honestly, so that a website can recognise it and refuse it.
 const USER_AGENT: &str = concat!("PadVoid/", env!("CARGO_PKG_VERSION"), " (desktop controller tester)");
 
+/// Keeps a console window from flashing up.
+pub fn hide(cmd: &mut Command) {
+    #[cfg(windows)]
+    {
+        use std::os::windows::process::CommandExt;
+        const CREATE_NO_WINDOW: u32 = 0x0800_0000;
+        cmd.creation_flags(CREATE_NO_WINDOW);
+    }
+    #[cfg(not(windows))]
+    let _ = cmd;
+}
+
 /// Uses the curl that ships with Windows 10 and later and with most Linux distributions.
-pub fn download(url: &str) -> Result<String, String> {
+fn curl(url: &str, seconds: u32, most: u64, file: Option<&Path>) -> Result<Vec<u8>, String> {
     let curl = if cfg!(windows) {
         let root = std::env::var_os("SystemRoot").unwrap_or_else(|| r"C:\Windows".into());
         PathBuf::from(root).join("System32").join("curl.exe")
@@ -18,16 +30,15 @@ pub fn download(url: &str) -> Result<String, String> {
     };
     let mut cmd = Command::new(curl);
     cmd.args(["--silent", "--show-error", "--fail", "--location", "--proto", "=https", "--proto-redir", "=https"])
-        .args(["--max-time", "25", "--max-filesize", "16000000", "--user-agent", USER_AGENT, "--", url]);
-    #[cfg(windows)]
-    {
-        use std::os::windows::process::CommandExt;
-        const CREATE_NO_WINDOW: u32 = 0x0800_0000;
-        cmd.creation_flags(CREATE_NO_WINDOW);
+        .args(["--max-time", &seconds.to_string(), "--max-filesize", &most.to_string(), "--user-agent", USER_AGENT]);
+    if let Some(f) = file {
+        cmd.arg("--output").arg(f);
     }
+    cmd.args(["--", url]);
+    hide(&mut cmd);
     let out = cmd.output().map_err(|e| format!("could not start curl: {e}"))?;
     if out.status.success() {
-        return Ok(String::from_utf8_lossy(&out.stdout).into_owned());
+        return Ok(out.stdout);
     }
     Err(match out.status.code() {
         Some(6 | 7) => "no internet connection".into(),
@@ -35,6 +46,15 @@ pub fn download(url: &str) -> Result<String, String> {
         Some(28) => "the server took too long to answer".into(),
         _ => String::from_utf8_lossy(&out.stderr).trim().to_owned(),
     })
+}
+
+pub fn download(url: &str) -> Result<String, String> {
+    curl(url, 25, 16_000_000, None).map(|b| String::from_utf8_lossy(&b).into_owned())
+}
+
+/// Saves a file of a known size.
+pub fn download_to(url: &str, file: &Path, size: u64) -> Result<(), String> {
+    curl(url, 900, size, Some(file)).map(|_| ())
 }
 
 /// A download that is kept for `max_age`. `file` must be a plain file name.

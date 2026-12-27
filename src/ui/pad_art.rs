@@ -2,6 +2,9 @@
 //!
 //! Positions are in halves of the controller's width, measured from its middle, y down.
 
+mod compact;
+
+use super::words::{tr};
 use super::pad_shapes::{self as shapes, P, Sheet, plate, seam, sheet, zone};
 use super::pad_view::{Skin, outline, rounded};
 use super::theme::{mix, semibold};
@@ -135,8 +138,11 @@ pub fn extent(shape: Form) -> Rect {
         let b = sheet(body, true, 1.0).bounds;
         r(1.015, b.top() - above, b.bottom() + below)
     };
+    if let Some([half, top, bottom]) = compact::space(shape) {
+        return r(half, top, bottom);
+    }
     match shape {
-        Form::GameCube => of(shapes::GAMECUBE, 0.045, 0.015),
+        Form::GameCube | Form::GcUltimate => of(shapes::GAMECUBE, 0.045, 0.015),
         Form::N64 => of(shapes::N64, 0.015, 0.015),
         Form::Snes => of(shapes::SNES, 0.045, 0.015),
         Form::MegaDrive => of(shapes::MEGA_DRIVE, 0.045, 0.015),
@@ -198,7 +204,7 @@ impl Canvas<'_> {
     }
 
     fn own(&self, c: Color32) -> Option<Color32> {
-        self.skin.real_colors.then_some(c)
+        self.skin.real_colors.then(|| self.skin.keep(c))
     }
 
     /// The color of the body, darker below 0 and lighter above it. `None` if only lines are drawn.
@@ -370,7 +376,7 @@ impl Canvas<'_> {
                     2 => 0.80,
                     _ => 0.60,
                 };
-                self.p.text(c, Align2::CENTER_CENTER, t, semibold(size.max(1.0)), ink);
+                self.p.text(c, Align2::CENTER_CENTER, tr(t), semibold(size.max(1.0)), ink);
             }
             Sign::Arrow(x, y) => {
                 let at = |along: f32, across: f32| c + vec2(x * along - y * across, y * along + x * across) * r;
@@ -1090,7 +1096,8 @@ impl Canvas<'_> {
             self.lobe(&body, side, [0.500, 0.835], [0.0, 0.052], value, None);
         }
         self.body(&body);
-        self.piece(&body, GAMECUBE_L, -1.0, l, None);
+        let ultimate = pad.shape == Form::GcUltimate;
+        self.piece(&body, GAMECUBE_L, -1.0, if ultimate { f32::from(s.pressed(btn::L1)) } else { l }, self.own(PURPLE).filter(|_| ultimate));
         // On the right side, Z lies in front of the trigger.
         self.piece(&body, GAMECUBE_L, 1.0, f32::from(s.pressed(btn::R1)), self.own(PURPLE));
         self.seams(GAMECUBE_POD);
@@ -1111,7 +1118,17 @@ impl Canvas<'_> {
         self.round(0.0, -0.240, 0.044, s.pressed(btn::START), self.own(GREY), Sign::None);
         if self.scale > 90.0 {
             let ink = mix(self.skin.ink, self.flat_tone(0.0), 0.45);
-            self.p.text(self.at(0.0, -0.325), Align2::CENTER_CENTER, "START/PAUSE", semibold(0.030 * self.scale), ink);
+            self.p.text(self.at(0.0, -0.325), Align2::CENTER_CENTER, tr("START/PAUSE"), semibold(0.030 * self.scale), ink);
+        }
+        if ultimate {
+            for (x, y, b, sign) in [(-0.112, -0.240, btn::SELECT, Sign::Minus), (0.0, -0.152, btn::GUIDE, Sign::Home), (0.112, -0.240, btn::CAPTURE, Sign::Square)] {
+                self.round(x, y, 0.029, s.pressed(b), None, sign);
+            }
+            for (x, y, r, b) in [(-0.615, -0.265, 0.176, btn::L3), (0.325, 0.190, 0.164, btn::R3)] {
+                if s.pressed(b) {
+                    self.p.circle_stroke(self.at(x, y), r * self.scale, Stroke::new(self.skin.width * 2.0, self.skin.on_line));
+                }
+            }
         }
     }
 
@@ -1299,7 +1316,7 @@ impl Canvas<'_> {
             for r in 0..4 {
                 self.dots([-0.024, 0.0, 0.024].map(|d| (x + d, 0.0 + r as f32 * 0.085)), 0.006);
             }
-            self.p.text(self.at(x, 0.480), Align2::CENTER_CENTER, name, semibold(0.056 * self.scale), k.ink);
+            self.p.text(self.at(x, 0.480), Align2::CENTER_CENTER, tr(name), semibold(0.056 * self.scale), k.ink);
         }
     }
 
@@ -1544,6 +1561,9 @@ pub fn controller(p: &Painter, rect: Rect, raw: &PadState, pad: &Pad, skin: &Ski
     let paths = [paths.map(|p| p[0]), paths.map(|p| p[1])];
     let mut s = pad.named(raw);
     let extra = |b: u8| pad.pressed(raw, b);
+    if c.compact(raw, &s, pad, paths) {
+        return;
+    }
     match pad.shape {
         Form::Xbox360 => c.xbox_360(&s, paths),
         Form::XboxElite2 => c.elite(&s, extra, paths),
@@ -1560,7 +1580,7 @@ pub fn controller(p: &Painter, rect: Rect, raw: &PadState, pad: &Pad, skin: &Ski
         Form::Ultimate2C => c.ultimate_2c(&s, extra, paths),
         Form::Vader5Pro => c.vader(&s, extra, paths),
         Form::Sn30Pro => c.sn30_pro(&s, paths),
-        Form::GameCube => c.gamecube(&s, pad, paths),
+        Form::GameCube | Form::GcUltimate => c.gamecube(&s, pad, paths),
         Form::N64 => c.n64(raw, &s, pad, paths),
         Form::Snes | Form::Nes | Form::MegaDrive => {
             for b in [btn::UP, btn::DOWN, btn::LEFT, btn::RIGHT] {
@@ -1589,7 +1609,7 @@ pub fn controller(p: &Painter, rect: Rect, raw: &PadState, pad: &Pad, skin: &Ski
                 c.box_buttons(art, pad.keys(raw), pad);
             }
         }
-        Form::Auto | Form::Axes | Form::Xbox => c.xbox(&s, pad.family, paths),
+        _ => c.xbox(&s, pad.family, paths),
     }
 }
 
@@ -1612,14 +1632,35 @@ pub fn value_boxes(p: &Painter, area: Rect, values: &[(String, String)], k: &Ski
         let ink = if super::theme::contrast(Color32::WHITE, fill) >= super::theme::contrast(Color32::BLACK, fill) { Color32::WHITE } else { Color32::BLACK };
         // The text gets smaller when it does not fit.
         let fit = |text: &str, size: f32, c: Color32| {
-            let g = p.layout_no_wrap(text.to_owned(), semibold(size), c);
+            let g = p.layout_no_wrap(tr(text), semibold(size), c);
             let room = w * 0.90;
-            if g.size().x > room { p.layout_no_wrap(text.to_owned(), semibold(size * room / g.size().x), c) } else { g }
+            if g.size().x > room { p.layout_no_wrap(tr(text), semibold(size * room / g.size().x), c) } else { g }
         };
         let (name, value) = (fit(name, r.height() * 0.24, mix(ink, fill, 0.30)), fit(value, r.height() * 0.42, ink));
         let y = |t: f32, g: &Galley| pos2(r.center().x - g.size().x / 2.0, lerp(r.top()..=r.bottom(), t) - g.size().y / 2.0);
         p.galley(y(0.26, &name), name, ink);
         p.galley(y(0.65, &value), value, ink);
+    }
+}
+
+/// The same boxes as large as the area allows, in as many rows as fit best.
+pub fn value_grid(p: &Painter, area: Rect, values: &[(String, String)], k: &Skin) {
+    let n = values.len();
+    let gap = area.width().min(area.height()) * 0.04;
+    let height = |columns: usize| {
+        let rows = n.div_ceil(columns) as f32;
+        let w = (area.width() - gap * (columns as f32 - 1.0)) / columns as f32;
+        ((area.height() - gap * (rows - 1.0)) / rows).min(w * 0.40)
+    };
+    let Some(columns) = (1..=n).max_by(|a, b| height(*a).total_cmp(&height(*b))) else { return };
+    let (h, rows) = (height(columns), n.div_ceil(columns) as f32);
+    let top = area.center().y - (h * rows + gap * (rows - 1.0)) / 2.0;
+    for (i, line) in values.chunks(columns).enumerate() {
+        // All boxes get the same width, also in a last row that is not full.
+        let w = (h * 4.4).min((area.width() - gap * (columns as f32 - 1.0)) / columns as f32);
+        let w = w * line.len() as f32 + gap * (line.len() as f32 - 1.0);
+        let y = top + i as f32 * (h + gap);
+        value_boxes(p, Rect::from_center_size(pos2(area.center().x, y + h / 2.0), vec2(w, h)), line, k);
     }
 }
 
@@ -1644,7 +1685,8 @@ mod tests {
     fn drawings_fit_their_frame() {
         for shape in Form::ALL {
             let e = extent(shape);
-            assert!((1.99..2.25).contains(&e.width()) && (0.8..2.2).contains(&e.height()), "{shape:?} {e:?}");
+            let (w, h) = if shape.is_compact() { (0.8, 0.25) } else { (1.99, 0.8) };
+            assert!((w..2.25).contains(&e.width()) && (h..2.2).contains(&e.height()), "{shape:?} {e:?}");
             let pad = Pad::sample(shape, Family::XboxSeries);
             let mut s = PadState { lt: 1.0, rt: 1.0, ..Default::default() };
             s.buttons = (1 << btn::COUNT.min(40)) - 1;
@@ -1699,11 +1741,17 @@ mod tests {
                             s.left.x = -0.04;
                         }
                         let real = std::env::var_os("PADVOID_REAL").is_some();
+                        let family = match std::env::var("PADVOID_FAMILY").as_deref() {
+                            Ok("sony") => Family::DualSense,
+                            Ok("switch") => Family::SwitchPro,
+                            Ok("cube") => Family::GameCube,
+                            _ => Family::XboxSeries,
+                        };
                         let size = [900, 700];
                         let rgb = super::super::picture::render(size, 1.0, 2, |ui| {
                             let r = ui.max_rect();
                             ui.painter().rect_filled(r, 0, super::super::theme::pal().card);
-                            controller(ui.painter(), r.shrink(20.0), &s, &Pad::sample(*shape, Family::XboxSeries), &Skin::app(real), None);
+                            controller(ui.painter(), r.shrink(20.0), &s, &Pad::sample(*shape, family), &Skin::app(real), None);
                         });
                         super::super::picture::save(&format!("{shape:?}"), size, &rgb);
                     }

@@ -1,12 +1,12 @@
-//! The latency tests. See [`crate::latency`] and [`crate::mic`] for what each one covers.
+//! The latency tests. See [`crate::latency`] for what each one covers.
 
+use super::words::{Label, RichText, tr};
 use super::live_tab::Scene;
 use super::theme::*;
 use crate::gamepadla::Timing;
 use crate::hub::{Device, Snapshot};
 use crate::latency::{Comparison, DisplayDelay, Event, FlickLog, Phase, Reaction, ReportWait, Stats, median};
 use crate::metrics::{Live, Press};
-use crate::mic::{Part, Recorder, SoundTest};
 use crate::stick::{Flick, StickTracker};
 use eframe::egui::*;
 use std::sync::Arc;
@@ -21,9 +21,6 @@ pub struct LatencyTab {
     other: Option<String>,
     opened: Option<Instant>,
     flicks: FlickLog,
-    sound: SoundTest,
-    recorder: Option<Recorder>,
-    problem: Option<String>,
 }
 
 /// Enough samples for a median that a few bad ones cannot move.
@@ -59,53 +56,40 @@ impl LatencyTab {
         }
     }
 
-    /// The microphone must not stay open when nobody looks at the test.
-    pub fn leave(&mut self) {
-        self.recorder = None;
-    }
-
     pub fn show(&mut self, ui: &mut Ui, x: &Scene, d: &Arc<Device>, snap: &Snapshot) {
         let v = x.v;
         let w = ui.available_width();
         let flick = newest_flick(&v.left, &v.right);
         self.flicks.update(flick);
-        if let Some(r) = &self.recorder {
-            let heard = r.take();
-            self.sound.update(v.now, flick, v.press.map(Event::from), heard.into_iter());
-            if let Some(e) = r.error() {
-                self.problem = Some(e);
-                self.recorder = None;
-            }
-        }
         muted(
             ui,
             "Software cannot see the moment your thumb moves, so no program can measure the full delay by itself. \
-             These tests measure the parts that can be measured. The microphone and camera tests get closest.",
+             These tests measure the parts that can be measured. The camera test gets closest.",
         );
         let third = ((w - GAP * 2.0) / 3.0).floor();
         ui.horizontal_top(|ui| {
             ui.spacing_mut().item_spacing.x = GAP;
-            card(ui, vec2(third, 190.0), "Wait for the next report", |ui| {
+            card(ui, vec2(third, 218.0), "Wait for the next report", |ui| {
                 match ReportWait::from_rate(&v.rate) {
                     Some(r) => {
                         big(ui, format!("{:.2} ms", r.average_ms));
-                        ui.label(format!("{:.2} ms at worst", r.worst_ms));
+                        ui.label(tr(format!("{:.2} ms at worst", r.worst_ms)));
                     }
                     None => big(ui, "Move a stick".into()),
                 }
                 muted(ui, "How long an input waits inside the controller, calculated from its polling rate.");
             });
-            card(ui, vec2(third, 190.0), "PadVoid display delay", |ui| {
+            card(ui, vec2(third, 218.0), "PadVoid display delay", |ui| {
                 match self.display.stats() {
                     Some(s) => {
                         big(ui, format!("{:.1} ms", s.mean));
-                        ui.label(spread(&s));
+                        ui.label(tr(spread(&s)));
                     }
                     None => big(ui, "Press a button".into()),
                 }
                 muted(ui, "From the report reaching this app to the drawn frame. Excludes graphics card and monitor.");
             });
-            card(ui, vec2(w - (third + GAP) * 2.0, 190.0), "Camera test", |ui| {
+            card(ui, vec2(w - (third + GAP) * 2.0, 218.0), "Camera test", |ui| {
                 let recent = |at: Instant| v.now.saturating_duration_since(at) < Duration::from_millis(120);
                 let on = v.press.is_some_and(|p| recent(p.at)) || flick.is_some_and(|f| recent(f.at));
                 let (r, _) = ui.allocate_exact_size(vec2(ui.available_width(), 58.0), Sense::hover());
@@ -118,16 +102,11 @@ impl LatencyTab {
         let half = ((w - GAP) / 2.0).floor();
         ui.horizontal_top(|ui| {
             ui.spacing_mut().item_spacing.x = GAP;
-            card(ui, vec2(half, 410.0), "Stick delay by sound", |ui| self.microphone(ui, x));
-            ui.vertical(|ui| {
-                ui.spacing_mut().item_spacing.y = GAP;
-                let lab = x.s.parts.lab;
-                let h = if lab { 410.0 - 186.0 - GAP } else { 410.0 };
-                if lab {
-                    card(ui, vec2(w - GAP - half, 186.0), "Measured in the lab", |ui| self.lab(ui, x));
-                }
-                card(ui, vec2(w - GAP - half, h), "Center to edge", |ui| self.flick(ui, v));
-            });
+            let lab = x.s.parts.lab;
+            if lab {
+                card(ui, vec2(half, 192.0), "Measured in the lab", |ui| self.lab(ui, x));
+            }
+            card(ui, vec2(if lab { w - GAP - half } else { w }, 192.0), "Center to edge", |ui| self.flick(ui, v));
         });
         ui.add_space(GAP - 8.0);
         ui.horizontal_top(|ui| {
@@ -135,83 +114,6 @@ impl LatencyTab {
             card(ui, vec2(half, 350.0), "Compare two controllers", |ui| self.compare(ui, d, v, snap));
             card(ui, vec2(w - GAP - half, 350.0), "Reaction test", |ui| self.react(ui, v));
         });
-    }
-
-    fn microphone(&mut self, ui: &mut Ui, x: &Scene) {
-        let Some(r) = &self.recorder else {
-            muted(
-                ui,
-                "Your microphone hears the stick hit its rim, and PadVoid measures how much later the controller \
-                 reports full tilt. A button press is timed the same way, which cancels out the microphone's own delay.",
-            );
-            muted(ui, "Hold the controller close to the microphone in a quiet room. Sound is analyzed live. It is not stored or sent.");
-            if self.sound.stick.is_empty() {
-                ui.add_space(6.0);
-            } else {
-                self.sound_result(ui, x);
-            }
-            if let Some(p) = &self.problem {
-                ui.add(Label::new(RichText::new(p).color(pal().error)).wrap());
-            }
-            if ui.add(primary("Turn on the microphone")).clicked() {
-                self.sound = SoundTest::default();
-                self.problem = None;
-                match Recorder::start() {
-                    Ok(r) => self.recorder = Some(r),
-                    Err(e) => self.problem = Some(e),
-                }
-            }
-            return;
-        };
-        let name = r.name.clone();
-        let mut stop = false;
-        ui.horizontal(|ui| {
-            for (part, text, n) in [
-                (Part::Stick, "1. Flick the stick", self.sound.stick.len()),
-                (Part::Button, "2. Press a button", self.sound.button.len()),
-            ] {
-                if choice(ui, self.sound.part == part, &format!("{text} ({n})"), 0.0) {
-                    self.sound.part = part;
-                }
-            }
-            stop = ui.button("Stop").clicked();
-        });
-        let count = match self.sound.part {
-            Part::Stick => self.sound.stick.len(),
-            Part::Button => self.sound.button.len(),
-        };
-        muted(ui, match self.sound.part {
-            Part::Stick => "Flick a stick quickly so that it clicks against its rim, then let it return. Repeat 10 times or more.",
-            Part::Button => "Hit a face button sharply, 10 times or more, at the same distance from the microphone.",
-        });
-        if count < ENOUGH && self.sound.missed > 5 && self.sound.missed as usize > count {
-            muted(ui, "Many movements had no clear sound. Move closer to the microphone or raise its volume in Windows.");
-        }
-        self.sound_result(ui, x);
-        ui.add(Label::new(RichText::new(format!("Listening with {name}")).size(12.5).color(pal().muted)).truncate());
-        if stop {
-            self.recorder = None;
-        }
-    }
-
-    fn sound_result(&self, ui: &mut Ui, x: &Scene) {
-        let s = &self.sound;
-        let lab = x.lab.report().and_then(|r| r.for_link(x.info.link)).and_then(|l| l.button);
-        let enough = s.stick.len() >= ENOUGH && s.button.len() >= ENOUGH;
-        match (s.estimate(lab.map(|b| b.avg)).filter(|_| enough), s.stick_minus_button().filter(|_| enough)) {
-            (Some(total), Some(more)) => {
-                big(ui, format!("{total:.1} ms"));
-                ui.label(format!("Estimated stick delay. The stick arrives {:.1} ms {} than a button.", more.abs(), if more >= 0.0 { "later" } else { "earlier" }));
-            }
-            (None, Some(more)) => {
-                big(ui, format!("{more:+.1} ms"));
-                ui.label("Stick compared with a button. Positive means that the stick is slower.");
-            }
-            _ => {
-                big(ui, median(&s.stick).map_or("–".into(), |m| format!("{m:.1} ms")));
-                muted(ui, "Raw value that still contains the microphone's delay. Finish both steps for a result.");
-            }
-        }
     }
 
     fn lab(&self, ui: &mut Ui, x: &Scene) {
@@ -231,7 +133,7 @@ impl LatencyTab {
         row(ui, "Stick delay", show(l.stick));
         row(ui, "Button delay", show(l.button));
         row(ui, "Tested over", format!("{}, {}", l.link, l.mode));
-        ui.hyperlink_to(format!("{} on gamepadla.com", r.name), &r.url);
+        ui.hyperlink_to(tr(format!("{} on gamepadla.com", r.name)), &r.url);
         if r.for_link(x.info.link).is_none() {
             muted(ui, "Your connection type was not tested.");
         } else {
@@ -246,7 +148,7 @@ impl LatencyTab {
                 big(ui, format!("{f:.1} ms"));
                 let middle = median(&self.flicks.travel_ms).unwrap_or(f);
                 let reports = median(&self.flicks.reports).unwrap_or(0.0);
-                ui.label(format!("Fastest of {}. Typical {middle:.1} ms over {reports:.0} reports.", self.flicks.travel_ms.len()));
+                ui.label(tr(format!("Fastest of {}. Typical {middle:.1} ms over {reports:.0} reports.", self.flicks.travel_ms.len())));
                 if let Some(b) = v.left.back.or(v.right.back) {
                     row(ui, "Last return to center", format!("{:.1} ms", b.as_secs_f32() * 1000.0));
                 }
@@ -264,9 +166,9 @@ impl LatencyTab {
         }
         let selected = others.iter().find(|x| Some(&x.info.key) == self.other.as_ref()).copied().unwrap_or(others[0]);
         let mut pick = selected.info.key.clone();
-        ComboBox::from_id_salt("other").width(ui.available_width()).selected_text(selected.info.name.as_str()).show_ui(ui, |ui| {
+        ComboBox::from_id_salt("other").width(ui.available_width()).selected_text(tr(selected.info.name.as_str())).show_ui(ui, |ui| {
             for o in &others {
-                ui.selectable_value(&mut pick, o.info.key.clone(), o.info.name.as_str());
+                ui.selectable_value(&mut pick, o.info.key.clone(), tr(o.info.name.as_str()));
             }
         });
         let before = self.compare_sticks;
@@ -295,7 +197,7 @@ impl LatencyTab {
                 if s.n < ENOUGH {
                     muted(ui, "Do at least 10 pairs before you trust the average.");
                 }
-                if ui.button("Start over").clicked() {
+                if ui.button(tr("Start over")).clicked() {
                     self.comparison = Comparison::default();
                 }
             }
@@ -321,9 +223,9 @@ impl LatencyTab {
             Phase::TooEarly => (k.raised, "Too early. Click to try again", k.text),
         };
         let (r, response) = ui.allocate_exact_size(vec2(ui.available_width(), 128.0), Sense::click());
-        response.widget_info(|| WidgetInfo::labeled(Role::Button, true, text));
+        response.widget_info(|| WidgetInfo::labeled(Role::Button, true, tr(text)));
         ui.painter().rect(r, k.control_radius, fill, Stroke::new(1.0, if response.hovered() { k.accent } else { k.line }), StrokeKind::Inside);
-        ui.painter().text(r.center(), Align2::CENTER_CENTER, text, semibold(18.0), ink);
+        ui.painter().text(r.center(), Align2::CENTER_CENTER, tr(text), semibold(18.0), ink);
         if response.clicked() {
             self.reaction.arm(Instant::now());
         }
